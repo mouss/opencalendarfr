@@ -98,10 +98,12 @@ test("booker in another time zone sees converted times in their clock (BKG-003, 
   await guest.getByRole("button", { name: "Mois suivant" }).click();
   await pickFirstAvailableDay(guest);
   const slots = guest.locator('section[aria-label="Choisir une heure"] li button');
-  await expect(slots.first()).toHaveText(/^(1|2):00\s?AM$/);
-  // Switch to 24h and to Tokyo; times follow.
+  await expect(slots.first()).toHaveText(/^[12]:00$/);
+  // The French UI defaults to 24h; switch to 12h and to Tokyo, the times follow.
+  await guest.getByRole("button", { name: "12h" }).click();
+  await expect(slots.first()).toHaveText(/^[12]:00\s?AM$/);
   await guest.getByRole("button", { name: "24h" }).click();
-  await expect(slots.first()).toHaveText(/^0[12]:00$/);
+  await expect(slots.first()).toHaveText(/^[12]:00$/);
   await guest.getByLabel("Fuseau horaire").fill("Asia/Tokyo");
   await pickFirstAvailableDay(guest);
   await expect(slots.first()).toHaveText("15:00");
@@ -234,8 +236,11 @@ test("schedules: date override removes a day from the booking page (AVL-002)", a
     .getByRole("group", { name: "Jours" })
     .locator('button[aria-pressed="true"]')
     .getAttribute("aria-label"))!;
-  const date = new Date(`${dayLabel.replace(/^\w+,\s*/, "")} 12:00 UTC`);
-  const iso = date.toISOString().slice(0, 10);
+  const [, dayNumber, monthName, year] = /^\p{L}+ (\d{1,2}) (\p{L}+) (\d{4})/u.exec(dayLabel) ?? [];
+  const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const monthIndex = MONTHS.indexOf(monthName ?? "") + 1;
+  if (!dayNumber || !monthIndex || !year) throw new Error(`unexpected day label: ${dayLabel}`);
+  const iso = `${year}-${String(monthIndex).padStart(2, "0")}-${dayNumber.padStart(2, "0")}`;
 
   await page.goto("/availability");
   await page.getByRole("link", { name: "Modifier" }).first().click();

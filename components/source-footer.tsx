@@ -19,7 +19,7 @@ export async function SourceFooter() {
       {parts.poweredBy && <>Propulsé par OpenCalendar · </>}
       {parts.source === "link" ? (
         <a href={getEnv().SOURCE_URL} className={linkClass} rel="noopener">
-          Code source (AGPL-3.0)
+          Code source AGPL-3.0
         </a>
       ) : (
         <Link href="/about" className={linkClass}>

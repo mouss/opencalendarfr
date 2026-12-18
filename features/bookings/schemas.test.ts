@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { bookerSchema, slotsQuerySchema } from "./schemas";
 
 describe("booking schemas", () => {
-  it("canonicalizes locales and falls back to en for invalid tags", () => {
+  it("canonicalizes locales and falls back to fr for invalid tags", () => {
     const base = { name: "A", email: "A@Example.com", timeZone: "UTC" };
     expect(bookerSchema.parse({ ...base, locale: "en-us" })).toMatchObject({ locale: "en-US", email: "a@example.com" });
-    expect(bookerSchema.parse({ ...base, locale: "x_y" }).locale).toBe("en");
+    expect(bookerSchema.parse({ ...base, locale: "x_y" }).locale).toBe("fr");
     expect(bookerSchema.safeParse({ ...base, timeZone: "Mars/Base" }).success).toBe(false);
   });
 

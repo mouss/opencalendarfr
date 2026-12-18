@@ -39,16 +39,16 @@ export const bookerSchema = z.object({
   name: z.string().trim().min(1, "Le nom est obligatoire").max(100),
   email: z.string().trim().toLowerCase().email("Saisissez une adresse e-mail valide"),
   timeZone: z.string().refine(isValidTimeZone, "Fuseau horaire inconnu"),
-  // Invalid tags would make Intl throw later (emails); canonicalize or fall back to "en".
+  // Invalid tags would make Intl throw later (emails); canonicalize or fall back to "fr".
   locale: z
     .string()
     .max(35)
-    .default("en")
+    .default("fr")
     .transform((tag) => {
       try {
-        return Intl.getCanonicalLocales(tag)[0] ?? "en";
+        return Intl.getCanonicalLocales(tag)[0] ?? "fr";
       } catch {
-        return "en";
+        return "fr";
       }
     }),
 });

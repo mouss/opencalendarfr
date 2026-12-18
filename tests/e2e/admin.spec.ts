@@ -64,7 +64,7 @@ test("branding renames the app and controls the footer (ADM-011)", async ({ brow
   await expect(admin.getByRole("link", { name: APP_NAME }).first()).toBeVisible();
   const footer = admin.locator("footer").last();
   await expect(footer).not.toContainText("Propulsé par");
-  await expect(footer.getByRole("link", { name: "Code source (AGPL-3.0)" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Code source AGPL-3.0" })).toBeVisible();
 
   // Hiding the source link moves it to /about, which always offers the code.
   await admin.goto("/admin/branding");

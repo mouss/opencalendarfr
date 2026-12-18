@@ -180,7 +180,7 @@ describe("webhook delivery (API-002, API-003)", () => {
     const { ids, enqueue } = collector();
     await emitWebhooks({ db, enqueue }, { trigger: "BOOKING_CREATED", bookingId: "b1" });
     const handler = createWebhookDeliverHandler({ db, cipher, allowPrivate: true });
-    await expect(handler([job(ids[0])])).rejects.toThrow(/Request failed/);
+    await expect(handler([job(ids[0])])).rejects.toThrow(/Échec de la requête \(TypeError\)/);
     expect(await delivery(ids[0])).toMatchObject({ status: "pending", attempts: 1, responseStatus: null });
 
     await db.update(webhook).set({ url: `${base}/redirect` });

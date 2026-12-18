@@ -47,7 +47,7 @@ test("a booking can be made with the keyboard only; embed mode is accessible (NF
     await guest.keyboard.press("Enter");
     await expect(guest.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
   }
-  await tabTo(guest, (el) => el.tag === "button" && !el.disabled && /^\w+, /.test(el.label) && !el.label.includes("aucun horaire disponible"));
+  await tabTo(guest, (el) => el.tag === "button" && !el.disabled && /^\p{L}+ \d{1,2} \p{L}+ \d{4}/u.test(el.label) && !el.label.includes("aucun horaire disponible"));
   await guest.keyboard.press("Enter");
   await expect(guest.getByRole("group", { name: "Jours" }).locator('button[aria-pressed="true"]')).toHaveCount(1);
   await tabTo(guest, (el) => el.tag === "button" && /^\d{1,2}:\d{2}/.test(el.label));

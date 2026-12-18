@@ -32,7 +32,7 @@ function readEnv(appUrl: string | undefined): Env {
   } catch {
     // keep UTC
   }
-  const locale = navigator.language || "fr";
+  const locale = "fr-FR";
   return { appUrl: appUrl ?? window.location.origin, timeZone, locale, hour12: prefers12Hour(locale), now: Date.now() };
 }
 
@@ -106,7 +106,7 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
       : (dayKeys.find((d) => slotsByDay.has(d)) ?? dayKeys[0] ?? null);
 
   const prefs = useMemo(
-    () => ({ locale: env?.locale ?? "fr", timeZone: timeZone ?? "UTC", hour12 }),
+    () => ({ locale: env?.locale ?? "fr-FR", timeZone: timeZone ?? "UTC", hour12 }),
     [env, timeZone, hour12],
   );
 

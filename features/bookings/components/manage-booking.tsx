@@ -16,7 +16,7 @@ import { cancelBookingAction } from "../server/public-actions";
 export function LocalTime({ start, end }: { start: number; end: number }) {
   const [label, setLabel] = useState<string | null>(null);
   useEffect(() => {
-    const locale = navigator.language || "en-US";
+    const locale = "fr-FR";
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only formatting
     setLabel(`${formatDateTimeRange(start, end, { locale, timeZone, hour12: prefers12Hour(locale) })} (${timeZone.replaceAll("_", " ")})`);

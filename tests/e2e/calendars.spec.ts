@@ -44,7 +44,7 @@ async function calendarObjects(path: string): Promise<string[]> {
   return [...list.matchAll(/<(?:\w+:)?href>([^<]+\.ics)<\/(?:\w+:)?href>/g)].map((m) => m[1]);
 }
 
-/** A weekday at least 3 days ahead (host's zone), as { iso: "YYYY-MM-DD", label: "Monday, October 5, 2026" }. */
+/** A weekday at least 3 days ahead (host's zone), as { iso: "YYYY-MM-DD", label: "lundi 5 octobre 2026" }. */
 function targetDay() {
   const d = new Date(Date.now() + 3 * 86_400_000);
   while ([0, 6].includes(new Date(d.toLocaleString("en-US", { timeZone: HOST_TZ })).getDay()))
@@ -55,7 +55,7 @@ function targetDay() {
     month: "2-digit",
     day: "2-digit",
   }).format(d);
-  const label = new Intl.DateTimeFormat("en-US", {
+  const label = new Intl.DateTimeFormat("fr-FR", {
     timeZone: "UTC",
     weekday: "long",
     year: "numeric",
@@ -247,7 +247,7 @@ test("locations: invitee picks phone or Jitsi; details show on the confirmation 
   let guest = await guestPage(browser, `/${username}/intro-call`);
   await expect(guest.page.getByText("Jitsi Meet", { exact: true })).toBeVisible();
   await openDay(guest.page, day.label);
-  await guest.page.getByRole("button", { name: "09:00", exact: true }).click();
+  await guest.page.getByRole("button", { name: "9:00", exact: true }).click();
   await guest.page.getByLabel("Votre nom").fill("Pat Phone");
   await guest.page.getByLabel("E-mail").fill(uniqueEmail("phone"));
   await guest.page.getByRole("radio", { name: "Appel téléphonique (vous appelez l’invité)" }).check();
