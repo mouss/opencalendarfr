@@ -18,18 +18,18 @@ import { useIsPhone } from "./hooks";
 type Tab = EmbedMode | "email";
 
 const TAB_LABELS: Record<Tab, string> = {
-  inline: "Inline",
-  floating: "Floating button",
-  popup: "Popup",
-  email: "Email",
+  inline: "Intégré",
+  floating: "Bouton flottant",
+  popup: "Fenêtre surgissante",
+  email: "E-mail",
 };
 
 const DESCRIPTIONS: Record<EmbedTarget["kind"], string> = {
-  profile: "Put your booking page on your website.",
-  eventType: "Let people book this event type from your website.",
-  team: "Put your team page on your website.",
-  teamEventType: "Let people book this team event type from your website.",
-  form: "Put this routing form on your website.",
+  profile: "Intégrez votre page de réservation sur votre site web.",
+  eventType: "Permettez de réserver ce type d’événement depuis votre site web.",
+  team: "Intégrez la page de votre équipe sur votre site web.",
+  teamEventType: "Permettez de réserver ce type d’événement d’équipe depuis votre site web.",
+  form: "Intégrez ce formulaire de routage sur votre site web.",
 };
 
 /** One embed type: settings on the left, live preview and code on the right. */
@@ -57,7 +57,7 @@ function BuilderPane({
     try {
       return { code: generateSnippet({ appUrl, target, mode, format: effectiveFormat, options }), error: null };
     } catch {
-      return { code: "", error: "This link can't be embedded. Check the username or slug." };
+      return { code: "", error: "Ce lien ne peut pas être intégré. Vérifiez le nom d’utilisateur ou le slug." };
     }
   }, [appUrl, target, mode, effectiveFormat, options]);
   // The preview shows the loader in this mode; the iframe/link formats render like inline.
@@ -91,7 +91,7 @@ function EmbedBuilder({ target, appUrl }: { target: EmbedTarget; appUrl: string 
   return (
     <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="min-h-0 flex-1 gap-4">
       <div className="overflow-x-auto">
-        <TabsList aria-label="Embed type" className="h-10! w-full md:w-fit">
+        <TabsList aria-label="Type d’intégration" className="h-10! w-full md:w-fit">
           {tabs.map((t) => (
             <TabsTrigger key={t} value={t} className="px-3">
               {TAB_LABELS[t]}
@@ -134,7 +134,7 @@ export type EmbedDialogProps = {
 /** The embed builder: a large dialog, a bottom sheet on phones. */
 export function EmbedDialog({ target, appUrl, open, onOpenChange, returnFocusRef }: EmbedDialogProps) {
   const phone = useIsPhone();
-  const title = `Embed ${target.label}`;
+  const title = `Intégrer ${target.label}`;
   const description = DESCRIPTIONS[target.kind];
   const onCloseAutoFocus = (event: Event) => {
     if (!returnFocusRef?.current) return;
@@ -177,7 +177,7 @@ export function EmbedDialog({ target, appUrl, open, onOpenChange, returnFocusRef
 export function EmbedButton({
   target,
   appUrl,
-  children = "Embed",
+  children = "Intégrer",
   ...props
 }: Omit<ComponentProps<typeof Button>, "onClick" | "children"> & {
   target: EmbedTarget;

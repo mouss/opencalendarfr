@@ -100,7 +100,7 @@ export function answerList(details: BookingDetails, responses?: BookingRow["resp
     .filter((q) => values[q.key] !== undefined && values[q.key] !== "")
     .map((q) => {
       const v = values[q.key];
-      return { label: q.label, value: Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "Yes" : "No") : String(v) };
+      return { label: q.label, value: Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "Oui" : "Non") : String(v) };
     });
 }
 

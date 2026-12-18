@@ -7,21 +7,21 @@ import { hoursSummary, workingDaysLabel } from "@/features/dashboard/overview";
 export type Range = { start: string; end: string };
 export type Rule = Range & { weekday: number };
 
-export const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const WEEKDAY_NAMES = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"] as const;
+const MONTHS = ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"];
 const MONTHS_LONG = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "Janvier",
+  "Février",
+  "Mars",
+  "Avril",
+  "Mai",
+  "Juin",
+  "Juillet",
+  "Août",
+  "Septembre",
+  "Octobre",
+  "Novembre",
+  "Décembre",
 ];
 const DAY_MINUTES = 24 * 60;
 
@@ -52,8 +52,8 @@ export function weekGlance(rules: readonly Rule[], weekStart: number): GlanceDay
     const name = WEEKDAY_NAMES[weekday];
     const ranges = rules.filter((r) => r.weekday === weekday).toSorted((a, b) => a.start.localeCompare(b.start));
     const summary = ranges.length
-      ? `${name}: ${ranges.map((r) => `${r.start} to ${r.end}`).join(" and ")}`
-      : `${name}: unavailable`;
+      ? `${name} : ${ranges.map((r) => `${r.start} à ${r.end}`).join(" et ")}`
+      : `${name} : indisponible`;
     const bars = ranges.map((r) => {
       const start = toMinutes(r.start);
       const end = Math.max(start, toMinutes(r.end, { end: true }));
@@ -83,12 +83,12 @@ export function weeklyMinutes(rules: readonly Rule[]): number {
 
 /** "37 hours a week", "7.5 hours a week", "1 hour a week", "No weekly hours". */
 export function hoursPerWeek(minutes: number): string {
-  if (minutes <= 0) return "No weekly hours";
+  if (minutes <= 0) return "Aucune heure hebdomadaire";
   const hours = Math.round((minutes / 60) * 10) / 10;
-  return `${hours} hour${hours === 1 ? "" : "s"} a week`;
+  return `${hours} heure${hours <= 1 ? "" : "s"} par semaine`;
 }
 
-export const eventTypeCountLabel = (n: number) => `${n} event type${n === 1 ? "" : "s"}`;
+export const eventTypeCountLabel = (n: number) => `${n} type${n > 1 ? "s" : ""} d’événement`;
 
 /** The line under a schedule's name: "Mon – Fri · 09:00 – 17:00 · 4 event types". */
 export function scheduleLine(rules: readonly Rule[], weekStart: number, eventTypes: number): string {

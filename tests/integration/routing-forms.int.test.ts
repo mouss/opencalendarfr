@@ -234,8 +234,8 @@ describe("submissions (RTE-002…005)", () => {
 
   it("rejects invalid answers with per-field errors and stores nothing", async () => {
     const id = await createForm(db, "alice", null, formInput());
-    await expect(submitResponse(db, id, { team: "marketing" })).rejects.toMatchObject({ code: "INVALID_ANSWERS", fieldErrors: { team: "Pick one of the options" } });
-    await expect(submitResponse(db, id, {})).rejects.toMatchObject({ code: "INVALID_ANSWERS", fieldErrors: { team: "This field is required" } });
+    await expect(submitResponse(db, id, { team: "marketing" })).rejects.toMatchObject({ code: "INVALID_ANSWERS", fieldErrors: { team: "Choisissez l’une des options" } });
+    await expect(submitResponse(db, id, {})).rejects.toMatchObject({ code: "INVALID_ANSWERS", fieldErrors: { team: "Ce champ est obligatoire" } });
     expect(await db.select().from(routingFormResponse)).toHaveLength(0);
   });
 

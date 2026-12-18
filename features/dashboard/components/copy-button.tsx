@@ -18,7 +18,7 @@ export function CopyButton({
   value,
   children,
   iconClassName = "size-4",
-  copiedMessage = "Copied to clipboard",
+  copiedMessage = "Copié dans le presse-papiers",
   "aria-label": ariaLabel,
   ...props
 }: CopyButtonProps) {
@@ -34,7 +34,7 @@ export function CopyButton({
   return (
     <Button
       type="button"
-      aria-label={ariaLabel && copied ? "Copied" : ariaLabel}
+      aria-label={ariaLabel && copied ? "Copié" : ariaLabel}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
@@ -46,7 +46,7 @@ export function CopyButton({
       {...props}
     >
       <Icon className={iconClassName} aria-hidden />
-      {children && (copied ? "Copied" : children)}
+      {children && (copied ? "Copié" : children)}
       <span className="sr-only" aria-live="polite">
         {copied ? copiedMessage : ""}
       </span>

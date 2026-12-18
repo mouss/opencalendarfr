@@ -42,8 +42,8 @@ describe("row wording", () => {
 
   it("formats answers", () => {
     expect(formatAnswer(["a", "b"])).toBe("a, b");
-    expect(formatAnswer(true)).toBe("Yes");
-    expect(formatAnswer(false)).toBe("No");
+    expect(formatAnswer(true)).toBe("Oui");
+    expect(formatAnswer(false)).toBe("Non");
     expect(formatAnswer(3)).toBe("3");
     expect(formatAnswer("ACME")).toBe("ACME");
   });
@@ -51,14 +51,14 @@ describe("row wording", () => {
   it("labels the source only when there is something to say", () => {
     expect(sourceLabel("web", null)).toBeNull();
     expect(sourceLabel("web", {})).toBeNull();
-    expect(sourceLabel("web", { utm_source: "newsletter" })).toBe("Booking page · utm_source=newsletter");
-    expect(sourceLabel("embed", { utm_campaign: "autumn" })).toBe("Embed · utm_campaign=autumn");
+    expect(sourceLabel("web", { utm_source: "newsletter" })).toBe("Page de réservation · utm_source=newsletter");
+    expect(sourceLabel("embed", { utm_campaign: "autumn" })).toBe("Intégration · utm_campaign=autumn");
     expect(sourceLabel("api", undefined)).toBe("API");
   });
 
   it("counts guests", () => {
-    expect(guestsLabel(1)).toBe("+1 guest");
-    expect(guestsLabel(2)).toBe("+2 guests");
+    expect(guestsLabel(1)).toBe("+1 invité");
+    expect(guestsLabel(2)).toBe("+2 invités");
   });
 });
 
@@ -66,10 +66,10 @@ describe("listSummary", () => {
   it("adds up booked time", () => {
     const row = (minutes: number) => ({ startAt: 0, endAt: minutes * 60_000 });
     expect(listSummary([row(30), row(15), row(60), row(30), row(60), row(60), row(60)])).toBe(
-      "7 bookings · 5 h 15 min",
+      "7 réservations · 5 h 15 min",
     );
-    expect(listSummary([row(45)])).toBe("1 booking · 45 min");
-    expect(listSummary([])).toBe("0 bookings · 0 min");
+    expect(listSummary([row(45)])).toBe("1 réservation · 45 min");
+    expect(listSummary([])).toBe("0 réservation · 0 min");
   });
 });
 

@@ -11,18 +11,18 @@ type Person = { id: string; label: string; noShow: boolean };
 export function NoShowControls({ bookingId, host, attendees }: { bookingId: string; host: { noShow: boolean }; attendees: Person[] }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const people: Person[] = [{ id: "host", label: "You (host)", noShow: host.noShow }, ...attendees];
+  const people: Person[] = [{ id: "host", label: "Vous (hôte)", noShow: host.noShow }, ...attendees];
 
   const toggle = (target: string, noShow: boolean) =>
     startTransition(async () => {
       const result = await noShowAction({ bookingId, target, noShow });
-      setError(result.status === "error" ? (result.message ?? "That didn't work.") : null);
+      setError(result.status === "error" ? (result.message ?? "Cela n’a pas fonctionné.") : null);
     });
 
   return (
     <FieldSet className="gap-1.5" disabled={pending}>
       <FieldLegend variant="label" className="mb-1">
-        No-show
+        Absent
       </FieldLegend>
       {people.map((p) => (
         <Field key={p.id} orientation="horizontal" data-disabled={pending || undefined}>

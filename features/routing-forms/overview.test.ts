@@ -38,7 +38,7 @@ const rules: RoutingRule[] = [
 describe("actionLabel / routeLabels", () => {
   it("names event types, messages and URL hosts", () => {
     expect(actionLabel({ kind: "event_type", eventTypeId: "et2" }, titles)).toBe("Intro call");
-    expect(actionLabel({ kind: "event_type", eventTypeId: "nope" }, titles)).toBe("Deleted event type");
+    expect(actionLabel({ kind: "event_type", eventTypeId: "nope" }, titles)).toBe("Type d’événement supprimé");
     expect(actionLabel({ kind: "message", message: "hi" }, titles)).toBe("Message");
     expect(actionLabel({ kind: "external_url", url: "https://a.example.org/p?q" }, titles)).toBe("a.example.org");
     expect(actionLabel({ kind: "external_url", url: "not a url" }, titles)).toBe("not a url");
@@ -81,13 +81,13 @@ describe("responseSummary", () => {
   it("uses identifying answers as who and the rest as label: value", () => {
     expect(responseSummary(fields, { company: "Helio", name: "Jonas", size: "51+", tags: ["a", "b"] })).toEqual({
       who: "Helio · Jonas",
-      answers: "Team size: 51+ · Tags: a, b",
+      answers: "Team size : 51+ · Tags : a, b",
     });
   });
 
   it("falls back to the first answer, or Anonymous", () => {
-    expect(responseSummary(fields, { size: "1-10", topic: "rollout" })).toEqual({ who: "1-10", answers: "Topic: rollout" });
-    expect(responseSummary(fields, {})).toEqual({ who: "Anonymous", answers: "" });
+    expect(responseSummary(fields, { size: "1-10", topic: "rollout" })).toEqual({ who: "1-10", answers: "Topic : rollout" });
+    expect(responseSummary(fields, {})).toEqual({ who: "Anonyme", answers: "" });
   });
 
   it("treats email fields as identifying", () => {
@@ -99,11 +99,11 @@ describe("responseSummary", () => {
 describe("ruleSummaries", () => {
   it("describes each rule in plain language", () => {
     const [r1, r2, r3] = ruleSummaries({ fields, rules }, titles);
-    expect(r1).toEqual({ conditions: [{ field: "Team size", operator: "is", value: "51+" }], joiner: "and", target: "Product demo", kind: "event_type" });
-    expect(r2.joiner).toBe("or");
+    expect(r1).toEqual({ conditions: [{ field: "Team size", operator: "est", value: "51+" }], joiner: "et", target: "Product demo", kind: "event_type" });
+    expect(r2.joiner).toBe("ou");
     expect(r2.conditions).toEqual([
-      { field: "Topic", operator: "contains", value: "billing" },
-      { field: "gone", operator: "is between", value: "1 and 5" },
+      { field: "Topic", operator: "contient", value: "billing" },
+      { field: "gone", operator: "est compris entre", value: "1 et 5" },
     ]);
     expect(r2.target).toBe("Email billing@example.com");
     expect(r3.conditions[0].value).toBe("a, b");
@@ -118,7 +118,7 @@ describe("ruleSummaries", () => {
 
 describe("responseOutcome", () => {
   it("prefers the booking, then the routed target", () => {
-    expect(responseOutcome({ kind: "event_type", eventTypeId: "et2" }, titles, "Intro call")).toEqual({ label: "Booked · Intro call", kind: "booked" });
+    expect(responseOutcome({ kind: "event_type", eventTypeId: "et2" }, titles, "Intro call")).toEqual({ label: "Réservé · Intro call", kind: "booked" });
     expect(responseOutcome({ kind: "event_type", eventTypeId: "et1" }, titles, null)).toEqual({ label: "→ Product demo", kind: "event" });
     expect(responseOutcome({ kind: "message", message: "x" }, titles, null)).toEqual({ label: "→ Message", kind: "message" });
   });
@@ -129,9 +129,9 @@ describe("responseWhen", () => {
   const now = Date.parse("2026-09-30T10:00:00Z");
 
   it("says today and yesterday in the viewer's time zone, else a short date", () => {
-    expect(responseWhen(Date.parse("2026-09-30T08:05:00Z"), now, prefs)).toBe("Today 10:05");
-    expect(responseWhen(Date.parse("2026-09-29T21:30:00Z"), now, prefs)).toBe("Yesterday 23:30");
-    expect(responseWhen(Date.parse("2026-09-29T22:30:00Z"), now, prefs)).toBe("Today 0:30");
+    expect(responseWhen(Date.parse("2026-09-30T08:05:00Z"), now, prefs)).toBe("Aujourd’hui 10:05");
+    expect(responseWhen(Date.parse("2026-09-29T21:30:00Z"), now, prefs)).toBe("Hier 23:30");
+    expect(responseWhen(Date.parse("2026-09-29T22:30:00Z"), now, prefs)).toBe("Aujourd’hui 0:30");
     expect(responseWhen(Date.parse("2026-09-27T12:00:00Z"), now, prefs)).toBe("27 Sept");
   });
 });

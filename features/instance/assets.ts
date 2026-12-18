@@ -31,11 +31,11 @@ export type AssetCheck = { ok: true; mimeType: ImageMime } | { ok: false; messag
 
 export function checkAsset(kind: AssetKind, bytes: Uint8Array): AssetCheck {
   const rule = ASSET_RULES[kind];
-  if (bytes.byteLength === 0) return { ok: false, message: "Choose a file to upload." };
-  if (bytes.byteLength > rule.maxBytes) return { ok: false, message: `The file is too large (max ${rule.maxBytes / 1024} KB).` };
+  if (bytes.byteLength === 0) return { ok: false, message: "Choisissez un fichier à téléverser." };
+  if (bytes.byteLength > rule.maxBytes) return { ok: false, message: `Le fichier est trop volumineux (${rule.maxBytes / 1024} Ko maximum).` };
   const mimeType = sniffImage(bytes);
   if (!mimeType || !rule.types.includes(mimeType)) {
-    return { ok: false, message: `Unsupported file type. Use ${rule.types.map((t) => t.split("/")[1].replace("x-icon", "ico").replace("+xml", "")).join(", ")}.` };
+    return { ok: false, message: `Type de fichier non pris en charge. Utilisez ${rule.types.map((t) => t.split("/")[1].replace("x-icon", "ico").replace("+xml", "")).join(", ")}.` };
   }
   return { ok: true, mimeType };
 }

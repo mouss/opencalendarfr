@@ -51,7 +51,7 @@ export function ScheduleEditor(props: {
               a.date.localeCompare(b.date),
             ),
     }));
-  const usage = `${eventTypeCountLabel(props.eventTypeCount)} use${props.eventTypeCount === 1 ? "s" : ""} this schedule`;
+  const usage = `${eventTypeCountLabel(props.eventTypeCount)} utilise${props.eventTypeCount > 1 ? "nt" : ""} ce planning`;
 
   return (
     <form
@@ -62,7 +62,7 @@ export function ScheduleEditor(props: {
       <input type="hidden" name="payload" value={JSON.stringify(form)} />
       <Card role="region" aria-labelledby="weekly-hours" className="gap-0 py-0">
         <div className="flex flex-col gap-4 border-b border-border px-4 py-5 md:flex-row md:items-start md:px-6">
-          <FormField label="Name" htmlFor="name" error={errors.name} className="flex-1 gap-1.5">
+          <FormField label="Nom" htmlFor="name" error={errors.name} className="flex-1 gap-1.5">
             <Input
               id="name"
               value={form.name}
@@ -72,20 +72,20 @@ export function ScheduleEditor(props: {
               className="h-11 rounded-md bg-card md:h-10"
             />
           </FormField>
-          <FormField label="Time zone" htmlFor="timeZone" error={errors.timeZone} className="gap-1.5 md:w-[280px]">
+          <FormField label="Fuseau horaire" htmlFor="timeZone" error={errors.timeZone} className="gap-1.5 md:w-[280px]">
             <Combobox
               id="timeZone"
               options={timeZoneOptions(props.timeZones)}
               value={form.timeZone}
               onValueChange={(timeZone) => setForm({ ...form, timeZone })}
-              searchPlaceholder="Search time zones…"
+              searchPlaceholder="Rechercher un fuseau horaire…"
               aria-invalid={errors.timeZone ? true : undefined}
               className="h-11 rounded-md bg-card md:h-10"
             />
           </FormField>
         </div>
         <h2 id="weekly-hours" className="px-4 pt-[18px] pb-1.5 text-base font-semibold md:px-6">
-          Weekly hours
+          Heures hebdomadaires
         </h2>
         <WeeklyHours
           rules={form.rules}
@@ -115,7 +115,7 @@ export function ScheduleEditor(props: {
             </p>
           ) : (
             <p className="flex-1 basis-full text-[13px] text-muted-foreground md:basis-0">
-              Changes apply to times offered from now on; existing bookings stay as they are.
+              Les modifications s’appliquent aux créneaux proposés à partir de maintenant ; les réservations existantes restent inchangées.
             </p>
           )}
           <Button
@@ -125,11 +125,11 @@ export function ScheduleEditor(props: {
             disabled={!dirty || pending}
             onClick={() => setForm(saved)}
           >
-            Discard
+            Annuler
           </Button>
           <Button type="submit" disabled={pending} className="h-11 flex-1 rounded-md px-4 md:h-10 md:flex-none">
             {pending && <Spinner />}
-            {pending ? "Saving…" : "Save schedule"}
+            {pending ? "Enregistrement…" : "Enregistrer le planning"}
           </Button>
         </div>
       </Card>

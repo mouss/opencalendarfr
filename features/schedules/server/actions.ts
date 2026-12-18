@@ -12,7 +12,7 @@ import { createSchedule, deleteSchedule, ScheduleError, setDefaultSchedule, upda
 export async function createScheduleAction(): Promise<void> {
   const user = await requireUser();
   const id = await createSchedule(getDb(), user.id, {
-    name: "New schedule",
+    name: "Nouveau planning",
     timeZone: user.timeZone ?? "UTC",
     rules: DEFAULT_RULES,
     overrides: [],
@@ -27,12 +27,12 @@ export async function saveScheduleAction(id: string, _prev: ActionState, formDat
   try {
     await updateSchedule(getDb(), user.id, id, parsed.data);
   } catch (error) {
-    if (error instanceof ScheduleError) return { status: "error", message: "This schedule no longer exists." };
+    if (error instanceof ScheduleError) return { status: "error", message: "Ce planning n’existe plus." };
     throw error;
   }
   invalidatePublicContext();
   revalidatePath("/availability");
-  return { status: "success", message: "Schedule saved." };
+  return { status: "success", message: "Planning enregistré." };
 }
 
 export async function setDefaultScheduleAction(id: string): Promise<void> {

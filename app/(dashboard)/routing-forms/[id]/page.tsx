@@ -15,7 +15,7 @@ import { getManagedForm, listEventTypeOptions, RoutingError } from "@/features/r
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Edit routing form" };
+export const metadata: Metadata = { title: "Modifier le formulaire de routage" };
 
 const CARD = "gap-4 px-4 py-4 md:px-6 md:py-5";
 
@@ -39,18 +39,18 @@ export default async function EditRoutingFormPage({ params }: PageProps<"/routin
     <div className={PAGE_CLASS}>
       <div className="flex flex-col gap-2">
         <Link href="/routing-forms" className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
-          ← Routing forms
+          ← Formulaires de routage
         </Link>
         <PageHeader
           title={form.name}
-          description={form.disabled ? "Closed: this form doesn't accept responses." : "Accepting responses."}
+          description={form.disabled ? "Fermé : ce formulaire n’accepte pas de réponses." : "Accepte les réponses."}
           actions={
             <>
               <CopyButton value={publicUrl} variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
-                Copy link
+                Copier le lien
               </CopyButton>
               <Button asChild variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
-                <Link href={`/routing-forms/${form.id}/responses`}>View responses</Link>
+                <Link href={`/routing-forms/${form.id}/responses`}>Voir les réponses</Link>
               </Button>
             </>
           }
@@ -59,29 +59,29 @@ export default async function EditRoutingFormPage({ params }: PageProps<"/routin
       <section aria-labelledby="share-title">
         <Card className={CARD}>
           <h2 id="share-title" className="text-base font-semibold">
-            Share
+            Partager
           </h2>
           <div className="flex flex-col gap-1">
-            <p className="text-[13px] font-medium">Public link</p>
+            <p className="text-[13px] font-medium">Lien public</p>
             <a href={publicUrl} className="font-mono text-[13px] break-all text-highlight-text underline-offset-4 hover:underline">
               {publicUrl}
             </a>
           </div>
           {embed && (
             <div className="flex flex-col items-start gap-1.5">
-              <p className="text-[13px] font-medium">Embed</p>
+              <p className="text-[13px] font-medium">Intégration</p>
               <p className="text-[13px] text-muted-foreground">
-                Show this form on your website inline, as a floating button or in a popup.
+                Affichez ce formulaire sur votre site en ligne, sous forme de bouton flottant ou dans une fenêtre popup.
               </p>
               <EmbedButton target={embed} appUrl={appUrl} className="h-10 rounded-md bg-card px-3.5 text-sm">
-                Get embed code
+                Obtenir le code d’intégration
               </EmbedButton>
             </div>
           )}
           <div className="flex flex-col gap-1">
-            <p className="text-[13px] font-medium">Headless routing</p>
-            <p className="text-[13px] text-muted-foreground">Send answers as URL parameters and the visitor is redirected immediately:</p>
-            <pre tabIndex={0} aria-label="Headless routing URL" className="overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">{`${publicUrl}/route?${firstKey}=value`}</pre>
+            <p className="text-[13px] font-medium">Routage sans interface</p>
+            <p className="text-[13px] text-muted-foreground">Envoyez les réponses comme paramètres d’URL et le visiteur est redirigé immédiatement :</p>
+            <pre tabIndex={0} aria-label="URL de routage sans interface" className="overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">{`${publicUrl}/route?${firstKey}=value`}</pre>
           </div>
         </Card>
       </section>
@@ -104,9 +104,9 @@ export default async function EditRoutingFormPage({ params }: PageProps<"/routin
         <Card className={CARD}>
           <div className="flex flex-col gap-1">
             <h2 id="delete-title" className="text-base font-semibold">
-              Delete
+              Supprimer
             </h2>
-            <p className="text-[13px] text-muted-foreground">Deletes the form and all of its responses.</p>
+            <p className="text-[13px] text-muted-foreground">Supprime le formulaire et toutes ses réponses.</p>
           </div>
           <DeleteFormButton formId={form.id} name={form.name} />
         </Card>

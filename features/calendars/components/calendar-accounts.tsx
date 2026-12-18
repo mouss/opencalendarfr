@@ -48,7 +48,7 @@ function ConflictSwitch({ cal, onConflict }: { cal: Calendar; onConflict: Handle
     <Switch
       checked={cal.checkConflicts}
       onCheckedChange={(enabled) => onConflict(cal, enabled)}
-      aria-label={`Check ${cal.name} for conflicts`}
+      aria-label={`Vérifier les conflits de ${cal.name}`}
       className="after:-inset-3"
     />
   );
@@ -70,17 +70,17 @@ function CalendarTable({ calendars, onConflict, onDestination }: { calendars: Ca
   return (
     <>
       <div className={cn(GRID, "h-9 border-y border-border bg-background text-xs font-medium text-muted-foreground")}>
-        <span>Calendar</span>
+        <span>Calendrier</span>
         <span>
-          <span className="md:hidden">Conflicts</span>
-          <span className="hidden md:inline">Check for conflicts</span>
+          <span className="md:hidden">Conflits</span>
+          <span className="hidden md:inline">Vérifier les conflits</span>
         </span>
         <span>
-          <span className="md:hidden">Bookings</span>
-          <span className="hidden md:inline">Add new bookings here</span>
+          <span className="md:hidden">Réservations</span>
+          <span className="hidden md:inline">Ajouter ici les nouvelles réservations</span>
         </span>
       </div>
-      <RadioGroupPrimitive.Root value={destination} onValueChange={onDestination} aria-label="Add new bookings here" className="divide-y divide-border">
+      <RadioGroupPrimitive.Root value={destination} onValueChange={onDestination} aria-label="Ajouter ici les nouvelles réservations" className="divide-y divide-border">
         {calendars.map((cal) => (
           <div key={cal.id} className={cn(GRID, "min-h-[52px] py-2 text-sm md:py-0")}>
             <span className={cn("flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1", cal.readOnly && "text-muted-foreground")}>
@@ -89,7 +89,7 @@ function CalendarTable({ calendars, onConflict, onDestination }: { calendars: Ca
               {cal.isDestination && <Badge variant="muted">Destination</Badge>}
               {cal.readOnly && (
                 <Badge variant="outline" className="text-muted-foreground">
-                  Read-only
+                  Lecture seule
                 </Badge>
               )}
             </span>
@@ -98,13 +98,13 @@ function CalendarTable({ calendars, onConflict, onDestination }: { calendars: Ca
             </span>
             <span>
               {cal.readOnly ? (
-                <span className="text-xs text-muted-foreground" aria-label="Read-only: bookings can't be added">
+                <span className="text-xs text-muted-foreground" aria-label="Lecture seule : impossible d’ajouter des réservations">
                   —
                 </span>
               ) : (
                 <RadioGroupPrimitive.Item
                   value={cal.id}
-                  aria-label={`Add new bookings to ${cal.name}`}
+                  aria-label={`Ajouter de nouvelles réservations à ${cal.name}`}
                   className="relative flex size-[18px] items-center justify-center rounded-full border-2 border-input outline-none after:absolute after:-inset-3 focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=checked]:border-primary"
                 >
                   <RadioGroupPrimitive.Indicator className="size-2 rounded-full bg-primary" />
@@ -124,23 +124,23 @@ function Reconnect({ conn, target }: { conn: ConnectionView; target: ConnectTarg
   if (target === "oauth") {
     return (
       <Button asChild className={className}>
-        <a href={`/api/integrations/${conn.provider}/connect`}>Reconnect</a>
+        <a href={`/api/integrations/${conn.provider}/connect`}>Reconnecter</a>
       </Button>
     );
   }
   return (
     <Button type="button" className={className} aria-haspopup="dialog" onClick={() => open(target)}>
-      Reconnect
+      Reconnecter
     </Button>
   );
 }
 
 function StatusIndicator({ invalid }: { invalid: boolean }) {
-  if (invalid) return <Badge variant="warning">Needs attention</Badge>;
+  if (invalid) return <Badge variant="warning">À vérifier</Badge>;
   return (
     <span className="flex items-center gap-1.5 text-[13px] text-success">
       <span aria-hidden className="size-2 rounded-full bg-success" />
-      Connected
+      Connecté
     </span>
   );
 }
@@ -149,8 +149,8 @@ function BrokenNotice({ conn }: { conn: ConnectionView }) {
   const names = conn.calendars.map((c) => `“${c.name}”`).join(", ");
   return (
     <p className="bg-warning px-4 py-3 text-[13px] text-warning-foreground md:px-5">
-      This connection stopped working{conn.lastError ? ` (${conn.lastError})` : ""}. Bookings still work, but until you reconnect,{" "}
-      {names ? `busy times in ${names} aren't checked and nothing is written there.` : "this account isn't checked or updated."}
+      Cette connexion ne fonctionne plus{conn.lastError ? ` (${conn.lastError})` : ""}. Les réservations fonctionnent toujours, mais tant que vous ne vous reconnectez pas,{" "}
+      {names ? `les plages occupées de ${names} ne sont pas vérifiées et rien n’y est écrit.` : "ce compte n’est ni vérifié ni mis à jour."}
     </p>
   );
 }
@@ -200,12 +200,12 @@ function FeedCard({ conn, onConflict }: { conn: ConnectionView; onConflict: Hand
         <div className="flex items-center gap-3">
           {conn.invalid ? (
             <>
-              <Badge variant="warning">Needs attention</Badge>
+              <Badge variant="warning">À vérifier</Badge>
               <Reconnect conn={conn} target={{ kind: "feed" }} />
             </>
           ) : (
             <>
-              <span className="hidden text-xs text-muted-foreground sm:inline">Calendar feed</span>
+              <span className="hidden text-xs text-muted-foreground sm:inline">Flux de calendrier</span>
               {cal && <ConflictSwitch cal={cal} onConflict={onConflict} />}
             </>
           )}

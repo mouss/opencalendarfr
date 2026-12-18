@@ -41,9 +41,10 @@ const actionsFor = (scope: WorkflowScope) =>
 
 function describe(w: WorkflowItem): string {
   const when = isTimed(w.trigger)
-    ? `${w.offsetMinutes >= 60 && w.offsetMinutes % 60 === 0 ? `${w.offsetMinutes / 60} h` : `${w.offsetMinutes} min`} ${w.trigger === "before_start" ? "before the start" : "after the end"}`
+    ? `${w.offsetMinutes >= 60 && w.offsetMinutes % 60 === 0 ? `${w.offsetMinutes / 60} h` : `${w.offsetMinutes} min`} ${w.trigger === "before_start" ? "avant le début" : "après la fin"}`
     : TRIGGER_LABELS[w.trigger].toLowerCase();
-  return `Email ${RECIPIENT_LABELS[w.recipient].toLowerCase()} ${when}`;
+  const to = w.recipient === "host" ? "à l’hôte" : w.recipient === "attendees" ? "aux participants" : "à une adresse e-mail fixe";
+  return `E-mail ${to} ${when}`;
 }
 
 function WorkflowEditor({
@@ -75,7 +76,7 @@ function WorkflowEditor({
     >
       <input type="hidden" name="payload" value={JSON.stringify(form)} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Name" htmlFor={`wf-name-${prefix}`} error={errors.name}>
+        <FormField label="Nom" htmlFor={`wf-name-${prefix}`} error={errors.name}>
           <Input
             id={`wf-name-${prefix}`}
             value={form.name}
@@ -83,7 +84,7 @@ function WorkflowEditor({
             onChange={(e) => set({ name: e.target.value })}
           />
         </FormField>
-        <FormField label="When" htmlFor={`wf-trigger-${prefix}`}>
+        <FormField label="Quand" htmlFor={`wf-trigger-${prefix}`}>
           <Select value={form.trigger} onValueChange={(v) => set({ trigger: v as WorkflowFormInput["trigger"] })}>
             <SelectTrigger id={`wf-trigger-${prefix}`} className="w-full">
               <SelectValue />
@@ -99,7 +100,7 @@ function WorkflowEditor({
         </FormField>
         {isTimed(form.trigger) && (
           <FormField
-            label={form.trigger === "before_start" ? "Minutes before" : "Minutes after"}
+            label={form.trigger === "before_start" ? "Minutes avant" : "Minutes après"}
             htmlFor={`wf-offset-${prefix}`}
             error={errors.offsetMinutes}
           >
@@ -113,7 +114,7 @@ function WorkflowEditor({
             />
           </FormField>
         )}
-        <FormField label="Send to" htmlFor={`wf-recipient-${prefix}`}>
+        <FormField label="Envoyer à" htmlFor={`wf-recipient-${prefix}`}>
           <Select value={form.recipient} onValueChange={(v) => set({ recipient: v as WorkflowFormInput["recipient"] })}>
             <SelectTrigger id={`wf-recipient-${prefix}`} className="w-full">
               <SelectValue />
@@ -128,7 +129,7 @@ function WorkflowEditor({
           </Select>
         </FormField>
         {form.recipient === "address" && (
-          <FormField label="Email address" htmlFor={`wf-address-${prefix}`} error={errors.address}>
+          <FormField label="Adresse e-mail" htmlFor={`wf-address-${prefix}`} error={errors.address}>
             <Input
               id={`wf-address-${prefix}`}
               type="email"
@@ -138,7 +139,7 @@ function WorkflowEditor({
           </FormField>
         )}
       </div>
-      <FormField label="Subject" htmlFor={`wf-subject-${prefix}`} error={errors.subject}>
+      <FormField label="Objet" htmlFor={`wf-subject-${prefix}`} error={errors.subject}>
         <Input
           id={`wf-subject-${prefix}`}
           value={form.subject}
@@ -149,7 +150,7 @@ function WorkflowEditor({
       <FormField
         label="Message"
         htmlFor={`wf-body-${prefix}`}
-        hint={`Variables: ${TEMPLATE_VARIABLES.join(" ")}`}
+        hint={`Variables : ${TEMPLATE_VARIABLES.join(" ")}`}
         error={errors.body}
       >
         <Textarea
@@ -168,10 +169,10 @@ function WorkflowEditor({
       <div className="flex gap-2">
         <Button type="submit" disabled={pending}>
           {pending && <Spinner />}
-          Save workflow
+          Enregistrer le workflow
         </Button>
         <Button type="button" variant="ghost" onClick={onDone}>
-          Cancel
+          Annuler
         </Button>
       </div>
     </form>
@@ -188,8 +189,8 @@ export function WorkflowsPanel({ scope, workflows }: { scope: WorkflowScope; wor
     <section className="flex flex-col gap-3">
       <h2 className="font-medium">Workflows</h2>
       <p className="text-sm text-muted-foreground">
-        Automatic emails for {scope.kind === "team" ? "every event type of this team" : "this event type"}, such as
-        reminders. Times are shown in each recipient’s time zone.
+        E-mails automatiques pour {scope.kind === "team" ? "chaque type d’événement de cette équipe" : "ce type d’événement"}, comme les
+        rappels. Les horaires sont affichés dans le fuseau horaire de chaque destinataire.
       </p>
       <ul className="flex flex-col gap-2">
         {workflows.map((w) =>
@@ -211,11 +212,11 @@ export function WorkflowsPanel({ scope, workflows }: { scope: WorkflowScope; wor
                   onCheckedChange={(on) => startTransition(() => actions.toggle(scope.id, w.id, on))}
                 />
                 <FieldLabel htmlFor={`wf-on-${w.id}`} className="font-normal">
-                  On
+                  Activé
                 </FieldLabel>
               </Field>
               <Button type="button" variant="outline" size="sm" onClick={() => setEditing(w.id)}>
-                Edit
+                Modifier
               </Button>
               <Button
                 type="button"
@@ -224,7 +225,7 @@ export function WorkflowsPanel({ scope, workflows }: { scope: WorkflowScope; wor
                 disabled={busy}
                 onClick={() => startTransition(() => actions.remove(scope.id, w.id))}
               >
-                Delete
+                Supprimer
               </Button>
             </li>
           ),
@@ -234,12 +235,12 @@ export function WorkflowsPanel({ scope, workflows }: { scope: WorkflowScope; wor
         <WorkflowEditor
           scope={scope}
           id={null}
-          initial={{ ...DEFAULT_REMINDER, name: "New workflow" }}
+          initial={{ ...DEFAULT_REMINDER, name: "Nouveau workflow" }}
           onDone={() => setEditing(null)}
         />
       ) : (
         <Button type="button" variant="outline" className="self-start" onClick={() => setEditing("new")}>
-          Add workflow
+          Ajouter un workflow
         </Button>
       )}
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
+import { fr } from "date-fns/locale";
 import { CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState, useTransition } from "react";
@@ -42,8 +43,10 @@ function rangeLabel(from?: string, to?: string): string | null {
   const end = parseIsoDate(to);
   if (!start && !end) return null;
   if (start && end)
-    return from === to ? format(start, "MMM d, yyyy") : `${format(start, "MMM d")} – ${format(end, "MMM d, yyyy")}`;
-  return start ? `From ${format(start, "MMM d, yyyy")}` : `Until ${format(end!, "MMM d, yyyy")}`;
+    return from === to
+      ? format(start, "d MMM yyyy", { locale: fr })
+      : `${format(start, "d MMM", { locale: fr })} – ${format(end, "d MMM yyyy", { locale: fr })}`;
+  return start ? `Du ${format(start, "d MMM yyyy", { locale: fr })}` : `Jusqu’au ${format(end!, "d MMM yyyy", { locale: fr })}`;
 }
 
 /**
@@ -94,13 +97,13 @@ export function BookingFilters({
       >
         <SelectTrigger
           id="filter-event-type"
-          aria-label="Event type"
+          aria-label="Type d’événement"
           className={cn(control, "w-full data-[size=default]:h-11 md:w-[220px] md:data-[size=default]:h-10")}
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value={ALL_EVENT_TYPES}>All event types</SelectItem>
+          <SelectItem value={ALL_EVENT_TYPES}>Tous les types d’événements</SelectItem>
           {eventTypes.map((et) => (
             <SelectItem key={et.id} value={et.id}>
               {et.title}
@@ -112,14 +115,14 @@ export function BookingFilters({
         <Select value={values.team ?? ALL_BOOKINGS} onValueChange={(v) => go({ team: v === ALL_BOOKINGS ? undefined : v })}>
           <SelectTrigger
             id="filter-team"
-            aria-label="Team"
+            aria-label="Équipe"
             className={cn(control, "w-full data-[size=default]:h-11 md:w-[200px] md:data-[size=default]:h-10")}
           >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ALL_BOOKINGS}>Personal and team</SelectItem>
-            <SelectItem value={PERSONAL}>Personal only</SelectItem>
+            <SelectItem value={ALL_BOOKINGS}>Personnelles et équipe</SelectItem>
+            <SelectItem value={PERSONAL}>Personnelles uniquement</SelectItem>
             {teams.map((t) => (
               <SelectItem key={t.id} value={t.id}>
                 {t.name}
@@ -134,11 +137,11 @@ export function BookingFilters({
             id="filter-dates"
             type="button"
             variant="outline"
-            aria-label={`Date range: ${label ?? "any date"}`}
+            aria-label={`Plage de dates : ${label ?? "toutes les dates"}`}
             className={cn(control, "w-full justify-start gap-2 md:w-[260px]", !label && "text-muted-foreground")}
           >
             <CalendarIcon className="text-muted-foreground" aria-hidden />
-            <span className="truncate">{label ?? "Any date"}</span>
+            <span className="truncate">{label ?? "Toutes les dates"}</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
@@ -153,10 +156,10 @@ export function BookingFilters({
           />
           <div className="flex justify-end gap-2 border-t border-border p-2">
             <Button type="button" variant="ghost" className="h-9 rounded-md px-3" onClick={() => setDraft(undefined)}>
-              Reset
+              Réinitialiser
             </Button>
             <Button type="button" className="h-9 rounded-md px-3" onClick={apply}>
-              Apply
+              Appliquer
             </Button>
           </div>
         </PopoverContent>
@@ -168,7 +171,7 @@ export function BookingFilters({
           className="h-11 self-start rounded-md px-3 text-sm text-muted-foreground md:h-10 md:self-auto"
           onClick={() => go({ eventType: undefined, from: undefined, to: undefined })}
         >
-          Clear filters
+          Effacer les filtres
         </Button>
       )}
       {children && <span className="text-[13px] text-muted-foreground md:ml-auto">{children}</span>}

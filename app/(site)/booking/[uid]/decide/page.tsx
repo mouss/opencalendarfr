@@ -11,7 +11,7 @@ import { getEnv } from "@/lib/env";
 import { verifyAction } from "@/lib/security/signed-links";
 
 // The URL carries a signature: never send it as a referrer, never index it.
-export const metadata: Metadata = { title: "Confirm booking request", robots: { index: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Confirmer la demande de réservation", robots: { index: false }, referrer: "no-referrer" };
 
 /**
  * Landing page of the one-click links in the host's request email (BKG-012). Opening it changes
@@ -33,7 +33,7 @@ export default async function DecidePage({ params, searchParams }: PageProps<"/b
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-12">
         <Alert variant="destructive">
-          <AlertDescription>This link is invalid or has expired. Open your bookings dashboard to accept or reject requests.</AlertDescription>
+          <AlertDescription>Ce lien est invalide ou a expiré. Ouvrez votre tableau de bord des réservations pour accepter ou refuser les demandes.</AlertDescription>
         </Alert>
       </main>
     );
@@ -46,18 +46,18 @@ export default async function DecidePage({ params, searchParams }: PageProps<"/b
       <Card className="[--card-spacing:--spacing(6)]">
         <CardHeader>
           <CardTitle>
-            <h1 className="text-xl font-semibold">Booking request</h1>
+            <h1 className="text-xl font-semibold">Demande de réservation</h1>
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">What</dt>
+          <dt className="text-muted-foreground">Objet</dt>
           <dd className="font-medium">{b.title}</dd>
-          <dt className="text-muted-foreground">When</dt>
+          <dt className="text-muted-foreground">Quand</dt>
           <dd>
             <LocalTime start={b.startAt.getTime()} end={b.endAt.getTime()} />
           </dd>
-          <dt className="text-muted-foreground">Invitee</dt>
+          <dt className="text-muted-foreground">Invité</dt>
           <dd>
             {booker?.name} ({booker?.email})
           </dd>
@@ -66,7 +66,7 @@ export default async function DecidePage({ params, searchParams }: PageProps<"/b
           <DecisionForm signed={{ uid, exp, sig }} initial={action} />
         ) : (
           <Alert>
-            <AlertDescription>This request was already {b.status === "accepted" ? "accepted" : b.status === "rejected" ? "rejected" : "cancelled"}.</AlertDescription>
+            <AlertDescription>Cette demande a déjà été {b.status === "accepted" ? "acceptée" : b.status === "rejected" ? "refusée" : "annulée"}.</AlertDescription>
           </Alert>
         )}
         </CardContent>

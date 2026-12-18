@@ -11,10 +11,10 @@ import { listUsers, type UserFilter, USERS_PAGE_SIZE } from "@/features/admin-us
 import { settingsCardClass } from "@/features/settings/components/settings-section";
 import { requireAdmin } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Users" };
+export const metadata: Metadata = { title: "Utilisateurs" };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: "UTC" });
 
 function parseFilter(params: Record<string, string | string[] | undefined>): UserFilter {
   const role = one(params.role);
@@ -43,32 +43,32 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
 
   return (
     <>
-      <PageHeader title="Users" description={`${total} ${total === 1 ? "account" : "accounts"} on this instance.`} />
+      <PageHeader title="Utilisateurs" description={`${total} ${total > 1 ? "comptes" : "compte"} sur cette instance.`} />
       <form role="search" className="flex flex-wrap items-end gap-2">
-        <Input name="q" defaultValue={filter.query ?? ""} placeholder="Search name, email or username" aria-label="Search users" className="h-10 max-w-80 rounded-md" />
-        <select name="role" defaultValue={filter.role ?? ""} aria-label="Role" className={SELECT_CLASS}>
-          <option value="">All roles</option>
-          <option value="admin">Administrators</option>
-          <option value="user">Members</option>
+        <Input name="q" defaultValue={filter.query ?? ""} placeholder="Rechercher un nom, un e-mail ou un identifiant" aria-label="Rechercher des utilisateurs" className="h-10 max-w-80 rounded-md" />
+        <select name="role" defaultValue={filter.role ?? ""} aria-label="Rôle" className={SELECT_CLASS}>
+          <option value="">Tous les rôles</option>
+          <option value="admin">Administrateurs</option>
+          <option value="user">Membres</option>
         </select>
-        <select name="status" defaultValue={filter.status ?? ""} aria-label="Status" className={SELECT_CLASS}>
-          <option value="">Any status</option>
-          <option value="active">Active</option>
-          <option value="disabled">Disabled</option>
+        <select name="status" defaultValue={filter.status ?? ""} aria-label="Statut" className={SELECT_CLASS}>
+          <option value="">Tous les statuts</option>
+          <option value="active">Actif</option>
+          <option value="disabled">Désactivé</option>
         </select>
         <Button type="submit" variant="outline" className="h-10 rounded-md">
-          Filter
+          Filtrer
         </Button>
       </form>
       <div className={settingsCardClass}>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-4">Account</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="hidden md:table-cell">Joined</TableHead>
-              <TableHead className="hidden md:table-cell">Last active</TableHead>
+              <TableHead className="pl-4">Compte</TableHead>
+              <TableHead>Rôle</TableHead>
+              <TableHead>Statut</TableHead>
+              <TableHead className="hidden md:table-cell">Inscription</TableHead>
+              <TableHead className="hidden md:table-cell">Dernière activité</TableHead>
               <TableHead className="pr-4 text-right">
                 <span className="sr-only">Actions</span>
               </TableHead>
@@ -78,7 +78,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
             {rows.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
-                  No accounts match.
+                  Aucun compte ne correspond.
                 </TableCell>
               </TableRow>
             )}
@@ -90,14 +90,14 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
                     <span className="truncate text-xs text-muted-foreground">{row.email}</span>
                   </div>
                 </TableCell>
-                <TableCell>{row.role === "admin" ? <Badge>Administrator</Badge> : <span className="text-sm text-muted-foreground">Member</span>}</TableCell>
+                <TableCell>{row.role === "admin" ? <Badge>Administrateur</Badge> : <span className="text-sm text-muted-foreground">Membre</span>}</TableCell>
                 <TableCell>
                   {row.disabledAt ? (
-                    <Badge variant="destructive">Disabled</Badge>
+                    <Badge variant="destructive">Désactivé</Badge>
                   ) : row.emailVerified ? (
-                    <span className="text-sm">Active</span>
+                    <span className="text-sm">Actif</span>
                   ) : (
-                    <span className="text-sm text-muted-foreground">Unverified</span>
+                    <span className="text-sm text-muted-foreground">Non vérifié</span>
                   )}
                 </TableCell>
                 <TableCell className="hidden text-sm md:table-cell">{dateFormat.format(row.createdAt)}</TableCell>
@@ -117,15 +117,15 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
         <nav aria-label="Pages" className="flex items-center justify-end gap-2 text-sm">
           {page > 1 && (
             <Button asChild variant="outline" className="h-9">
-              <Link href={pageHref(page - 1)}>Previous</Link>
+              <Link href={pageHref(page - 1)}>Précédent</Link>
             </Button>
           )}
           <span className="text-muted-foreground">
-            Page {page} of {pages}
+            Page {page} sur {pages}
           </span>
           {page < pages && (
             <Button asChild variant="outline" className="h-9">
-              <Link href={pageHref(page + 1)}>Next</Link>
+              <Link href={pageHref(page + 1)}>Suivant</Link>
             </Button>
           )}
         </nav>

@@ -9,7 +9,7 @@ export function TriggerCheckboxes({ idPrefix, selected, error }: TriggerCheckbox
   const errorId = `${idPrefix}-triggers-error`;
   return (
     <FieldSet className="gap-1.5" aria-describedby={error ? errorId : undefined}>
-      <FieldLegend variant="label">Triggers</FieldLegend>
+      <FieldLegend variant="label">Déclencheurs</FieldLegend>
       <div className="grid gap-1.5 sm:grid-cols-2">
         {SUBSCRIBABLE_TRIGGERS.map((trigger) => {
           const id = `${idPrefix}-${trigger}`;

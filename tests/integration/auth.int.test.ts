@@ -271,7 +271,7 @@ describe("review hardening", () => {
       }),
     );
     const [row] = await db.select().from(user).where(eq(user.email, "ada@example.com"));
-    expect(row).toMatchObject({ timeZone: "UTC", locale: "en" });
+    expect(row).toMatchObject({ timeZone: "UTC", locale: "fr" });
   });
 
   it("keys per-IP limits on the proxy-appended address, not a spoofed left-most value", async () => {

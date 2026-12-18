@@ -17,8 +17,8 @@ type BrandingSource = Pick<ResolvedSettings, "appName" | "emailFooterText" | "em
 export function emailFooter(settings: Pick<ResolvedSettings, "appName" | "emailFooterText">, kind: "account" | "booking"): string {
   if (settings.emailFooterText) return settings.emailFooterText;
   return kind === "booking"
-    ? `Sent by ${settings.appName} on behalf of your host.`
-    : `Sent by ${settings.appName}. If you didn’t request this, you can ignore it.`;
+    ? `Envoyé par ${settings.appName} pour le compte de votre hôte.`
+    : `Envoyé par ${settings.appName}. Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail.`;
 }
 
 export function emailBranding(settings: BrandingSource, appUrl: string): EmailBranding {

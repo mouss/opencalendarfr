@@ -63,7 +63,7 @@ describe("createEmailSendHandler", () => {
     await handler([job(magic())]);
 
     expect(branding).toHaveBeenCalledOnce();
-    expect(sent[0].html).toContain("Sign in to Acme Meet");
+    expect(sent[0].html).toContain("Se connecter à Acme Meet");
   });
 
   it("rethrows transport failures so pg-boss retries the job", async () => {

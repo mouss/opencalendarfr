@@ -51,20 +51,20 @@ function DeleteUser({ target }: { target: Target }) {
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button type="button" variant="outline" className={cn(SMALL, "text-destructive")}>
-          Delete…
+          Supprimer…
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {target.name}&rsquo;s account?</AlertDialogTitle>
+          <AlertDialogTitle>Supprimer le compte de {target.name} ?</AlertDialogTitle>
           <AlertDialogDescription>
-            Their upcoming bookings are cancelled (invitees are notified), and their account, schedules, event types and bookings are
-            deleted permanently. This cannot be undone.
+            Ses réservations à venir sont annulées (les invités sont prévenus), et son compte, ses plannings, types d’événements et réservations sont
+            supprimés définitivement. Cette action est irréversible.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <form action={dispatch} className="flex flex-col gap-4">
           <input type="hidden" name="userId" value={target.id} />
-          <FormField label={`Type ${target.email} to confirm`} htmlFor={inputId} error={state.fieldErrors?.confirm}>
+          <FormField label={`Saisissez ${target.email} pour confirmer`} htmlFor={inputId} error={state.fieldErrors?.confirm}>
             <Input id={inputId} name="confirm" autoComplete="off" className="h-10 rounded-md" />
           </FormField>
           {state.status === "error" && !state.fieldErrors && (
@@ -73,10 +73,10 @@ function DeleteUser({ target }: { target: Target }) {
             </Alert>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel className="h-10 rounded-md">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="h-10 rounded-md">Annuler</AlertDialogCancel>
             <Button type="submit" disabled={pending} className="h-10 rounded-md bg-destructive-soft px-3.5 text-destructive hover:bg-destructive-soft/80">
               {pending && <Spinner />}
-              {pending ? "Deleting…" : "Delete account"}
+              {pending ? "Suppression…" : "Supprimer le compte"}
             </Button>
           </AlertDialogFooter>
         </form>
@@ -87,18 +87,18 @@ function DeleteUser({ target }: { target: Target }) {
 
 /** Row actions for one account. The server re-checks every rule (self, last admin). */
 export function UserActions({ target, isSelf }: { target: Target; isSelf: boolean }) {
-  if (isSelf) return <span className="text-xs text-muted-foreground">You</span>;
+  if (isSelf) return <span className="text-xs text-muted-foreground">Vous</span>;
   return (
     <div className="flex flex-wrap items-start justify-end gap-1.5">
       <ActionButton
         action={setUserRoleAction}
         fields={{ userId: target.id, role: target.role === "admin" ? "user" : "admin" }}
-        label={target.role === "admin" ? "Remove admin" : "Make admin"}
+        label={target.role === "admin" ? "Retirer administrateur" : "Nommer administrateur"}
       />
       <ActionButton
         action={setUserDisabledAction}
         fields={{ userId: target.id, disabled: String(!target.disabled) }}
-        label={target.disabled ? "Enable" : "Disable"}
+        label={target.disabled ? "Réactiver" : "Désactiver"}
         tone={target.disabled ? undefined : "danger"}
       />
       <DeleteUser target={target} />

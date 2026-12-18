@@ -62,10 +62,10 @@ export function AdminForm({
         description={description}
         actions={
           <>
-            {dirty && <span className="text-[13px] text-muted-foreground">Unsaved changes</span>}
+            {dirty && <span className="text-[13px] text-muted-foreground">Modifications non enregistrées</span>}
             <Button type="submit" form={id} disabled={pending} className={HEADER_BUTTON_CLASS}>
               {pending && <Spinner />}
-              {pending ? "Saving…" : "Save changes"}
+              {pending ? "Enregistrement…" : "Enregistrer les modifications"}
             </Button>
           </>
         }
@@ -224,7 +224,7 @@ export function ColorField({
       <div className="flex items-center gap-2">
         <input
           type="color"
-          aria-label={`${label} picker`}
+          aria-label={`Sélecteur ${label}`}
           value={valid ? value.toLowerCase() : placeholder}
           onChange={(e) => update(e.target.value)}
           className="h-10 w-12 shrink-0 cursor-pointer rounded-md border border-input bg-background p-1"
@@ -234,7 +234,7 @@ export function ColorField({
           name={name}
           value={value}
           onChange={(e) => update(e.target.value.trim())}
-          placeholder={`${placeholder} (default)`}
+          placeholder={`${placeholder} (par défaut)`}
           maxLength={7}
           spellCheck={false}
           className={cn(FIELD_CLASS, "font-mono")}
@@ -242,7 +242,7 @@ export function ColorField({
         />
         {value && (
           <Button type="button" variant="ghost" className="h-10 shrink-0" onClick={() => update("")}>
-            Reset
+            Réinitialiser
           </Button>
         )}
       </div>

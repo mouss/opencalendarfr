@@ -30,7 +30,7 @@ import {
 export const MAX_WEBHOOKS_PER_TEAM = 25;
 
 export const teamWebhookInputSchema = z.object({
-  url: z.string().trim().url("Enter a valid URL").max(2048),
+  url: z.string().trim().url("Saisissez une URL valide").max(2048),
   triggers: triggersSchema,
 });
 

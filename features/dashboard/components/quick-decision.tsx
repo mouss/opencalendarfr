@@ -41,13 +41,13 @@ export function QuickDecision({ bookingId, label }: { bookingId: string; label: 
   return (
     <div className="flex flex-col gap-1.5 md:items-end">
       <div className="grid grid-cols-2 gap-2 md:flex">
-        <Button type="button" variant="outline" disabled={pending} aria-label={`Decline ${label}`} className={`${buttonClass} bg-transparent`} onClick={() => decide("reject")}>
+        <Button type="button" variant="outline" disabled={pending} aria-label={`Refuser ${label}`} className={`${buttonClass} bg-transparent`} onClick={() => decide("reject")}>
           {pending && choice === "reject" && <Spinner />}
-          Decline
+          Refuser
         </Button>
-        <Button type="button" disabled={pending} aria-label={`Accept ${label}`} className={buttonClass} onClick={() => decide("accept")}>
+        <Button type="button" disabled={pending} aria-label={`Accepter ${label}`} className={buttonClass} onClick={() => decide("accept")}>
           {pending && choice === "accept" && <Spinner />}
-          Accept
+          Accepter
         </Button>
       </div>
       {state.status === "error" && (

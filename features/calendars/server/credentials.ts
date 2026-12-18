@@ -57,7 +57,7 @@ async function refreshIfNeeded(deps: IntegrationDeps, row: CredentialRow, provid
   if (provider.auth !== "oauth2" || !needsRefresh(current, deps.now())) return current;
   const client = provider.client?.(deps.env);
   const oauth = resolveOAuthUrls(provider, deps.env);
-  if (!client || !oauth) throw new IntegrationError("auth", `${provider.name} is no longer configured on this instance`);
+  if (!client || !oauth) throw new IntegrationError("auth", `${provider.name} n’est plus configuré sur cette instance`);
   return deps.db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`credential:${row.id}`}))`);
     const [fresh] = await tx.select().from(credential).where(eq(credential.id, row.id));
@@ -79,7 +79,7 @@ export async function withCredential<T>(
   fn: (ctx: ProviderContext<unknown>, provider: ProviderDefinition<unknown>, row: CredentialRow) => Promise<T>,
 ): Promise<T> {
   const [row] = await deps.db.select().from(credential).where(eq(credential.id, credentialId));
-  if (!row) throw new IntegrationError("not_found", "Credential not found");
+  if (!row) throw new IntegrationError("not_found", "Identifiant introuvable");
   const provider = getProvider(row.provider);
   try {
     const payload = await refreshIfNeeded(deps, row, provider);
@@ -90,7 +90,7 @@ export async function withCredential<T>(
     };
     return await fn(ctx, provider, row);
   } catch (error) {
-    const normalized = error instanceof IntegrationError ? error : new IntegrationError("transient", `${provider.name} request failed`);
+    const normalized = error instanceof IntegrationError ? error : new IntegrationError("transient", `La requête à ${provider.name} a échoué`);
     if (normalized.kind === "auth" && (await markCredentialInvalid(deps.db, row.id, normalized.message, deps.now()))) {
       logger.warn("integration.credential_invalid", { credentialId: row.id, provider: row.provider });
       await deps.onCredentialInvalid({ userId: row.userId, credentialId: row.id, provider, label: row.label }).catch((e) =>

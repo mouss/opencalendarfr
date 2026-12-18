@@ -14,33 +14,33 @@ const text = (max: number) => z.string().trim().max(max);
 
 function answerSchema(q: Question): z.ZodType<Answer | undefined> {
   const options = new Set(q.options);
-  const oneOf = text(100).refine((v) => options.has(v), "Pick one of the options");
+  const oneOf = text(100).refine((v) => options.has(v), "Choisissez l’une des options");
   const base: z.ZodType<Answer> = (() => {
     switch (q.type) {
       case "short_text":
-        return text(500).min(1, "This field is required");
+        return text(500).min(1, "Ce champ est obligatoire");
       case "long_text":
-        return text(5000).min(1, "This field is required");
+        return text(5000).min(1, "Ce champ est obligatoire");
       case "number":
         // Coercion would turn "" and null into 0: only real numbers and numeric strings count.
         return z
-          .union([z.number(), text(40).regex(/^-?\d+(\.\d+)?$/, "Enter a number")])
+          .union([z.number(), text(40).regex(/^-?\d+(\.\d+)?$/, "Saisissez un nombre")])
           .transform(Number)
-          .pipe(z.number().finite("Enter a number"));
+          .pipe(z.number().finite("Saisissez un nombre"));
       case "email":
-        return text(254).toLowerCase().email("Enter a valid email");
+        return text(254).toLowerCase().email("Saisissez une adresse e-mail valide");
       case "phone":
         return text(40)
           .transform((v) => v.replace(/[\s()-]/g, ""))
-          .refine((v) => PHONE_PATTERN.test(v), "Enter the number in international format, e.g. +90 555 123 4567");
+          .refine((v) => PHONE_PATTERN.test(v), "Saisissez le numéro au format international, ex. +90 555 123 4567");
       case "url":
-        return text(2000).refine((v) => /^https?:\/\/\S+$/i.test(v), "Enter a valid http(s) link");
+        return text(2000).refine((v) => /^https?:\/\/\S+$/i.test(v), "Saisissez un lien http(s) valide");
       case "select":
       case "radio":
         return oneOf;
       case "multi_select":
       case "checkbox":
-        return z.array(oneOf).max(options.size).min(1, "Pick at least one option").transform((v) => [...new Set(v)]);
+        return z.array(oneOf).max(options.size).min(1, "Choisissez au moins une option").transform((v) => [...new Set(v)]);
       case "boolean":
         return z.boolean();
     }
@@ -48,7 +48,7 @@ function answerSchema(q: Question): z.ZodType<Answer | undefined> {
   // Empty values count as "not answered".
   const empty = z.union([z.literal(""), z.literal(null), z.undefined(), z.array(z.never()).length(0)]).transform(() => undefined);
   if (q.required && !q.hidden) {
-    return q.type === "boolean" ? z.literal(true, { message: "This field is required" }) : (base as z.ZodType<Answer>);
+    return q.type === "boolean" ? z.literal(true, { message: "Ce champ est obligatoire" }) : (base as z.ZodType<Answer>);
   }
   return z.union([empty, base]).optional();
 }

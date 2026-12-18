@@ -39,18 +39,18 @@ export function LatestResponsesCard({
       <Card className="gap-0 py-0">
         <div className="flex items-center justify-between gap-3 px-4 py-3.5 md:px-5 md:py-[18px]">
           <h2 id="latest-responses" className="text-base font-semibold">
-            Latest responses
+            Dernières réponses
           </h2>
           <a
             href={`/api/routing-forms/${csvForm.id}/responses`}
             download
             className="flex min-h-11 items-center text-[13px] font-medium text-highlight-text hover:underline md:min-h-0"
           >
-            Download CSV<span className="sr-only"> of {csvForm.name}</span>
+            Télécharger le CSV<span className="sr-only"> de {csvForm.name}</span>
           </a>
         </div>
         {responses.length === 0 ? (
-          <p className="border-t border-border px-4 py-4 text-sm text-muted-foreground md:px-5">No responses yet.</p>
+          <p className="border-t border-border px-4 py-4 text-sm text-muted-foreground md:px-5">Aucune réponse pour le moment.</p>
         ) : (
           <ul>
             {responses.map((r) => {
@@ -90,7 +90,7 @@ export function RulesSummaryCard({ form, titles }: { form: Pick<RoutingFormRow, 
     <section aria-labelledby="rules-summary" className="min-w-0">
       <Card className="gap-3.5 px-4 py-4 md:px-5 md:py-[18px]">
         <h2 id="rules-summary" className="truncate text-base font-semibold">
-          {form.name} · rules
+          {form.name} · règles
         </h2>
         <ol className="flex flex-col gap-2.5">
           {rules.map((rule, i) => (
@@ -99,14 +99,14 @@ export function RulesSummaryCard({ form, titles }: { form: Pick<RoutingFormRow, 
                 {i + 1}
               </span>
               <span className="min-w-0 text-[13px] leading-normal break-words">
-                If{" "}
+                Si{" "}
                 {rule.conditions.map((c, j) => (
                   <span key={`${c.field}-${j}`}>
                     {j > 0 && ` ${rule.joiner} `}
                     <strong>{c.field}</strong> {c.operator} <strong>{c.value}</strong>
                   </span>
                 ))}{" "}
-                → {rule.kind === "message" ? <>message “{rule.target}”</> : <strong>{rule.target}</strong>}
+                → {rule.kind === "message" ? <>message « {rule.target} »</> : <strong>{rule.target}</strong>}
               </span>
             </li>
           ))}
@@ -115,9 +115,9 @@ export function RulesSummaryCard({ form, titles }: { form: Pick<RoutingFormRow, 
               ↳
             </span>
             <span className="min-w-0 text-[13px] leading-normal break-words text-muted-foreground">
-              {rules.length > 0 ? "Otherwise" : "Everyone"} →{" "}
+              {rules.length > 0 ? "Sinon" : "Tout le monde"} →{" "}
               {form.fallback.kind === "message" ? (
-                <>message “{fallbackTarget(form.fallback, titles)}”</>
+                <>message « {fallbackTarget(form.fallback, titles)} »</>
               ) : (
                 <strong className="text-foreground">{fallbackTarget(form.fallback, titles)}</strong>
               )}
@@ -125,8 +125,8 @@ export function RulesSummaryCard({ form, titles }: { form: Pick<RoutingFormRow, 
           </li>
         </ol>
         <Button asChild variant="outline" className="h-11 rounded-md bg-card px-3.5 text-[13px] md:h-9">
-          <Link href={`/routing-forms/${form.id}`} aria-label={`Edit rules of ${form.name}`}>
-            Edit rules
+          <Link href={`/routing-forms/${form.id}`} aria-label={`Modifier les règles de ${form.name}`}>
+            Modifier les règles
           </Link>
         </Button>
       </Card>

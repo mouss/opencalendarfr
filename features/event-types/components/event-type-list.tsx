@@ -40,7 +40,7 @@ function FilterBar({
     <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
       <div
         role="group"
-        aria-label="Filter"
+        aria-label="Filtrer"
         className="grid grid-cols-4 gap-0.5 rounded-[10px] bg-muted p-[3px] md:flex"
       >
         {EVENT_TYPE_FILTERS.map(({ value, label }) => {
@@ -70,8 +70,8 @@ function FilterBar({
           type="search"
           value={query}
           onChange={(e) => onQuery(e.target.value)}
-          aria-label="Search event types"
-          placeholder="Search event types"
+          aria-label="Rechercher des types d’événements"
+          placeholder="Rechercher des types d’événements"
           className="h-11 rounded-md border-input bg-card pl-9 text-sm md:h-10 dark:bg-card"
         />
       </div>
@@ -148,9 +148,9 @@ export function EventTypeList({ rows, appUrl }: { rows: EventTypeListRow[]; appU
   return (
     <>
       <FilterBar filter={filter} counts={filterCounts(rows)} onFilter={setFilter} query={query} onQuery={setQuery} />
-      <Card className="gap-0 overflow-hidden py-0" aria-label="Your event types" role="region">
+      <Card className="gap-0 overflow-hidden py-0" aria-label="Vos types d’événements" role="region">
         {visible.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-muted-foreground">No event types match.</p>
+          <p className="px-5 py-8 text-center text-sm text-muted-foreground">Aucun type d’événement ne correspond.</p>
         ) : (
           <ul>
             {visible.map((row) => {
@@ -160,8 +160,8 @@ export function EventTypeList({ rows, appUrl }: { rows: EventTypeListRow[]; appU
           </ul>
         )}
         <p className="border-t border-border bg-background px-4 py-3 text-xs text-muted-foreground md:px-5">
-          Change the order on your page with Move up and Move down in each event type’s menu. Hidden event types can
-          still be booked by their direct link.
+          Modifiez l’ordre sur votre page avec Monter et Descendre dans le menu de chaque type d’événement. Les
+          types d’événements masqués restent réservables via leur lien direct.
         </p>
       </Card>
     </>

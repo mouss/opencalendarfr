@@ -26,7 +26,7 @@ export const slotsQuerySchema = eventRefSchema
     /** Single-use link token, for link-only event types (EVT-015). */
     link: z.string().max(128).optional(),
   })
-  .refine((q) => q.end > q.start && q.end - q.start <= 45 * DAY, { message: "Window must be at most 45 days" });
+  .refine((q) => q.end > q.start && q.end - q.start <= 45 * DAY, { message: "La plage doit couvrir au maximum 45 jours" });
 
 export const holdSchema = eventRefSchema.extend({
   start: z.number().int(),
@@ -36,9 +36,9 @@ export const holdSchema = eventRefSchema.extend({
 });
 
 export const bookerSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
-  email: z.string().trim().toLowerCase().email("Enter a valid email"),
-  timeZone: z.string().refine(isValidTimeZone, "Unknown time zone"),
+  name: z.string().trim().min(1, "Le nom est obligatoire").max(100),
+  email: z.string().trim().toLowerCase().email("Saisissez une adresse e-mail valide"),
+  timeZone: z.string().refine(isValidTimeZone, "Fuseau horaire inconnu"),
   // Invalid tags would make Intl throw later (emails); canonicalize or fall back to "en".
   locale: z
     .string()
@@ -57,7 +57,7 @@ export const createBookingSchema = eventRefSchema.extend({
   start: z.number().int(),
   duration: z.number().int().positive(),
   booker: bookerSchema,
-  guests: z.array(z.string().trim().toLowerCase().email("Enter valid guest emails")).max(10).default([]),
+  guests: z.array(z.string().trim().toLowerCase().email("Saisissez des adresses e-mail d’invités valides")).max(10).default([]),
   notes: z.string().trim().max(2000).optional(),
   idempotencyKey: z.string().uuid(),
   holdToken: z.string().max(128).optional(),
@@ -68,13 +68,13 @@ export const createBookingSchema = eventRefSchema.extend({
     .string()
     .trim()
     .transform((v) => v.replace(/[\s()-]/g, ""))
-    .pipe(z.string().regex(/^\+[1-9]\d{6,14}$/, "Enter your number in international format, e.g. +1 415 555 0100"))
+    .pipe(z.string().regex(/^\+[1-9]\d{6,14}$/, "Saisissez votre numéro au format international, ex. +1 415 555 0100"))
     .optional(),
   /** Answers by question key; validated against the event type's questions (EVT-009). */
   responses: z.record(z.string().max(40), z.unknown()).default({}),
   utm: z
     .record(z.string().regex(/^utm_[a-z_]{1,30}$/), z.string().max(200))
-    .refine((v) => Object.keys(v).length <= 10, "Too many utm parameters")
+    .refine((v) => Object.keys(v).length <= 10, "Trop de paramètres utm")
     .nullable()
     .optional(),
   embed: z.boolean().optional(),

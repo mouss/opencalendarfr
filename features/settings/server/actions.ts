@@ -20,25 +20,25 @@ export async function saveProfileAction(_prev: ProfileActionState, formData: For
   const parsed = profileSettingsSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     const fieldErrors = Object.fromEntries(parsed.error.issues.map((issue) => [String(issue.path[0]), issue.message]));
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors };
+    return { status: "error", message: "Veuillez corriger les champs mis en évidence.", fieldErrors };
   }
   const result = await updateProfile(getDb(), user.id, parsed.data);
   if (!result.ok) {
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { username: "This username is already taken" } };
+    return { status: "error", message: "Veuillez corriger les champs mis en évidence.", fieldErrors: { username: "Ce nom d’utilisateur est déjà utilisé" } };
   }
   invalidatePublicContext(); // username / time zone feed the public booking context
   revalidatePath("/", "layout");
-  return { status: "success", message: "Settings saved." };
+  return { status: "success", message: "Paramètres enregistrés." };
 }
 
 /** Dashboard setup step: saves the time zone the browser reported. */
 export async function setTimeZoneAction(timeZone: string): Promise<ProfileActionState> {
   const user = await requireUser();
   if (typeof timeZone !== "string" || timeZone === "UTC" || !isValidTimeZone(timeZone)) {
-    return { status: "error", message: "We couldn't detect your time zone. Set it in Settings." };
+    return { status: "error", message: "Nous n’avons pas pu détecter votre fuseau horaire. Définissez-le dans les paramètres." };
   }
   await setTimeZone(getDb(), user.id, timeZone);
   invalidatePublicContext();
   revalidatePath("/", "layout");
-  return { status: "success", message: "Time zone saved." };
+  return { status: "success", message: "Fuseau horaire enregistré." };
 }

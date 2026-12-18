@@ -11,23 +11,23 @@ type NavItem = { href: string; label: string; icon: LucideIcon };
 const GROUPS: { label?: string; items: NavItem[] }[] = [
   {
     items: [
-      { href: "/dashboard", label: "Home", icon: House },
-      { href: "/bookings", label: "Bookings", icon: CalendarCheck },
-      { href: "/event-types", label: "Event types", icon: Layers },
-      { href: "/availability", label: "Availability", icon: Clock },
+      { href: "/dashboard", label: "Accueil", icon: House },
+      { href: "/bookings", label: "Réservations", icon: CalendarCheck },
+      { href: "/event-types", label: "Types d’événements", icon: Layers },
+      { href: "/availability", label: "Disponibilités", icon: Clock },
     ],
   },
   {
-    label: "Team",
+    label: "Équipe",
     items: [
-      { href: "/teams", label: "Teams", icon: Users },
-      { href: "/routing-forms", label: "Routing forms", icon: Route },
+      { href: "/teams", label: "Équipes", icon: Users },
+      { href: "/routing-forms", label: "Formulaires de routage", icon: Route },
     ],
   },
   {
-    label: "Integrations",
+    label: "Intégrations",
     items: [
-      { href: "/settings/calendars", label: "Calendars", icon: Calendar },
+      { href: "/settings/calendars", label: "Calendriers", icon: Calendar },
       { href: "/settings/webhooks", label: "Webhooks", icon: LinkIcon },
     ],
   },
@@ -36,7 +36,7 @@ const GROUPS: { label?: string; items: NavItem[] }[] = [
 /** Instance administration (ADM-009, ADM-011): only shown to admins; the pages check the role too. */
 const ADMIN_GROUP = { label: "Instance", items: [{ href: "/admin", label: "Administration", icon: ShieldCheck }] };
 
-const SETTINGS: NavItem = { href: "/settings/profile", label: "Settings", icon: Settings };
+const SETTINGS: NavItem = { href: "/settings/profile", label: "Paramètres", icon: Settings };
 
 function NavLink({ item, pathname, badge }: { item: NavItem; pathname: string; badge?: number }) {
   const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -55,7 +55,7 @@ function NavLink({ item, pathname, badge }: { item: NavItem; pathname: string; b
       {badge ? (
         <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 text-xs font-semibold text-highlight-foreground">
           {badge}
-          <span className="sr-only"> awaiting confirmation</span>
+          <span className="sr-only"> en attente de confirmation</span>
         </span>
       ) : null}
     </Link>
@@ -67,7 +67,7 @@ export function AppNav({ pending, isAdmin = false }: { pending: number; isAdmin?
   const pathname = usePathname();
   const groups = isAdmin ? [...GROUPS, ADMIN_GROUP] : GROUPS;
   return (
-    <nav aria-label="Main" className="flex flex-col gap-5">
+    <nav aria-label="Principale" className="flex flex-col gap-5">
       {groups.map((group) => (
         <div key={group.label ?? "main"} className="flex flex-col gap-0.5">
           {group.label && <p className="mb-1.5 px-3 text-xs font-medium text-muted-foreground">{group.label}</p>}

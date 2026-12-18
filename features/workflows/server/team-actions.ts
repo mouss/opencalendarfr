@@ -27,11 +27,11 @@ export async function saveTeamWorkflowAction(teamId: string, workflowId: string 
       await updateWorkflow(getDb(), user.id, workflowId, parsed.data);
     } else await createTeamWorkflow(getDb(), user.id, teamId, parsed.data);
   } catch (error) {
-    if (error instanceof WorkflowError || error instanceof TeamError) return { status: "error", message: "You can't change this workflow." };
+    if (error instanceof WorkflowError || error instanceof TeamError) return { status: "error", message: "Vous ne pouvez pas modifier ce workflow." };
     throw error;
   }
   revalidatePath(path(teamId));
-  return { status: "success", message: "Workflow saved." };
+  return { status: "success", message: "Workflow enregistré." };
 }
 
 export async function toggleTeamWorkflowAction(teamId: string, workflowId: string, enabled: boolean): Promise<void> {

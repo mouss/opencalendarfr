@@ -9,7 +9,7 @@ import { respondToInvitationAction } from "../server/actions";
 
 type Invitation = { id: string; teamName: string; role: string; inviterName: string | null };
 
-const article = (role: string) => (role === "admin" || role === "owner" ? "an" : "a");
+const ROLE_NAMES: Record<string, string> = { owner: "propriétaire", admin: "administrateur", member: "membre" };
 
 function Respond({ invitation }: { invitation: Invitation }) {
   const [acceptState, accept, accepting] = useActionState<ActionState>(
@@ -24,7 +24,7 @@ function Respond({ invitation }: { invitation: Invitation }) {
   const busy = accepting || declining;
   return (
     <section
-      aria-label={`Invitation to ${invitation.teamName}`}
+      aria-label={`Invitation à rejoindre ${invitation.teamName}`}
       className="flex flex-col gap-3 rounded-[12px] border border-highlight-border bg-highlight-soft px-4 py-4 md:px-5"
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-3.5">
@@ -38,13 +38,12 @@ function Respond({ invitation }: { invitation: Invitation }) {
           <p className="text-sm">
             {invitation.inviterName ? (
               <>
-                <strong className="font-semibold">{invitation.inviterName}</strong> invited you to join{" "}
+                <strong className="font-semibold">{invitation.inviterName}</strong> vous a invité à rejoindre{" "}
               </>
             ) : (
-              "You’re invited to join "
+              "Vous êtes invité à rejoindre "
             )}
-            <strong className="font-semibold">{invitation.teamName}</strong> as {article(invitation.role)}{" "}
-            {invitation.role}.
+            <strong className="font-semibold">{invitation.teamName}</strong> en tant que {ROLE_NAMES[invitation.role] ?? invitation.role}.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 md:flex">
@@ -52,19 +51,19 @@ function Respond({ invitation }: { invitation: Invitation }) {
             <Button
               variant="outline"
               disabled={busy}
-              aria-label={`Decline invitation to ${invitation.teamName}`}
+              aria-label={`Refuser l’invitation à ${invitation.teamName}`}
               className="h-11 rounded-md bg-card px-3.5 text-[13px] md:h-9"
             >
-              Decline
+              Refuser
             </Button>
           </form>
           <form action={accept} className="contents">
             <Button
               disabled={busy}
-              aria-label={`Accept invitation to ${invitation.teamName}`}
+              aria-label={`Accepter l’invitation à ${invitation.teamName}`}
               className="h-11 rounded-md px-3.5 text-[13px] md:h-9"
             >
-              Accept invitation
+              Accepter l’invitation
             </Button>
           </form>
         </div>

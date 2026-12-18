@@ -100,10 +100,10 @@ export function busyFromIcs(
 function parseCalendar(text: string): IcalComponent {
   try {
     const component = new ICAL.Component(ICAL.parse(text));
-    if (component.name !== "vcalendar") throw new Error("not a calendar");
+    if (component.name !== "vcalendar") throw new Error("ce n’est pas un calendrier");
     return component;
   } catch {
-    throw new IntegrationError("invalid", "The calendar data could not be parsed");
+    throw new IntegrationError("invalid", "Les données du calendrier n’ont pas pu être analysées");
   }
 }
 

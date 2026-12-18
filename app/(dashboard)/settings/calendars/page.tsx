@@ -6,20 +6,20 @@ import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/db/client";
 import { CalendarAccounts } from "@/features/calendars/components/calendar-accounts";
 import { ConnectMenu, ConnectProvider, ConnectStatus, ConnectTiles } from "@/features/calendars/components/connect-section";
-import { calendarsSummary, plural } from "@/features/calendars/components/display";
+import { calendarsSummary } from "@/features/calendars/components/display";
 import { listConnections } from "@/features/calendars/server/connections";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 import { listProviders } from "@/lib/integrations/registry";
 
-export const metadata: Metadata = { title: "Calendars" };
+export const metadata: Metadata = { title: "Calendriers" };
 
 const ERRORS: Record<string, string> = {
-  denied: "The connection was not authorized. Try again and accept the requested permissions.",
-  state: "The sign-in took too long or came from another session. Please try again.",
-  not_configured: "This provider isn't configured on this instance.",
-  connect_failed: "Connecting failed. Please try again.",
-  unknown_provider: "Unknown provider.",
+  denied: "La connexion n’a pas été autorisée. Réessayez et acceptez les autorisations demandées.",
+  state: "La connexion a pris trop de temps ou provient d’une autre session. Veuillez réessayer.",
+  not_configured: "Ce fournisseur n’est pas configuré sur cette instance.",
+  connect_failed: "La connexion a échoué. Veuillez réessayer.",
+  unknown_provider: "Fournisseur inconnu.",
 };
 
 const OAUTH_MARKS: Record<string, string> = { google: "G", microsoft: "Ms", zoom: "Zm" };
@@ -49,36 +49,38 @@ export default async function CalendarsPage({ searchParams }: PageProps<"/settin
     <ConnectProvider>
       <div className={PAGE_CLASS}>
         <PageHeader
-          title="Calendars"
-          description="Busy times in these calendars block your slots, and new bookings are written to one of them."
+          title="Calendriers"
+          description="Les périodes occupées de ces calendriers bloquent vos créneaux, et les nouvelles réservations sont écrites dans l’un d’eux."
           actions={<ConnectMenu oauth={oauthTiles} />}
         />
         {typeof params.connected === "string" && (
           <Alert variant="success">
-            <AlertDescription>Connected.</AlertDescription>
+            <AlertDescription>Connecté.</AlertDescription>
           </Alert>
         )}
         {typeof params.error === "string" && (
           <Alert variant="destructive">
-            <AlertDescription>{ERRORS[params.error] ?? "Something went wrong."}</AlertDescription>
+            <AlertDescription>{ERRORS[params.error] ?? "Une erreur s’est produite."}</AlertDescription>
           </Alert>
         )}
         <ConnectStatus />
 
         {connections.length === 0 ? (
           <div className="rounded-[12px] border border-border bg-card p-5 text-sm text-muted-foreground">
-            No calendars connected yet. Connect one below so its busy times block your slots.
+            Aucun calendrier connecté pour le moment. Connectez-en un ci-dessous pour que ses périodes occupées bloquent vos créneaux.
           </div>
         ) : (
           <>
-            <section aria-label="Summary" className="grid gap-2.5 sm:grid-cols-3 md:gap-4">
-              <SummaryTile label="Checked for conflicts">{plural(summary.checked, "calendar")}</SummaryTile>
-              <SummaryTile label="New bookings go to">
-                {summary.destination ? <span className="truncate">{summary.destination}</span> : <span className="text-muted-foreground">Not set</span>}
+            <section aria-label="Résumé" className="grid gap-2.5 sm:grid-cols-3 md:gap-4">
+              <SummaryTile label="Vérifiés pour les conflits">
+                {summary.checked} {summary.checked > 1 ? "calendriers" : "calendrier"}
               </SummaryTile>
-              <SummaryTile label="Connections">
+              <SummaryTile label="Nouvelles réservations vers">
+                {summary.destination ? <span className="truncate">{summary.destination}</span> : <span className="text-muted-foreground">Non défini</span>}
+              </SummaryTile>
+              <SummaryTile label="Connexions">
                 {summary.connections}
-                {summary.needsAttention > 0 && <Badge variant="warning">{summary.needsAttention} needs attention</Badge>}
+                {summary.needsAttention > 0 && <Badge variant="warning">{summary.needsAttention} à vérifier</Badge>}
               </SummaryTile>
             </section>
             <CalendarAccounts connections={connections} oauthProviders={oauthProviders.map(({ provider }) => provider.id)} />
@@ -87,7 +89,7 @@ export default async function CalendarsPage({ searchParams }: PageProps<"/settin
 
         <section id="connect" aria-labelledby="connect-title" className="flex scroll-mt-6 flex-col gap-3">
           <h2 id="connect-title" className="text-base font-semibold">
-            {connections.length === 0 ? "Connect a calendar" : "Connect another calendar"}
+            {connections.length === 0 ? "Connecter un calendrier" : "Connecter un autre calendrier"}
           </h2>
           <ConnectTiles oauth={oauthTiles} />
           {isAdmin &&
@@ -95,7 +97,7 @@ export default async function CalendarsPage({ searchParams }: PageProps<"/settin
               .filter(({ configured }) => !configured)
               .map(({ provider }) => (
                 <p key={provider.id} className="text-xs text-muted-foreground">
-                  <strong>{provider.name}</strong> is hidden because it isn&apos;t configured. {provider.configureHint}
+                  <strong>{provider.name}</strong> est masqué car il n’est pas configuré. {provider.configureHint}
                 </p>
               ))}
         </section>

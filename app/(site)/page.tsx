@@ -13,7 +13,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 text-center">
       {deleted && (
         <Alert className="w-auto">
-          <AlertDescription>Your account and its data were deleted.</AlertDescription>
+          <AlertDescription>Votre compte et ses données ont été supprimés.</AlertDescription>
         </Alert>
       )}
       <div className="flex max-w-xl flex-col gap-4">
@@ -22,10 +22,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       </div>
       <div className="flex gap-3">
         <Button asChild size="lg" className="h-10 px-5">
-          <Link href="/signup">Get started</Link>
+          <Link href="/signup">Commencer</Link>
         </Button>
         <Button asChild variant="outline" size="lg" className="h-10 px-5">
-          <Link href="/login">Sign in</Link>
+          <Link href="/login">Se connecter</Link>
         </Button>
       </div>
     </main>

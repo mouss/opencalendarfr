@@ -33,9 +33,9 @@ export function TimeZoneStep({ current, buttonClassName }: { current: boolean; b
   return (
     <>
       <div className="flex min-w-48 flex-1 flex-col gap-1">
-        <span className={cn("text-sm", current ? "font-semibold" : "font-medium")}>Set your time zone</span>
+        <span className={cn("text-sm", current ? "font-semibold" : "font-medium")}>Définissez votre fuseau horaire</span>
         <span className="text-[13px] text-muted-foreground">
-          Invitees see your hours in their own time.{label ? ` We detected ${label}.` : ""}
+          Les invités voient vos horaires dans leur propre fuseau horaire.{label ? ` Nous avons détecté ${label}.` : ""}
         </span>
         {error && (
           <span role="alert" className="text-xs text-destructive">
@@ -52,16 +52,16 @@ export function TimeZoneStep({ current, buttonClassName }: { current: boolean; b
           onClick={() =>
             startTransition(async () => {
               const result = await setTimeZoneAction(detected);
-              setError(result.status === "error" ? (result.message ?? "That didn't work.") : null);
+              setError(result.status === "error" ? (result.message ?? "La mise à jour n’a pas fonctionné.") : null);
             })
           }
         >
           {pending && <Spinner />}
-          Use {label}
+          Utiliser {label}
         </Button>
       ) : (
         <Button asChild variant={current ? "default" : "outline"} className={buttonClassName}>
-          <Link href="/settings/profile">Set time zone</Link>
+          <Link href="/settings/profile">Définir le fuseau horaire</Link>
         </Button>
       )}
     </>

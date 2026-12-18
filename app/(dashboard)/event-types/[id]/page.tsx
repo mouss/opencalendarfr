@@ -25,7 +25,7 @@ import { listSchedules } from "@/features/schedules/server/service";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Edit event type" };
+export const metadata: Metadata = { title: "Modifier le type d’événement" };
 
 async function calendarProps(userId: string) {
   const connections = await listConnections(getDb(), userId);
@@ -55,14 +55,14 @@ export default async function EditEventTypePage({ params }: PageProps<"/event-ty
   ]);
   const now = requestTime();
   const appUrl = getEnv().APP_URL;
-  const profileUrl = `${appUrl}/${user.username ?? "username"}`;
+  const profileUrl = `${appUrl}/${user.username ?? "votre-nom"}`;
   const embed = eventTypeTarget(user.username, { slug: et.slug, title: et.title, durations: durationsOf(et) });
 
   return (
     <div className={PAGE_CLASS}>
       <div className="flex flex-col gap-2">
         <Link href="/event-types" className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
-          ← Event types
+          ← Types d’événements
         </Link>
         <PageHeader
           title={et.title}
@@ -72,7 +72,7 @@ export default async function EditEventTypePage({ params }: PageProps<"/event-ty
               <>
                 {embed && <EmbedButton target={embed} appUrl={appUrl} className={`${HEADER_BUTTON_CLASS} bg-card`} />}
                 <Button asChild variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
-                  <a href={`${profileUrl}/${et.slug}`}>Open booking page ↗</a>
+                  <a href={`${profileUrl}/${et.slug}`}>Ouvrir la page de réservation ↗</a>
                 </Button>
               </>
             )
@@ -84,11 +84,11 @@ export default async function EditEventTypePage({ params }: PageProps<"/event-ty
           <Alert>
             <AlertDescription>
               <p>
-                Managed by the team <strong>{parent.teamName}</strong>. The URL
+                Géré par l’équipe <strong>{parent.teamName}</strong>.{" "}
                 {parent.lockedFields.length
-                  ? ` and these settings follow the team: ${parent.lockedFields.map((f) => LOCKABLE_LABELS[f as LockableField] ?? f).join(", ")}`
-                  : " follows the team"}
-                . Changes to them here are ignored.
+                  ? `L’URL et ces paramètres suivent l’équipe : ${parent.lockedFields.map((f) => LOCKABLE_LABELS[f as LockableField] ?? f).join(", ")}.`
+                  : "L’URL suit l’équipe."}{" "}
+                Les modifications apportées ici sont ignorées.
               </p>
             </AlertDescription>
           </Alert>

@@ -35,9 +35,9 @@ export function Combobox({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "Select…",
-  searchPlaceholder = "Search…",
-  emptyText = "No results.",
+  placeholder = "Sélectionner…",
+  searchPlaceholder = "Rechercher…",
+  emptyText = "Aucun résultat.",
   disabled,
   className,
   ...aria

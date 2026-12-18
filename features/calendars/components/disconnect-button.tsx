@@ -21,17 +21,17 @@ export function DisconnectButton({ credentialId, name }: { credentialId: string;
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="ghost" className="h-9 rounded-md px-3 text-[13px] text-muted-foreground" aria-label={`Disconnect ${name}`}>
-          Disconnect
+        <Button type="button" variant="ghost" className="h-9 rounded-md px-3 text-[13px] text-muted-foreground" aria-label={`Déconnecter ${name}`}>
+          Déconnecter
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Disconnect {name}?</AlertDialogTitle>
-          <AlertDialogDescription>Its calendars stop blocking your slots and new bookings are no longer added to them.</AlertDialogDescription>
+          <AlertDialogTitle>Déconnecter {name} ?</AlertDialogTitle>
+          <AlertDialogDescription>Ses calendriers ne bloquent plus vos créneaux et les nouvelles réservations n’y sont plus ajoutées.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="h-10 rounded-md">Cancel</AlertDialogCancel>
+          <AlertDialogCancel className="h-10 rounded-md">Annuler</AlertDialogCancel>
           <Button
             type="button"
             disabled={pending}
@@ -39,7 +39,7 @@ export function DisconnectButton({ credentialId, name }: { credentialId: string;
             onClick={() => startTransition(() => disconnectAction(credentialId))}
           >
             {pending && <Spinner />}
-            Disconnect
+            Déconnecter
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -13,14 +13,14 @@ import { requireUser } from "@/lib/auth/session";
 import { requestTime } from "@/lib/clock";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Routing forms" };
+export const metadata: Metadata = { title: "Formulaires de routage" };
 
 export default async function RoutingFormsPage() {
   const user = await requireUser();
   const db = getDb();
   const now = requestTime();
   const [overview, profile] = await Promise.all([loadRoutingOverview(db, user.id, now), getProfile(db, user.id)]);
-  const prefs = { locale: profile?.locale ?? "en", timeZone: profile?.timeZone ?? "UTC", hour12: profile?.timeFormat === 12 };
+  const prefs = { locale: profile?.locale ?? "fr", timeZone: profile?.timeZone ?? "UTC", hour12: profile?.timeFormat === 12 };
   const appUrl = getEnv().APP_URL.replace(/\/$/, "");
   const { forms, titles, trend, latest } = overview;
   const first = forms[0];
@@ -28,20 +28,20 @@ export default async function RoutingFormsPage() {
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Routing forms"
-        description="Ask a few questions first, then send people to the right event type or a message."
+        title="Formulaires de routage"
+        description="Posez d’abord quelques questions, puis envoyez les visiteurs vers le bon type d’événement ou un message."
         actions={
           <Button asChild className={HEADER_BUTTON_CLASS}>
             <Link href="/routing-forms/new">
               <Plus aria-hidden />
-              New form
+              Nouveau formulaire
             </Link>
           </Button>
         }
       />
       {!first ? (
         <Card className="gap-0 px-4 py-4 md:px-5 md:py-[18px]">
-          <p className="text-sm text-muted-foreground">No routing forms yet.</p>
+          <p className="text-sm text-muted-foreground">Aucun formulaire de routage pour le moment.</p>
         </Card>
       ) : (
         <>

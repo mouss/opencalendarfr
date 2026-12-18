@@ -59,7 +59,7 @@ async function findByICalUid(ctx: Parameters<CalendarAdapter<Cred>["listCalendar
   const res = await ensureOk(await ctx.fetch(`${API}/calendars/${enc(calendarId)}/events?${params}`, { headers: bearer(ctx.credential) }), "Google events.list");
   const json = (await res.json()) as { items?: GoogleCreated[] };
   const found = json.items?.[0];
-  if (!found) throw new IntegrationError("invalid", "Google event with this iCalUID already exists but could not be read", 409);
+  if (!found) throw new IntegrationError("invalid", "Un événement Google avec cet iCalUID existe déjà mais n’a pas pu être lu", 409);
   return found;
 }
 
@@ -156,12 +156,12 @@ export const google: ProviderDefinition<Cred> = {
     async accountLabel(fetch, accessToken) {
       const res = await ensureOk(await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { authorization: `Bearer ${accessToken}` } }), "Google userinfo");
       const json = (await res.json()) as { email?: string };
-      if (!json.email) throw new IntegrationError("invalid", "Google did not return an email");
+      if (!json.email) throw new IntegrationError("invalid", "Google n’a pas renvoyé d’adresse e-mail");
       return json.email;
     },
   },
   client: (env) => env.oauth.google,
-  configureHint: "Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET and add the Calendar API to the OAuth app.",
+  configureHint: "Définissez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET et ajoutez l’API Calendar à l’application OAuth.",
   credentialSchema: oauthCredentialSchema,
   calendar: googleCalendar,
 };

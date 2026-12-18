@@ -51,31 +51,31 @@ export function DeliveryLog({
       <Card className="gap-0 py-0">
         <div className="flex flex-wrap items-center gap-3 px-4 py-3.5 md:px-5 md:py-[18px]">
           <Heading id="deliveries-title" className="text-base font-semibold">
-            Recent deliveries
+            Derniers envois
           </Heading>
           {deliveredPercent !== null && (
             <Badge
               variant={deliveredPercent >= 95 ? "success" : deliveredPercent >= 50 ? "warning" : "danger"}
               className="h-auto rounded-full px-2 py-0.5"
             >
-              {deliveredPercent}% delivered · 7 days
+              {deliveredPercent}% d’envois réussis · 7 jours
             </Badge>
           )}
-          <div role="group" aria-label="Filter deliveries" className="ml-auto flex gap-0.5 rounded-[10px] bg-muted p-[3px]">
-            {segment("all", "All")}
-            {segment("failed", "Failed")}
+          <div role="group" aria-label="Filtrer les envois" className="ml-auto flex gap-0.5 rounded-[10px] bg-muted p-[3px]">
+            {segment("all", "Tous")}
+            {segment("failed", "Échoués")}
           </div>
         </div>
         {shown.length === 0 ? (
           <p className="border-t border-border px-4 py-4 text-sm text-muted-foreground md:px-5">
-            {rows.length === 0 ? "No deliveries yet." : "No failed deliveries."}
+            {rows.length === 0 ? "Aucun envoi pour le moment." : "Aucun envoi échoué."}
           </p>
         ) : (
           <Table className="text-[13px]">
-            <TableCaption className="sr-only">Recent webhook deliveries{filter === "failed" ? ", failed only" : ""}</TableCaption>
+            <TableCaption className="sr-only">Derniers envois de webhooks{filter === "failed" ? ", échoués uniquement" : ""}</TableCaption>
             <TableHeader className="bg-background">
               <TableRow className="hover:bg-transparent">
-                {["Time", "Event", "Endpoint", "Response", "Duration", "Attempt"].map((h) => (
+                {["Heure", "Événement", "Point de terminaison", "Réponse", "Durée", "Tentative"].map((h) => (
                   <TableHead key={h} scope="col" className="h-auto px-4 py-2.5 text-xs font-medium text-muted-foreground md:px-5">
                     {h}
                   </TableHead>
@@ -103,8 +103,8 @@ export function DeliveryLog({
                   <TableCell className="px-4 py-3 text-right md:px-5">
                     {d.retryable && (
                       <form action={redeliver.bind(null, d.id)}>
-                        <Button type="submit" variant="outline" className="h-11 rounded-md bg-card px-3 text-[13px] md:h-8" aria-label={`Retry ${d.trigger} delivery from ${d.when}`}>
-                          Retry
+                        <Button type="submit" variant="outline" className="h-11 rounded-md bg-card px-3 text-[13px] md:h-8" aria-label={`Réessayer l’envoi ${d.trigger} du ${d.when}`}>
+                          Réessayer
                         </Button>
                       </form>
                     )}

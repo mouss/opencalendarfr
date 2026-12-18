@@ -13,42 +13,42 @@ type Props = { settings: Pick<ResolvedSettings, "appName" | "description" | "hid
 export function BrandingForm({ settings, sourceUrl }: Props) {
   const [hideSource, setHideSource] = useState(settings.hideSourceLink);
   return (
-    <AdminForm id="branding-settings" title="Branding" description="The name, logo and footer people see on every page." action={saveBrandingAction}>
-      <SettingsSection id="identity" title="Identity" description="Used in page titles, headers and emails.">
+    <AdminForm id="branding-settings" title="Image de marque" description="Le nom, le logo et le pied de page visibles sur chaque page." action={saveBrandingAction}>
+      <SettingsSection id="identity" title="Identité" description="Utilisés dans les titres de page, les en-têtes et les e-mails.">
         <div className={fieldsCardClass}>
-          <TextField name="appName" label="App name" defaultValue={settings.appName} maxLength={60} required />
+          <TextField name="appName" label="Nom de l’application" defaultValue={settings.appName} maxLength={60} required />
           <TextField
             name="description"
             label="Description"
             defaultValue={settings.description}
             maxLength={200}
-            hint="Shown to search engines and link previews. Leave blank for the default."
+            hint="Affichée pour les moteurs de recherche et les aperçus de liens. Laissez vide pour la valeur par défaut."
             multiline
           />
         </div>
       </SettingsSection>
 
-      <SettingsSection id="footer" title="Footer" description="The line at the bottom of booking, sign-in and dashboard pages.">
+      <SettingsSection id="footer" title="Pied de page" description="La ligne en bas des pages de réservation, de connexion et du tableau de bord.">
         <div className={fieldsCardClass}>
           <SwitchField
             name="hidePoweredBy"
-            label="Hide “Powered by OpenCalendar”"
-            hint="Removes the attribution text from the footer."
+            label="Masquer « Propulsé par OpenCalendar »"
+            hint="Retire le texte d’attribution du pied de page."
             defaultChecked={settings.hidePoweredBy}
           />
           <SwitchField
             name="hideSourceLink"
-            label="Hide the source code link"
-            hint="The footer links to an About page instead, which always offers the source code."
+            label="Masquer le lien vers le code source"
+            hint="Le pied de page renvoie alors vers une page À propos, qui propose toujours le code source."
             defaultChecked={settings.hideSourceLink}
             onCheckedChange={setHideSource}
           />
           {hideSource && (
             <Alert>
               <AlertDescription>
-                If this server runs a modified version of OpenCalendar, the AGPL-3.0 (section 13) requires you to offer
-                its source code to everyone who uses it. The link stays on <Link href="/about" className="underline">/about</Link>;
-                make sure SOURCE_URL points to your fork (currently {sourceUrl}).
+                Si ce serveur exécute une version modifiée d’OpenCalendar, la licence AGPL-3.0 (article 13) exige que vous offriez
+                son code source à toutes les personnes qui l’utilisent. Le lien reste sur <Link href="/about" className="underline">/about</Link> ;
+                assurez-vous que SOURCE_URL pointe vers votre fork (actuellement {sourceUrl}).
               </AlertDescription>
             </Alert>
           )}

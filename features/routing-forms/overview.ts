@@ -24,7 +24,7 @@ function hostOf(url: string): string {
 
 /** Short label of where an action sends the visitor. */
 export function actionLabel(action: RoutingAction, titles: Titles): string {
-  if (action.kind === "event_type") return titles[action.eventTypeId] ?? "Deleted event type";
+  if (action.kind === "event_type") return titles[action.eventTypeId] ?? "Type d’événement supprimé";
   return action.kind === "external_url" ? hostOf(action.url) : "Message";
 }
 
@@ -67,21 +67,21 @@ export function responseSummary(fields: readonly RoutingField[], answers: Routin
   const who = (identifying.length > 0 ? identifying : answered.slice(0, 1)).slice(0, 2);
   const rest = answered.filter((f) => !who.includes(f));
   return {
-    who: who.map((f) => answerText(answers[f.key])).join(" · ") || "Anonymous",
-    answers: rest.map((f) => `${f.label || f.key}: ${answerText(answers[f.key])}`).join(" · "),
+    who: who.map((f) => answerText(answers[f.key])).join(" · ") || "Anonyme",
+    answers: rest.map((f) => `${f.label || f.key} : ${answerText(answers[f.key])}`).join(" · "),
   };
 }
 
 export type RuleSummary = {
   /** e.g. [{ field: "Team size", operator: "is", value: "51+" }] joined by `joiner`. */
   conditions: { field: string; operator: string; value: string }[];
-  joiner: "and" | "or";
+  joiner: "et" | "ou";
   target: string;
   kind: RoutingAction["kind"];
 };
 
 function conditionValue(operator: string, value: readonly string[]): string {
-  if (operator === "between") return value.join(" and ");
+  if (operator === "between") return value.join(" et ");
   if (operator === "in") return value.join(", ");
   return value[0] ?? "";
 }
@@ -95,7 +95,7 @@ export function ruleSummaries(form: { fields: readonly RoutingField[]; rules: re
       operator: OPERATOR_LABELS[c.operator],
       value: conditionValue(c.operator, c.value),
     })),
-    joiner: rule.match === "all" ? "and" : "or",
+    joiner: rule.match === "all" ? "et" : "ou",
     target: rule.action.kind === "message" ? rule.action.message : actionLabel(rule.action, titles),
     kind: rule.action.kind,
   }));
@@ -109,7 +109,7 @@ export type Outcome = { label: string; kind: "booked" | "event" | "message" };
 
 /** Outcome pill of a response: booked (a booking came of it), sent to an event type/URL, or a message. */
 export function responseOutcome(action: RoutingAction, titles: Titles, bookedEventTitle: string | null): Outcome {
-  if (bookedEventTitle !== null) return { label: `Booked · ${bookedEventTitle}`, kind: "booked" };
+  if (bookedEventTitle !== null) return { label: `Réservé · ${bookedEventTitle}`, kind: "booked" };
   return { label: `→ ${actionLabel(action, titles)}`, kind: action.kind === "message" ? "message" : "event" };
 }
 
@@ -117,7 +117,7 @@ export function responseOutcome(action: RoutingAction, titles: Titles, bookedEve
 export function responseWhen(at: number, now: number, prefs: FormatPrefs): string {
   const day = formatDate(localDateOf(at, prefs.timeZone));
   const today = localDateOf(now, prefs.timeZone);
-  if (day === formatDate(today)) return `Today ${formatTime(at, prefs)}`;
-  if (day === formatDate(addDays(today, -1))) return `Yesterday ${formatTime(at, prefs)}`;
+  if (day === formatDate(today)) return `Aujourd’hui ${formatTime(at, prefs)}`;
+  if (day === formatDate(addDays(today, -1))) return `Hier ${formatTime(at, prefs)}`;
   return new Intl.DateTimeFormat(prefs.locale, { timeZone: prefs.timeZone, day: "numeric", month: "short" }).format(at);
 }

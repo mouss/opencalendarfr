@@ -5,7 +5,7 @@ import { initials } from "../list-view";
 import type { MyTeamEventType } from "../server/list";
 
 const KIND: Record<MyTeamEventType["schedulingType"], string> = {
-  collective: "Collective",
+  collective: "Collectif",
   round_robin: "Round robin",
   managed: "Managed",
 };
@@ -15,7 +15,7 @@ function Hosts({ names }: { names: string[] }) {
   if (!names.length) return null;
   const extra = names.length - MAX_AVATARS;
   return (
-    <span className="flex shrink-0" aria-label={`Hosts: ${names.join(", ")}`} role="img">
+    <span className="flex shrink-0" aria-label={`Hôtes : ${names.join(", ")}`} role="img">
       {names.slice(0, MAX_AVATARS).map((n, i) => (
         <span
           key={`${n}-${i}`}
@@ -43,13 +43,13 @@ export function TeamEventTypes({ items }: { items: MyTeamEventType[] }) {
     <section aria-labelledby="team-types" className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
         <h2 id="team-types" className="text-base font-semibold">
-          Team event types
+          Types d’événements d’équipe
         </h2>
         <Link
           href="/teams"
           className="flex min-h-11 items-center text-[13px] font-medium text-highlight-text hover:underline md:min-h-0"
         >
-          Manage in Teams →
+          Gérer dans Équipes →
         </Link>
       </div>
       <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
@@ -65,7 +65,7 @@ export function TeamEventTypes({ items }: { items: MyTeamEventType[] }) {
                     {et.title}
                   </span>
                   <span className="truncate text-xs text-muted-foreground">
-                    {[et.teamName, KIND[et.schedulingType], `${et.durationMinutes} min`, !et.enabled && "Off"]
+                    {[et.teamName, KIND[et.schedulingType], `${et.durationMinutes} min`, !et.enabled && "Désactivé"]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

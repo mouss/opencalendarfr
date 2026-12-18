@@ -31,7 +31,7 @@ function DeleteAccountForm({ email }: { email: string }) {
   }, [state.status]);
   return (
     <form action={action} className="flex flex-col gap-4">
-      <FormField label={`Type ${email} to confirm`} htmlFor="confirm" error={state.fieldErrors?.confirm}>
+      <FormField label={`Saisissez ${email} pour confirmer`} htmlFor="confirm" error={state.fieldErrors?.confirm}>
         <Input id="confirm" name="confirm" autoComplete="off" className="h-10 rounded-md" />
       </FormField>
       {state.status === "error" && !state.fieldErrors && (
@@ -40,10 +40,10 @@ function DeleteAccountForm({ email }: { email: string }) {
         </Alert>
       )}
       <AlertDialogFooter>
-        <AlertDialogCancel className="h-10 rounded-md">Cancel</AlertDialogCancel>
+        <AlertDialogCancel className="h-10 rounded-md">Annuler</AlertDialogCancel>
         <Button type="submit" disabled={pending} className={dangerButtonClass}>
           {pending && <Spinner />}
-          {pending ? "Deleting…" : "Delete my account"}
+          {pending ? "Suppression…" : "Supprimer mon compte"}
         </Button>
       </AlertDialogFooter>
     </form>
@@ -55,21 +55,21 @@ export function DeleteAccount({ email }: { email: string }) {
   return (
     <div className="flex flex-col gap-4 rounded-[12px] border border-destructive-border bg-card p-4 sm:flex-row sm:items-center md:px-6 md:py-5">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-sm font-medium">Delete account</span>
-        <span className="text-[13px] text-muted-foreground">Cancels upcoming bookings, notifies invitees and removes your booking page.</span>
+        <span className="text-sm font-medium">Supprimer le compte</span>
+        <span className="text-[13px] text-muted-foreground">Annule les réservations à venir, prévient les invités et supprime votre page de réservation.</span>
       </div>
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button type="button" className={dangerButtonClass}>
-            Delete account…
+            Supprimer le compte…
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogTitle>Supprimer votre compte ?</AlertDialogTitle>
             <AlertDialogDescription>
-              This cancels your upcoming bookings (invitees are notified) and permanently deletes your account, schedules, event types
-              and bookings. This cannot be undone.
+              Cette action annule vos réservations à venir (les invités sont prévenus) et supprime définitivement votre compte, vos plannings, types d’événements
+              et réservations. Elle est irréversible.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <DeleteAccountForm email={email} />

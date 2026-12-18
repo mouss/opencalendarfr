@@ -18,7 +18,7 @@ export type WebhookScope = { kind: "user"; userId: string } | { kind: "team"; te
 
 export const RECENT_DELIVERIES = 20;
 
-export const triggersSchema = z.array(z.enum(SUBSCRIBABLE_TRIGGERS)).min(1, "Choose at least one trigger").max(SUBSCRIBABLE_TRIGGERS.length);
+export const triggersSchema = z.array(z.enum(SUBSCRIBABLE_TRIGGERS)).min(1, "Choisissez au moins un déclencheur").max(SUBSCRIBABLE_TRIGGERS.length);
 
 export type WebhookPatch = { active?: boolean; triggers?: string[] };
 

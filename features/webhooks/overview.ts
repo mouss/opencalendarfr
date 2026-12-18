@@ -35,23 +35,25 @@ const MINUTE = 60_000;
 /** "just now", "4 min ago", "3 h ago", "2 d ago". */
 export function timeAgo(at: number, now: number): string {
   const minutes = Math.floor(Math.max(0, now - at) / MINUTE);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 1) return "à l’instant";
+  if (minutes < 60) return `il y a ${minutes} min`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} h ago`;
-  return `${Math.floor(hours / 24)} d ago`;
+  if (hours < 24) return `il y a ${hours} h`;
+  return `il y a ${Math.floor(hours / 24)} j`;
 }
 
 /** The header line of a webhook card: the latest delivery, or the current failure streak. */
 export function lastDeliveryText(recent: readonly DeliveryFacts[], now: number): string {
   const tried = recent.filter(settled);
   const latest = tried[0];
-  if (!latest) return recent.length > 0 ? "Delivery queued" : "No deliveries yet";
+  if (!latest) return recent.length > 0 ? "Envoi en file d’attente" : "Aucun envoi pour le moment";
   const code = latest.responseStatus === null ? "" : ` · ${latest.responseStatus}`;
-  if (!unsuccessful(latest)) return `Last delivery ${timeAgo(latest.createdAt.getTime(), now)}${code}`;
+  if (!unsuccessful(latest)) return `Dernier envoi ${timeAgo(latest.createdAt.getTime(), now)}${code}`;
   const streak = tried.findIndex((d) => !unsuccessful(d));
   const failed = streak === -1 ? tried.length : streak;
-  return failed > 1 ? `Last ${failed} deliveries failed${code}` : `Last delivery failed ${timeAgo(latest.createdAt.getTime(), now)}${code}`;
+  return failed > 1
+    ? `Les ${failed} derniers envois ont échoué${code}`
+    : `Dernier envoi échoué ${timeAgo(latest.createdAt.getTime(), now)}${code}`;
 }
 
 export type ResponsePill = { label: string; tone: "success" | "danger" | "muted" };
@@ -60,17 +62,19 @@ export type ResponsePill = { label: string; tone: "success" | "danger" | "muted"
 export function responsePill(d: Pick<DeliveryFacts, "status" | "responseStatus" | "attempts">): ResponsePill {
   if (d.responseStatus !== null) {
     const ok = d.responseStatus >= 200 && d.responseStatus < 300;
-    return { label: `${d.responseStatus} ${ok ? "OK" : "Error"}`, tone: ok ? "success" : "danger" };
+    return { label: `${d.responseStatus} ${ok ? "OK" : "Erreur"}`, tone: ok ? "success" : "danger" };
   }
-  if (d.status === "pending" && d.attempts === 0) return { label: "Pending", tone: "muted" };
-  return d.status === "success" ? { label: "OK", tone: "success" } : { label: "No response", tone: "danger" };
+  if (d.status === "pending" && d.attempts === 0) return { label: "En attente", tone: "muted" };
+  return d.status === "success" ? { label: "OK", tone: "success" } : { label: "Aucune réponse", tone: "danger" };
 }
 
 /** "1", "3 of 11 · retrying", "11 of 11 · gave up", "1 · not retried". */
 export function attemptText(d: Pick<DeliveryFacts, "status" | "attempts" | "error">, maxAttempts: number): string {
   if (d.status === "success") return String(d.attempts);
-  if (d.status === "pending") return d.attempts === 0 ? "Queued" : `${d.attempts} of ${maxAttempts} · retrying`;
-  return d.attempts >= maxAttempts ? `${d.attempts} of ${maxAttempts} · gave up` : `${d.attempts} · not retried`;
+  if (d.status === "pending") {
+    return d.attempts === 0 ? "En file d’attente" : `${d.attempts} sur ${maxAttempts} · nouvel essai en cours`;
+  }
+  return d.attempts >= maxAttempts ? `${d.attempts} sur ${maxAttempts} · abandonné` : `${d.attempts} · non réessayé`;
 }
 
 /** Share of settled deliveries that succeeded, as a whole percentage; null when nothing settled. */
@@ -95,7 +99,7 @@ export function deliveryWhen(at: number, now: number, prefs: FormatPrefs): strin
   const today = localDateOf(now, prefs.timeZone);
   const time = formatTime(at, prefs);
   if (day === formatDate(today)) return time;
-  if (day === formatDate(addDays(today, -1))) return `Yesterday ${time}`;
+  if (day === formatDate(addDays(today, -1))) return `Hier ${time}`;
   return `${new Intl.DateTimeFormat(prefs.locale, { timeZone: prefs.timeZone, day: "numeric", month: "short" }).format(at)} ${time}`;
 }
 

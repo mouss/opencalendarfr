@@ -31,7 +31,7 @@ export function BookingPageStrip({
 }) {
   return (
     <Card
-      aria-label="Your booking page"
+      aria-label="Votre page de réservation"
       role="region"
       className="flex-row flex-wrap items-center gap-3 px-4 py-4 md:flex-nowrap md:gap-4 md:px-5"
     >
@@ -51,15 +51,15 @@ export function BookingPageStrip({
               href="/settings/profile"
               className="font-medium text-highlight-text underline-offset-4 hover:underline"
             >
-              Choose a username
+              Choisissez un nom d’utilisateur
             </Link>{" "}
-            to publish your booking page.
+            pour publier votre page de réservation.
           </span>
         )}
       </div>
       <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:flex-nowrap">
-        <span className={pill}>{publicCount} public</span>
-        <span className={pill}>{hiddenCount} hidden</span>
+        <span className={pill}>{publicCount} public{publicCount > 1 ? "s" : ""}</span>
+        <span className={pill}>{hiddenCount} masqué{hiddenCount > 1 ? "s" : ""}</span>
         {url && (
           <Button
             asChild
@@ -68,7 +68,7 @@ export function BookingPageStrip({
           >
             <a href={url} target="_blank" rel="noreferrer">
               <ExternalLink aria-hidden className="size-3.5" />
-              Preview page
+              Aperçu de la page
             </a>
           </Button>
         )}
@@ -76,7 +76,7 @@ export function BookingPageStrip({
           <EmbedButton
             target={embed}
             appUrl={appUrl}
-            aria-label="Embed your booking page"
+            aria-label="Intégrer votre page de réservation"
             className="h-11 rounded-md bg-transparent px-3 text-[13px] md:h-9 [&_svg]:size-3.5"
           />
         )}

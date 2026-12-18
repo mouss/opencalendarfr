@@ -6,7 +6,7 @@ import { findPublicTeam, listPublicTeamEventTypes } from "@/features/teams/serve
 
 export async function generateMetadata({ params }: PageProps<"/team/[team]">): Promise<Metadata> {
   const team = await findPublicTeam(getDb(), (await params).team);
-  return { title: team ? team.name : "Not found" };
+  return { title: team ? team.name : "Introuvable" };
 }
 
 /** Public team page listing its bookable event types (TEAM-001). */

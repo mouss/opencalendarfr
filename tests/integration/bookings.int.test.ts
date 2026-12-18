@@ -90,7 +90,7 @@ describe("createBooking (BKG-005, NFR-004)", () => {
   it("creates an accepted booking with attendees, a blocking host row and a manage token", async () => {
     const { input } = await base({ bufferAfterMinutes: 10 });
     const created = await createBooking(db, { ...input, guests: ["g@example.com"], notes: "hi" });
-    expect(created.booking).toMatchObject({ status: "accepted", sequence: 0, title: "Intro between Ada and Grace" });
+    expect(created.booking).toMatchObject({ status: "accepted", sequence: 0, title: "Intro entre Ada et Grace" });
     expect(created.booking.uid).toMatch(/^[A-Za-z0-9_-]{22}$/);
     expect(created.attendees.map((a) => [a.email, a.isGuest])).toEqual([
       ["grace@example.com", false],

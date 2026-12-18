@@ -43,7 +43,7 @@ export function EventTypeSwitch({ id, title, enabled }: { id: string; title: str
       <Switch
         checked={optimistic}
         disabled={pending}
-        aria-label={`${title} can be booked`}
+        aria-label={`${title} peut être réservé`}
         onCheckedChange={(checked) =>
           startTransition(async () => {
             setOptimistic(checked);
@@ -87,7 +87,7 @@ export function EventTypeRowMenu({
           value={url}
           variant="ghost"
           size="icon"
-          aria-label={`Copy link to ${title}`}
+          aria-label={`Copier le lien vers ${title}`}
           className={iconButton}
         />
       ) : (
@@ -100,7 +100,7 @@ export function EventTypeRowMenu({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={`More actions for ${title}`}
+            aria-label={`Plus d’actions pour ${title}`}
             disabled={pending}
             className={iconButton}
           >
@@ -111,31 +111,31 @@ export function EventTypeRowMenu({
           <DropdownMenuItem asChild>
             <Link href={`/event-types/${id}`}>
               <Pencil aria-hidden />
-              Edit
+              Modifier
             </Link>
           </DropdownMenuItem>
           {embed && (
             <DropdownMenuItem onSelect={() => setEmbedding(true)}>
               <Code2 aria-hidden />
-              Embed
+              Intégrer
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={() => run(() => duplicateEventTypeAction(id))}>
             <DuplicateIcon aria-hidden />
-            Duplicate
+            Dupliquer
           </DropdownMenuItem>
           <DropdownMenuItem disabled={first} onSelect={() => run(() => moveEventTypeAction(id, "up"))}>
             <ArrowUp aria-hidden />
-            Move up
+            Monter
           </DropdownMenuItem>
           <DropdownMenuItem disabled={last} onSelect={() => run(() => moveEventTypeAction(id, "down"))}>
             <ArrowDown aria-hidden />
-            Move down
+            Descendre
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
             <Trash2 aria-hidden />
-            Delete
+            Supprimer
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -151,16 +151,16 @@ export function EventTypeRowMenu({
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete “{title}”?</AlertDialogTitle>
+            <AlertDialogTitle>Supprimer « {title} » ?</AlertDialogTitle>
             <AlertDialogDescription>
-              Its booking link stops working and this can’t be undone. An event type with upcoming bookings can’t be
-              deleted: turn it off instead.
+              Son lien de réservation cesse de fonctionner et cette action est irréversible. Un type d’événement avec
+              des réservations à venir ne peut pas être supprimé : désactivez-le plutôt.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => run(() => deleteEventTypeAction(id))}>
-              Delete event type
+              Supprimer le type d’événement
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

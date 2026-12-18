@@ -37,9 +37,9 @@ function AssetRow({ slot }: { slot: AssetSlot }) {
       >
         {slot.url ? (
           // eslint-disable-next-line @next/next/no-img-element -- preview of our own branding route
-          <img src={slot.url} alt={`Current ${slot.label.toLowerCase()}`} className="max-h-14 max-w-14 object-contain" />
+          <img src={slot.url} alt={`Aperçu actuel : ${slot.label}`} className="max-h-14 max-w-14 object-contain" />
         ) : (
-          <span className="text-xs text-muted-foreground">Default</span>
+          <span className="text-xs text-muted-foreground">Par défaut</span>
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -47,7 +47,7 @@ function AssetRow({ slot }: { slot: AssetSlot }) {
           {slot.label}
         </label>
         <span className="text-[13px] text-muted-foreground">
-          {slot.hint} {rule.types.map((t) => ACCEPT[t].split(",")[0].slice(1).toUpperCase()).join(", ")}, up to {rule.maxBytes / 1024} KB.
+          {slot.hint} {rule.types.map((t) => ACCEPT[t].split(",")[0].slice(1).toUpperCase()).join(", ")}, jusqu’à {rule.maxBytes / 1024} Ko.
         </span>
         {message && <FieldError>{message}</FieldError>}
       </div>
@@ -64,14 +64,14 @@ function AssetRow({ slot }: { slot: AssetSlot }) {
           />
           <Button type="submit" variant="outline" disabled={uploading} className="h-9">
             {uploading && <Spinner />}
-            Upload
+            Téléverser
           </Button>
         </form>
         {slot.url && (
           <form action={reset}>
             <input type="hidden" name="kind" value={slot.kind} />
             <Button type="submit" variant="ghost" disabled={resetting} className="h-9">
-              Use default
+              Utiliser la valeur par défaut
             </Button>
           </form>
         )}
@@ -83,7 +83,7 @@ function AssetRow({ slot }: { slot: AssetSlot }) {
 /** Logo and icon uploads, each with its own form (they save immediately, not with the page). */
 export function AssetUploads({ slots }: { slots: AssetSlot[] }) {
   return (
-    <SettingsSection id="images" title="Logo and icons" description="Uploads take effect immediately. Images are stored in the database.">
+    <SettingsSection id="images" title="Logo et icônes" description="Les téléversements prennent effet immédiatement. Les images sont stockées dans la base de données.">
       <div className={cn(settingsCardClass, "divide-y divide-border")}>
         {slots.map((slot) => (
           <AssetRow key={slot.kind} slot={slot} />

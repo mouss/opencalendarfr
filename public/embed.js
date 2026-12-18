@@ -85,7 +85,7 @@
   function createFrame(calLink, config) {
     var frame = d.createElement("iframe");
     frame.src = buildUrl(calLink, config);
-    frame.title = (config && config.title) || "Booking page";
+    frame.title = (config && config.title) || "Page de réservation";
     frame.setAttribute("loading", "lazy");
     frames.push(frame);
     return frame;
@@ -176,10 +176,10 @@
     var dialog = d.createElement("div");
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-label", opts.label || "Book a meeting");
+    dialog.setAttribute("aria-label", opts.label || "Réserver une réunion");
     var close = d.createElement("button");
     close.type = "button";
-    close.setAttribute("aria-label", "Close");
+    close.setAttribute("aria-label", "Fermer");
     close.textContent = "×";
     close.addEventListener("click", closePopup);
     overlay.addEventListener("click", function (e) {
@@ -243,7 +243,7 @@
         "font:600 15px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);background:#" + hex + ";color:" + readableText(hex),
     );
     button.type = "button";
-    button.textContent = opts.text || "Book a meeting";
+    button.textContent = opts.text || "Réserver une réunion";
     button.addEventListener("click", function () {
       popup({ calLink: opts.calLink, config: opts.config });
     });

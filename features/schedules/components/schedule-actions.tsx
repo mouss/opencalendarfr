@@ -30,20 +30,20 @@ export function DeleteScheduleButton({ name, action }: { name: string; action: (
             className={cn(HEADER_BUTTON_CLASS, "h-11 text-muted-foreground md:h-10")}
           >
             <Trash2 aria-hidden />
-            Delete
+            Supprimer
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete “{name}”?</AlertDialogTitle>
+            <AlertDialogTitle>Supprimer « {name} » ?</AlertDialogTitle>
             <AlertDialogDescription>
-              Event types that use this schedule switch to your default schedule.
+              Les types d’événements qui utilisent ce planning basculent vers votre planning par défaut.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => formRef.current?.requestSubmit()}>
-              Delete schedule
+              Supprimer le planning
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

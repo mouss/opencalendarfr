@@ -83,7 +83,7 @@ export function guardedLookup(resolve: (host: string) => Promise<string[]> = def
     resolve(hostname).then(
       (addresses) => {
         if (addresses.length === 0 || addresses.some(isBlockedAddress)) {
-          callback(Object.assign(new Error("This address is not allowed (private network)"), { code: "EBLOCKED" }), "", 4);
+          callback(Object.assign(new Error("Cette adresse n’est pas autorisée (réseau privé)"), { code: "EBLOCKED" }), "", 4);
           return;
         }
         if (options.all) callback(null, addresses.map((address) => ({ address, family: isIP(address) })));
@@ -117,21 +117,21 @@ async function assertAllowedUrl(raw: string, options: SafeFetchOptions): Promise
   try {
     url = new URL(raw);
   } catch {
-    throw new IntegrationError("invalid", "Invalid URL");
+    throw new IntegrationError("invalid", "URL invalide");
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:") throw new IntegrationError("invalid", "Only http(s) URLs are allowed");
-  if (url.username || url.password) throw new IntegrationError("invalid", "Credentials in URLs are not allowed");
+  if (url.protocol !== "https:" && url.protocol !== "http:") throw new IntegrationError("invalid", "Seules les URL http(s) sont autorisées");
+  if (url.username || url.password) throw new IntegrationError("invalid", "Les identifiants dans les URL ne sont pas autorisés");
   if (options.allowPrivate) return url;
   const host = url.hostname.replace(/^\[|\]$/g, "");
   const addresses = isIP(host) ? [host] : await (options.resolve ?? defaultResolve)(host).catch(() => []);
-  if (addresses.length === 0) throw new IntegrationError("transient", "Host could not be resolved");
-  if (addresses.some(isBlockedAddress)) throw new IntegrationError("invalid", "This address is not allowed (private network)");
+  if (addresses.length === 0) throw new IntegrationError("transient", "L’hôte n’a pas pu être résolu");
+  if (addresses.some(isBlockedAddress)) throw new IntegrationError("invalid", "Cette adresse n’est pas autorisée (réseau privé)");
   return url;
 }
 
 async function readLimited(response: Response, maxBytes: number): Promise<Uint8Array> {
   const declared = Number(response.headers.get("content-length") ?? 0);
-  if (declared > maxBytes) throw new IntegrationError("invalid", "Response too large");
+  if (declared > maxBytes) throw new IntegrationError("invalid", "Réponse trop volumineuse");
   const reader = response.body?.getReader();
   if (!reader) return new Uint8Array();
   const chunks: Uint8Array[] = [];
@@ -142,7 +142,7 @@ async function readLimited(response: Response, maxBytes: number): Promise<Uint8A
     total += value.byteLength;
     if (total > maxBytes) {
       await reader.cancel();
-      throw new IntegrationError("invalid", "Response too large");
+      throw new IntegrationError("invalid", "Réponse trop volumineuse");
     }
     chunks.push(value);
   }
@@ -180,8 +180,8 @@ export function createSafeFetch(options: SafeFetchOptions): FetchLike {
         response = await doFetch(url, { ...init, redirect: "manual", signal: AbortSignal.timeout(timeoutMs) });
       } catch (error) {
         if (error instanceof IntegrationError) throw error;
-        if (isBlockedLookup(error)) throw new IntegrationError("invalid", "This address is not allowed (private network)");
-        throw new IntegrationError("transient", `Request failed (${error instanceof Error ? error.name : "Error"})`);
+        if (isBlockedLookup(error)) throw new IntegrationError("invalid", "Cette adresse n’est pas autorisée (réseau privé)");
+        throw new IntegrationError("transient", `Échec de la requête (${error instanceof Error ? error.name : "Error"})`);
       }
       const location = response.headers.get("location");
       if (response.status >= 300 && response.status < 400 && location) {
@@ -198,7 +198,7 @@ export function createSafeFetch(options: SafeFetchOptions): FetchLike {
         headers: response.headers,
       });
     }
-    throw new IntegrationError("invalid", "Too many redirects");
+    throw new IntegrationError("invalid", "Trop de redirections");
   };
 }
 
@@ -208,7 +208,7 @@ export function createProviderFetch(timeoutMs = 10_000, fetchImpl: typeof fetch 
     try {
       return await fetchImpl(url, { ...init, signal: init.signal ?? AbortSignal.timeout(timeoutMs) });
     } catch (error) {
-      throw new IntegrationError("transient", `Request failed (${error instanceof Error ? error.name : "Error"})`);
+      throw new IntegrationError("transient", `Échec de la requête (${error instanceof Error ? error.name : "Error"})`);
     }
   };
 }

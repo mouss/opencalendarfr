@@ -8,11 +8,11 @@ import { getSession } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 import { safeRedirectPath } from "@/lib/security/redirect";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Se connecter" };
 
 const NOTICES: Record<string, { tone: "success" | "error"; text: string }> = {
-  reset: { tone: "success", text: "Your password was updated. Sign in with your new password." },
-  disabled: { tone: "error", text: "This account has been disabled." },
+  reset: { tone: "success", text: "Votre mot de passe a été mis à jour. Connectez-vous avec votre nouveau mot de passe." },
+  disabled: { tone: "error", text: "Ce compte a été désactivé." },
 };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {

@@ -18,11 +18,11 @@ const isPrefetch = (headers: Headers) => /prefetch|prerender/i.test(`${headers.g
 export async function GET(request: Request, ctx: RouteContext<"/forms/[id]/route">) {
   const { id } = await ctx.params;
   if ((await overLimit("routing", clientIp(request.headers))) || (await overLimit("routingForm", id.slice(0, 64)))) {
-    return new Response("Too many requests", { status: 429 });
+    return new Response("Trop de requêtes", { status: 429 });
   }
   const db = getDb();
   const form = await getPublicForm(db, id);
-  if (!form) return new Response("Not found", { status: 404 });
+  if (!form) return new Response("Introuvable", { status: 404 });
 
   const search = new URL(request.url).searchParams;
   const params: Record<string, string[]> = {};
@@ -35,7 +35,7 @@ export async function GET(request: Request, ctx: RouteContext<"/forms/[id]/route
     return see(target.kind === "redirect" ? target.url : `/forms/${encodeURIComponent(id)}?message=${encodeURIComponent(responseId)}`);
   } catch (error) {
     if (error instanceof RoutingError) {
-      return error.code === "INVALID_ANSWERS" ? see(`/forms/${encodeURIComponent(id)}${query ? `?${query}` : ""}`) : new Response("Not found", { status: 404 });
+      return error.code === "INVALID_ANSWERS" ? see(`/forms/${encodeURIComponent(id)}${query ? `?${query}` : ""}`) : new Response("Introuvable", { status: 404 });
     }
     throw error;
   }

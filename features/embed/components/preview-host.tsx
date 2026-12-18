@@ -89,7 +89,7 @@ export function PreviewHost({
       <header className="flex items-center justify-between border-b border-border px-5 py-3">
         <span className="flex items-center gap-2">
           <span aria-hidden className="size-6 rounded-md bg-muted" />
-          <span className="text-sm font-semibold">Your website</span>
+          <span className="text-sm font-semibold">Votre site web</span>
         </span>
         <span aria-hidden className="flex gap-3">
           <Bar className="h-2.5 w-12" />
@@ -100,7 +100,7 @@ export function PreviewHost({
       <main className="mx-auto flex max-w-4xl flex-col gap-5 px-5 py-6">
         {failed && (
           <p role="alert" className="rounded-md border border-destructive/40 p-3 text-sm text-destructive">
-            The embed script could not be loaded.
+            Le script d’intégration n’a pas pu être chargé.
           </p>
         )}
         <div aria-hidden className="flex flex-col gap-2.5">

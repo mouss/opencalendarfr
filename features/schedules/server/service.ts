@@ -124,7 +124,7 @@ export async function ensureDefaultSchedule(db: Database, userId: string, timeZo
     .from(schedule)
     .where(and(eq(schedule.userId, userId), eq(schedule.isDefault, true)));
   if (existing) return existing.id;
-  return createSchedule(db, userId, { name: "Working hours", timeZone, rules: DEFAULT_RULES, overrides: [] });
+  return createSchedule(db, userId, { name: "Heures de travail", timeZone, rules: DEFAULT_RULES, overrides: [] });
 }
 
 /** The schedule an event type uses: its own, else the owner's default. */

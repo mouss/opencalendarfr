@@ -20,11 +20,11 @@ function BookingRow({ b, prefs, nextId, now }: { b: OverviewBooking; prefs: Form
   const minutes = Math.round((b.endAt - b.startAt) / 60_000);
   const isNext = b.id === nextId;
   const joinUrl = isNext ? meetingJoinUrl(b.locationValue) : null;
-  const who = b.attendeeName ?? "an invitee";
+  const who = b.attendeeName ?? "un invité";
   const day = formatDate(localDateOf(b.startAt, prefs.timeZone));
   const badge =
     b.status === "pending" ? (
-      <Badge className="h-auto rounded-full bg-warning px-2 py-0.5 text-warning-foreground">Needs confirmation</Badge>
+      <Badge className="h-auto rounded-full bg-warning px-2 py-0.5 text-warning-foreground">À confirmer</Badge>
     ) : isNext ? (
       <Badge className="h-auto rounded-full bg-highlight px-2 py-0.5 text-highlight-foreground">{relativeStart(b.startAt, now)}</Badge>
     ) : null;
@@ -45,7 +45,7 @@ function BookingRow({ b, prefs, nextId, now }: { b: OverviewBooking; prefs: Form
             {b.eventTitle}
             <span className="md:hidden"> · {who}</span>
           </span>
-          <span className="hidden truncate text-sm text-muted-foreground md:inline">with {who}</span>
+          <span className="hidden truncate text-sm text-muted-foreground md:inline">avec {who}</span>
           {badge && <span className="hidden md:inline-flex">{badge}</span>}
           {b.teamName && <TeamBadge name={b.teamName} className="shrink-0" />}
         </div>
@@ -57,18 +57,18 @@ function BookingRow({ b, prefs, nextId, now }: { b: OverviewBooking; prefs: Form
         </span>
       </div>
       {b.status === "pending" ? (
-        <QuickDecision bookingId={b.id} label={`${b.eventTitle} with ${who}`} />
+        <QuickDecision bookingId={b.id} label={`${b.eventTitle} avec ${who}`} />
       ) : joinUrl ? (
         <Button asChild className={cn(rowButton, "h-11 text-sm md:h-9 md:text-[13px]")}>
           <a href={joinUrl} target="_blank" rel="noreferrer">
-            <span className="md:hidden">Join meeting</span>
-            <span className="hidden md:inline">Join</span>
+            <span className="md:hidden">Rejoindre la réunion</span>
+            <span className="hidden md:inline">Rejoindre</span>
           </a>
         </Button>
       ) : (
         <Button asChild variant="outline" className={cn(rowButton, "hidden h-9 bg-transparent text-[13px] md:inline-flex")}>
-          <Link href={`/bookings?from=${day}&to=${day}`} aria-label={`Details: ${b.eventTitle} with ${who}`}>
-            Details
+          <Link href={`/bookings?from=${day}&to=${day}`} aria-label={`Détails : ${b.eventTitle} avec ${who}`}>
+            Détails
           </Link>
         </Button>
       )}
@@ -76,7 +76,7 @@ function BookingRow({ b, prefs, nextId, now }: { b: OverviewBooking; prefs: Form
   );
 }
 
-const DAY_WORD = { today: "Today", tomorrow: "Tomorrow" } as const;
+const DAY_WORD = { today: "Aujourd’hui", tomorrow: "Demain" } as const;
 
 /** Today's and tomorrow's bookings, grouped by day, with the next one's join button. */
 export function UpcomingCard({ groups, prefs, now }: { groups: DayGroup[]; prefs: FormatPrefs; now: number }) {
@@ -86,11 +86,11 @@ export function UpcomingCard({ groups, prefs, now }: { groups: DayGroup[]; prefs
     <Card className="gap-0 rounded-[12px] border border-border py-0 ring-0">
       <div className="flex items-center justify-between px-4 py-3.5 md:px-5 md:py-[18px]">
         <h2 id="upcoming-title" className="text-base font-semibold">
-          <span className="md:hidden">{groups[0] ? DAY_WORD[groups[0].day] : "Upcoming"}</span>
-          <span className="hidden md:inline">Upcoming</span>
+          <span className="md:hidden">{groups[0] ? DAY_WORD[groups[0].day] : "À venir"}</span>
+          <span className="hidden md:inline">À venir</span>
         </h2>
         <Link href="/bookings" className="flex min-h-11 items-center text-[13px] font-medium text-highlight-text hover:underline md:min-h-0">
-          All bookings<span className="hidden md:inline">&nbsp;→</span>
+          Toutes les réservations<span className="hidden md:inline">&nbsp;→</span>
         </Link>
       </div>
       {groups.map((group, i) => (

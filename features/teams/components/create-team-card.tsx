@@ -21,13 +21,13 @@ export function CreateTeamCard({
           <Plus className="size-5" />
         </span>
         <h2 id="create-team-heading" className="text-[15px] font-semibold">
-          Create a team
+          Créer une équipe
         </h2>
         <p className="max-w-[240px] text-[13px] leading-normal text-muted-foreground">
-          Invite people by email, then share event types that book whoever is free.
+          Invitez des personnes par e-mail, puis partagez des types d’événements qui réservent la première personne disponible.
         </p>
       </div>
-      <TeamForm action={action} appUrl={appUrl} submitLabel="Create team" stacked />
+      <TeamForm action={action} appUrl={appUrl} submitLabel="Créer l’équipe" stacked />
     </section>
   );
 }

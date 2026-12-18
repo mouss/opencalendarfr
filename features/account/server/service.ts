@@ -5,7 +5,7 @@ import { BookingFailure, type BookingDetails, cancelBySystem, listFutureActiveBo
 import { leaveAllTeams } from "@/features/teams/server/handover";
 import { errorSummary, logger } from "@/lib/logger";
 
-export const DELETION_REASON = "The host deleted their account.";
+export const DELETION_REASON = "L’hôte a supprimé son compte.";
 
 /**
  * Deletes an account (ADM-006): cancels the user's upcoming bookings first so attendees can be

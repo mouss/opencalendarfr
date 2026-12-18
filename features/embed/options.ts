@@ -35,7 +35,7 @@ export type EmbedOptions = {
   buttonPosition: FloatingPosition;
 };
 
-export const DEFAULT_BUTTON_TEXT = "Book a meeting";
+export const DEFAULT_BUTTON_TEXT = "Réserver une réunion";
 export const MIN_HEIGHT = 300;
 export const MAX_HEIGHT = 2000;
 export const MAX_TEXT_LENGTH = 60;

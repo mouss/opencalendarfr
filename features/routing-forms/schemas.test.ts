@@ -31,12 +31,12 @@ describe("routingFormSchema", () => {
     expect(issues(form({ fields: [field({ key: "Bad Key" })] }))[0]).toMatch(/^fields\.0\.key/);
     expect(issues(form({ fields: [field({ key: "1a" })] }))).not.toEqual([]);
     expect(issues(form({ fields: [field({ key: "a".repeat(41) })] }))).not.toEqual([]);
-    expect(issues(form({ fields: [field(), field()] }))).toContain("fields.1.key: Identifiers must be unique");
+    expect(issues(form({ fields: [field(), field()] }))).toContain("fields.1.key: Les identifiants doivent être uniques");
   });
 
   it("requires options for choice fields and drops them for others", () => {
-    expect(issues(form({ fields: [field({ type: "select" })] }))).toContain("fields.0.options: Add at least one option");
-    expect(issues(form({ fields: [field({ type: "radio", options: ["a", "a"] })] }))).toContain("fields.0.options: Options must be different");
+    expect(issues(form({ fields: [field({ type: "select" })] }))).toContain("fields.0.options: Ajoutez au moins une option");
+    expect(issues(form({ fields: [field({ type: "radio", options: ["a", "a"] })] }))).toContain("fields.0.options: Les options doivent être différentes");
     expect(issues(form({ fields: [field({ type: "radio", options: Array.from({ length: 51 }, (_, i) => `o${i}`) })] }))).not.toEqual([]);
     expect(routingFormSchema.parse(form({ fields: [field({ type: "text", options: ["x"] })] })).fields[0].options).toEqual([]);
   });
@@ -56,8 +56,8 @@ describe("routingFormSchema", () => {
 
   it("validates rules: existing fields, unique ids, at least one condition", () => {
     expect(issues(form({ rules: [rule()] }))).toEqual([]);
-    expect(issues(form({ rules: [rule({ conditions: [{ field: "nope", operator: "equals", value: ["x"] }] })] }))).toContain("rules.0.conditions.0.field: Pick a field");
-    expect(issues(form({ rules: [rule(), rule()] }))).toContain("rules.1.id: Duplicate rule");
+    expect(issues(form({ rules: [rule({ conditions: [{ field: "nope", operator: "equals", value: ["x"] }] })] }))).toContain("rules.0.conditions.0.field: Choisissez une question");
+    expect(issues(form({ rules: [rule(), rule()] }))).toContain("rules.1.id: Règle en doublon");
     expect(issues(form({ rules: [rule({ conditions: [] })] }))).not.toEqual([]);
   });
 
@@ -125,8 +125,8 @@ describe("answersSchema", () => {
   });
 
   it("requires required fields, treating empty values as missing", () => {
-    expect(err({})).toEqual({ name: "This field is required", tier: "This field is required" });
-    expect(err({ name: "  ", tier: "" })).toEqual({ name: "This field is required", tier: "This field is required" });
+    expect(err({})).toEqual({ name: "Ce champ est obligatoire", tier: "Ce champ est obligatoire" });
+    expect(err({ name: "  ", tier: "" })).toEqual({ name: "Ce champ est obligatoire", tier: "Ce champ est obligatoire" });
   });
 
   it("omits empty optional answers", () => {
@@ -134,20 +134,20 @@ describe("answersSchema", () => {
   });
 
   it("validates each field type", () => {
-    expect(err({ ...ok, mail: "nope" }).mail).toBe("Enter a valid email");
+    expect(err({ ...ok, mail: "nope" }).mail).toBe("Saisissez une adresse e-mail valide");
     expect(err({ ...ok, tel: "abc" }).tel).toBeDefined();
     expect(err({ ...ok, tel: "12" }).tel).toBeDefined();
-    expect(err({ ...ok, seats: "abc" }).seats).toBe("Enter a number");
+    expect(err({ ...ok, seats: "abc" }).seats).toBe("Saisissez un nombre");
     expect(schema.parse({ ...ok, seats: 3.5 }).seats).toBe(3.5);
     expect(schema.parse({ ...ok, seats: "-2" }).seats).toBe(-2);
-    expect(err({ ...ok, plan: "gold" }).plan).toBe("Pick one of the options");
+    expect(err({ ...ok, plan: "gold" }).plan).toBe("Choisissez l’une des options");
     expect(err({ ...ok, tags: ["x", "q"] })["tags.1"] ?? err({ ...ok, tags: ["x", "q"] }).tags).toBeDefined();
     expect(err({ ...ok, name: "x".repeat(501) }).name).toBeDefined();
   });
 
   it("tolerates a non-object input", () => {
-    expect(err(null)).toEqual({ name: "This field is required", tier: "This field is required" });
-    expect(err([1])).toEqual({ name: "This field is required", tier: "This field is required" });
+    expect(err(null)).toEqual({ name: "Ce champ est obligatoire", tier: "Ce champ est obligatoire" });
+    expect(err([1])).toEqual({ name: "Ce champ est obligatoire", tier: "Ce champ est obligatoire" });
   });
 });
 

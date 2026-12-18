@@ -19,10 +19,10 @@ const PATH = "/settings/webhooks";
 export type WebhookActionState = ActionState & { secret?: string };
 
 const MESSAGES: Record<string, string> = {
-  NOT_FOUND: "That webhook no longer exists.",
-  EVENT_TYPE_NOT_FOUND: "That event type no longer exists.",
-  LIMIT_REACHED: "You have reached the maximum number of webhooks.",
-  NOT_RETRYABLE: "Only failed deliveries can be retried.",
+  NOT_FOUND: "Ce webhook n’existe plus.",
+  EVENT_TYPE_NOT_FOUND: "Ce type d’événement n’existe plus.",
+  LIMIT_REACHED: "Vous avez atteint le nombre maximal de webhooks.",
+  NOT_RETRYABLE: "Seuls les envois échoués peuvent être réessayés.",
 };
 
 function failure(error: unknown): WebhookActionState {
@@ -43,14 +43,14 @@ export async function createWebhookAction(_prev: WebhookActionState, formData: F
     eventTypeId: String(formData.get("eventTypeId") ?? "") || null,
     triggers: formData.getAll("triggers").map(String),
   });
-  if (!parsed.success) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
+  if (!parsed.success) return { status: "error", message: "Veuillez corriger les champs signalés.", fieldErrors: fieldErrors(parsed.error) };
   const env = getEnv();
   const checked = await checkWebhookUrl(parsed.data.url, { allowPrivate: env.WEBHOOK_ALLOW_PRIVATE });
-  if (!checked.ok) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { url: checked.message } };
+  if (!checked.ok) return { status: "error", message: "Veuillez corriger les champs signalés.", fieldErrors: { url: checked.message } };
   try {
     const { secret } = await createWebhook(getDb(), cipherFromEnv(env), user.id, { ...parsed.data, url: checked.url });
     revalidatePath(PATH);
-    return { status: "success", message: "Webhook created. Copy the signing secret now; it won't be shown again.", secret };
+    return { status: "success", message: "Webhook créé. Copiez maintenant le secret de signature ; il ne sera plus affiché.", secret };
   } catch (error) {
     return failure(error);
   }
@@ -65,14 +65,14 @@ export async function setWebhookActiveAction(id: string, active: boolean): Promi
 export async function updateTriggersAction(id: string, _prev: WebhookActionState, formData: FormData): Promise<WebhookActionState> {
   const user = await requireUser();
   const parsed = triggersSchema.safeParse(formData.getAll("triggers").map(String));
-  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Choose at least one trigger" };
+  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Choisissez au moins un déclencheur" };
   try {
     await updateWebhook(getDb(), user.id, idSchema.parse(id), { triggers: parsed.data });
   } catch (error) {
     return failure(error);
   }
   revalidatePath(PATH);
-  return { status: "success", message: "Triggers saved." };
+  return { status: "success", message: "Déclencheurs enregistrés." };
 }
 
 export async function deleteWebhookAction(id: string): Promise<void> {
@@ -85,7 +85,7 @@ export async function rollSecretAction(id: string, _prev: WebhookActionState): P
   const user = await requireUser();
   try {
     const secret = await rollWebhookSecret(getDb(), cipherFromEnv(getEnv()), user.id, idSchema.parse(id));
-    return { status: "success", message: "New secret created. Update your receiver; the old secret no longer works.", secret };
+    return { status: "success", message: "Nouveau secret créé. Mettez à jour votre récepteur ; l’ancien secret ne fonctionne plus.", secret };
   } catch (error) {
     return failure(error);
   }
@@ -100,7 +100,7 @@ export async function pingWebhookAction(id: string, _prev: WebhookActionState): 
     return failure(error);
   }
   revalidatePath(PATH);
-  return { status: "success", message: "Test ping queued. Refresh to see the result in the delivery log." };
+  return { status: "success", message: "Ping de test mis en file d’attente. Actualisez pour voir le résultat dans le journal d’envois." };
 }
 
 export async function redeliverAction(deliveryId: string): Promise<void> {

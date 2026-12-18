@@ -43,16 +43,16 @@ export function EmailSlotPicker(props: EmailSlotPickerProps) {
           {first && last ? `${dayLabel(first, prefs)} – ${dayLabel(last, prefs)}` : ""}
         </span>
         <div className="flex gap-1">
-          <Button type="button" variant="outline" size="icon" className="rounded-md" aria-label="Previous week" disabled={!canGoBack} onClick={() => onWeek(-1)}>
+          <Button type="button" variant="outline" size="icon" className="rounded-md" aria-label="Semaine précédente" disabled={!canGoBack} onClick={() => onWeek(-1)}>
             <ChevronLeft aria-hidden />
           </Button>
-          <Button type="button" variant="outline" size="icon" className="rounded-md" aria-label="Next week" onClick={() => onWeek(1)}>
+          <Button type="button" variant="outline" size="icon" className="rounded-md" aria-label="Semaine suivante" onClick={() => onWeek(1)}>
             <ChevronRight aria-hidden />
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7" role="group" aria-label="Days">
+      <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-7" role="group" aria-label="Jours">
         {days.map((day) => {
           const key = formatDate(day);
           const count = slotsByDay.get(key)?.length ?? 0;
@@ -71,7 +71,7 @@ export function EmailSlotPicker(props: EmailSlotPickerProps) {
               )}
             >
               <span className="font-medium">{dayLabel(day, prefs)}</span>
-              <span className={active ? "text-primary-foreground" : "text-muted-foreground"}>{loading ? "…" : `${count} free`}</span>
+              <span className={active ? "text-primary-foreground" : "text-muted-foreground"}>{loading ? "…" : `${count} libre${count > 1 ? "s" : ""}`}</span>
             </button>
           );
         })}
@@ -82,20 +82,20 @@ export function EmailSlotPicker(props: EmailSlotPickerProps) {
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
             {week.message}
             <Button type="button" variant="outline" size="sm" className="rounded-md" onClick={week.retry}>
-              Try again
+              Réessayer
             </Button>
           </AlertDescription>
         </Alert>
       ) : loading && daySlots.length === 0 ? (
-        <div className="flex flex-wrap gap-2" aria-busy="true" aria-label="Loading available times">
+        <div className="flex flex-wrap gap-2" aria-busy="true" aria-label="Chargement des horaires disponibles">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="h-8 w-16" />
           ))}
         </div>
       ) : daySlots.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No free times this week. Try the next week.</p>
+        <p className="text-sm text-muted-foreground">Aucun horaire libre cette semaine. Essayez la semaine suivante.</p>
       ) : (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Available times">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Horaires disponibles">
           {daySlots.map((slot) => {
             const pressed = selected.includes(slot);
             return (

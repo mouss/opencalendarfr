@@ -31,14 +31,14 @@ const idSchema = z.string().min(1).max(64);
 const pathOf = (teamId: string): string => `/teams/${teamId}`;
 
 const MESSAGES: Record<string, string> = {
-  NOT_FOUND: "That webhook no longer exists.",
-  LIMIT_REACHED: "This team has reached the maximum number of webhooks.",
-  NOT_RETRYABLE: "Only failed deliveries can be retried.",
+  NOT_FOUND: "Ce webhook n’existe plus.",
+  LIMIT_REACHED: "Cette équipe a atteint le nombre maximal de webhooks.",
+  NOT_RETRYABLE: "Seuls les envois échoués peuvent être réessayés.",
 };
 
 function failure(error: unknown): WebhookActionState {
-  if (error instanceof TeamError) return { status: "error", message: "Only team admins can manage webhooks." };
-  if (error instanceof WebhookError) return { status: "error", message: MESSAGES[error.code] ?? "That didn't work." };
+  if (error instanceof TeamError) return { status: "error", message: "Seuls les administrateurs de l’équipe peuvent gérer les webhooks." };
+  if (error instanceof WebhookError) return { status: "error", message: MESSAGES[error.code] ?? "Une erreur est survenue." };
   throw error;
 }
 
@@ -49,14 +49,14 @@ const enqueueDelivery = async (deliveryId: string): Promise<void> => {
 export async function createTeamWebhookAction(teamId: string, _prev: WebhookActionState, formData: FormData): Promise<WebhookActionState> {
   const user = await requireUser();
   const parsed = teamWebhookInputSchema.safeParse({ url: String(formData.get("url") ?? ""), triggers: formData.getAll("triggers").map(String) });
-  if (!parsed.success) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
+  if (!parsed.success) return { status: "error", message: "Veuillez corriger les champs signalés.", fieldErrors: fieldErrors(parsed.error) };
   const env = getEnv();
   const checked = await checkWebhookUrl(parsed.data.url, { allowPrivate: env.WEBHOOK_ALLOW_PRIVATE });
-  if (!checked.ok) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { url: checked.message } };
+  if (!checked.ok) return { status: "error", message: "Veuillez corriger les champs signalés.", fieldErrors: { url: checked.message } };
   try {
     const { secret } = await createTeamWebhook(getDb(), cipherFromEnv(env), user.id, idSchema.parse(teamId), { ...parsed.data, url: checked.url });
     revalidatePath(pathOf(teamId));
-    return { status: "success", message: "Webhook created. Copy the signing secret now; it won't be shown again.", secret };
+    return { status: "success", message: "Webhook créé. Copiez maintenant le secret de signature ; il ne sera plus affiché.", secret };
   } catch (error) {
     return failure(error);
   }
@@ -71,14 +71,14 @@ export async function setTeamWebhookActiveAction(teamId: string, id: string, act
 export async function updateTeamTriggersAction(teamId: string, id: string, _prev: WebhookActionState, formData: FormData): Promise<WebhookActionState> {
   const user = await requireUser();
   const parsed = triggersSchema.safeParse(formData.getAll("triggers").map(String));
-  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Choose at least one trigger" };
+  if (!parsed.success) return { status: "error", message: parsed.error.issues[0]?.message ?? "Choisissez au moins un déclencheur" };
   try {
     await updateTeamWebhook(getDb(), user.id, idSchema.parse(teamId), idSchema.parse(id), { triggers: parsed.data });
   } catch (error) {
     return failure(error);
   }
   revalidatePath(pathOf(teamId));
-  return { status: "success", message: "Triggers saved." };
+  return { status: "success", message: "Déclencheurs enregistrés." };
 }
 
 export async function deleteTeamWebhookAction(teamId: string, id: string): Promise<void> {
@@ -91,7 +91,7 @@ export async function rollTeamSecretAction(teamId: string, id: string, _prev: We
   const user = await requireUser();
   try {
     const secret = await rollTeamWebhookSecret(getDb(), cipherFromEnv(getEnv()), user.id, idSchema.parse(teamId), idSchema.parse(id));
-    return { status: "success", message: "New secret created. Update your receiver; the old secret no longer works.", secret };
+    return { status: "success", message: "Nouveau secret créé. Mettez à jour votre récepteur ; l’ancien secret ne fonctionne plus.", secret };
   } catch (error) {
     return failure(error);
   }
@@ -106,7 +106,7 @@ export async function pingTeamWebhookAction(teamId: string, id: string, _prev: W
     return failure(error);
   }
   revalidatePath(pathOf(teamId));
-  return { status: "success", message: "Test ping queued. Refresh to see the result in the delivery log." };
+  return { status: "success", message: "Ping de test mis en file d’attente. Actualisez pour voir le résultat dans le journal d’envois." };
 }
 
 export async function redeliverTeamAction(teamId: string, deliveryId: string): Promise<void> {

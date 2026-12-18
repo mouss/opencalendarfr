@@ -14,7 +14,7 @@ describe("selectRoundRobinHost (TEAM-005/006)", () => {
   it("picks the lowest weighted load and says why", () => {
     const choice = selectRoundRobinHost([c("a", { recentBookings: 4 }), c("b", { recentBookings: 3 })], 30);
     expect(choice?.userId).toBe("b");
-    expect(choice?.reason).toMatch(/Lowest weighted load: 3 bookings in the last 30 days at weight 100, vs A with 4/);
+    expect(choice?.reason).toMatch(/Charge pondérée la plus faible : 3 réservations au cours des 30 derniers jours avec un poids de 100, contre A avec 4/);
   });
 
   it("weights scale the load", () => {
@@ -24,14 +24,14 @@ describe("selectRoundRobinHost (TEAM-005/006)", () => {
 
   it("priority breaks ties, then fewer bookings, then a fixed order", () => {
     const tiedPriority = selectRoundRobinHost([c("a"), c("b", { priority: 4 })], 30);
-    expect(tiedPriority).toMatchObject({ userId: "b", reason: expect.stringMatching(/higher priority \(highest vs medium\)/) });
+    expect(tiedPriority).toMatchObject({ userId: "b", reason: expect.stringMatching(/priorité plus élevée \(la plus haute contre moyenne\)/) });
     // Same load (2/200 = 1/100), same priority: fewer bookings wins.
     expect(selectRoundRobinHost([c("a", { recentBookings: 2, weight: 200 }), c("b", { recentBookings: 1 })], 30)).toMatchObject({
       userId: "b",
-      reason: expect.stringMatching(/fewer bookings/),
+      reason: expect.stringMatching(/moins de réservations/),
     });
-    expect(selectRoundRobinHost([c("b"), c("a")], 30)).toMatchObject({ userId: "a", reason: expect.stringMatching(/fixed order/) });
-    expect(selectRoundRobinHost([c("a", { recentBookings: 1 })], 7)?.reason).toBe("Only available host (1 booking in the last 7 days).");
+    expect(selectRoundRobinHost([c("b"), c("a")], 30)).toMatchObject({ userId: "a", reason: expect.stringMatching(/ordre fixe/) });
+    expect(selectRoundRobinHost([c("a", { recentBookings: 1 })], 7)?.reason).toBe("Seul hôte disponible (1 réservation au cours des 7 derniers jours).");
     expect(selectRoundRobinHost([], 30)).toBeNull();
   });
 

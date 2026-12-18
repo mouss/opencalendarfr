@@ -24,11 +24,11 @@ export function parsePayload<T>(formData: FormData, schema: ZodType<T>): { ok: t
   try {
     raw = JSON.parse(String(formData.get("payload") ?? ""));
   } catch {
-    return { ok: false, state: { status: "error", message: "The form could not be read. Please reload and try again." } };
+    return { ok: false, state: { status: "error", message: "Le formulaire n’a pas pu être lu. Rechargez la page et réessayez." } };
   }
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
-    return { ok: false, state: { status: "error", message: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) } };
+    return { ok: false, state: { status: "error", message: "Veuillez corriger les champs signalés.", fieldErrors: fieldErrors(parsed.error) } };
   }
   return { ok: true, data: parsed.data };
 }

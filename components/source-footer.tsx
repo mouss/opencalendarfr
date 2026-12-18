@@ -16,14 +16,14 @@ export async function SourceFooter() {
   const linkClass = "underline underline-offset-4";
   return (
     <footer className="px-4 py-3 text-center text-xs text-muted-foreground">
-      {parts.poweredBy && <>Powered by OpenCalendar · </>}
+      {parts.poweredBy && <>Propulsé par OpenCalendar · </>}
       {parts.source === "link" ? (
         <a href={getEnv().SOURCE_URL} className={linkClass} rel="noopener">
-          Source code (AGPL-3.0)
+          Code source (AGPL-3.0)
         </a>
       ) : (
         <Link href="/about" className={linkClass}>
-          About
+          À propos
         </Link>
       )}
     </footer>

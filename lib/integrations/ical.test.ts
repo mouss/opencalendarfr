@@ -143,6 +143,6 @@ describe("busyFromIcs", () => {
   });
 
   it("rejects data that isn't iCalendar", () => {
-    expect(() => busyFromIcs("<html>nope</html>", range, "UTC")).toThrow(/could not be parsed/);
+    expect(() => busyFromIcs("<html>nope</html>", range, "UTC")).toThrow(/analysées/);
   });
 });

@@ -14,16 +14,16 @@ import { ConnectionError, connectAccount, disconnectAccount, setConflictCheck, s
 import { getIntegrationDeps } from "./runtime";
 
 const MESSAGES: Record<string, string> = {
-  auth: "The server rejected these credentials. Check the username and (app-specific) password.",
-  invalid: "That address can't be used. Check the URL (private network addresses are blocked).",
-  not_found: "Nothing was found at that address. Check the URL.",
-  transient: "The server didn't respond. Try again in a moment.",
-  rate_limited: "The server is rate limiting requests. Try again in a moment.",
+  auth: "Le serveur a refusé ces identifiants. Vérifiez le nom d’utilisateur et le mot de passe (spécifique à l’application).",
+  invalid: "Cette adresse ne peut pas être utilisée. Vérifiez l’URL (les adresses réseau privées sont bloquées).",
+  not_found: "Rien n’a été trouvé à cette adresse. Vérifiez l’URL.",
+  transient: "Le serveur n’a pas répondu. Réessayez dans un instant.",
+  rate_limited: "Le serveur limite le nombre de requêtes. Réessayez dans un instant.",
 };
 
 function integrationFailure(error: unknown): ActionState {
-  if (error instanceof IntegrationError) return { status: "error", message: MESSAGES[error.kind] ?? "Connection failed." };
-  if (error instanceof ConnectionError && error.code === "NO_CALENDARS") return { status: "error", message: "No calendars were found for this account." };
+  if (error instanceof IntegrationError) return { status: "error", message: MESSAGES[error.kind] ?? "Échec de la connexion." };
+  if (error instanceof ConnectionError && error.code === "NO_CALENDARS") return { status: "error", message: "Aucun calendrier trouvé pour ce compte." };
   throw error;
 }
 
@@ -31,9 +31,9 @@ function integrationFailure(error: unknown): ActionState {
 const shortHash = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 8);
 
 const caldavSchema = z.object({
-  serverUrl: z.string().trim().url("Enter the server URL"),
-  username: z.string().trim().min(1, "Enter the username").max(200),
-  password: z.string().min(1, "Enter the password").max(500),
+  serverUrl: z.string().trim().url("Saisissez l’URL du serveur"),
+  username: z.string().trim().min(1, "Saisissez le nom d’utilisateur").max(200),
+  password: z.string().min(1, "Saisissez le mot de passe").max(500),
 });
 
 /** Connect a CalDAV account (INT-004): verified by listing its calendars before saving. */
@@ -41,12 +41,12 @@ export async function connectCaldavAction(_prev: ActionState, formData: FormData
   const user = await requireUser();
   const parsed = caldavSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])) };
+    return { status: "error", message: "Veuillez corriger les champs mis en évidence.", fieldErrors: Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])) };
   }
   const server = new URL(parsed.data.serverUrl);
   // Basic auth over plain HTTP would expose the password; only LAN installs may opt out.
   if (server.protocol !== "https:" && !getEnv().ALLOW_PRIVATE_NETWORK_INTEGRATIONS) {
-    return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { serverUrl: "Use an https:// address" } };
+    return { status: "error", message: "Veuillez corriger les champs mis en évidence.", fieldErrors: { serverUrl: "Utilisez une adresse https://" } };
   }
   try {
     const label = `${parsed.data.username}@${server.host} · ${shortHash(`${server.origin}${server.pathname}`)}`;
@@ -55,17 +55,17 @@ export async function connectCaldavAction(_prev: ActionState, formData: FormData
     return integrationFailure(error);
   }
   revalidatePath("/settings/calendars");
-  return { status: "success", message: "Calendar connected." };
+  return { status: "success", message: "Calendrier connecté." };
 }
 
-const icsSchema = z.object({ url: z.string().trim().url("Enter the feed URL").max(2048) });
+const icsSchema = z.object({ url: z.string().trim().url("Saisissez l’URL du flux").max(2048) });
 
 /** Subscribe to a read-only ICS feed for conflict checking (INT-005). */
 export async function connectIcsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
   const raw = String(formData.get("url") ?? "").replace(/^webcal:\/\//i, "https://");
   const parsed = icsSchema.safeParse({ url: raw });
-  if (!parsed.success) return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { url: parsed.error.issues[0].message } };
+  if (!parsed.success) return { status: "error", message: "Veuillez corriger les champs mis en évidence.", fieldErrors: { url: parsed.error.issues[0].message } };
   try {
     const deps = getIntegrationDeps();
     // Validate that the URL really is a calendar before saving it.
@@ -81,7 +81,7 @@ export async function connectIcsAction(_prev: ActionState, formData: FormData): 
     return integrationFailure(error);
   }
   revalidatePath("/settings/calendars");
-  return { status: "success", message: "Feed added." };
+  return { status: "success", message: "Flux ajouté." };
 }
 
 export async function toggleConflictAction(calendarId: string, enabled: boolean): Promise<void> {

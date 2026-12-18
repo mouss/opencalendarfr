@@ -16,12 +16,12 @@ export function SecretNotice({ secret }: { secret: string }) {
   };
   return (
     <div className="flex flex-col gap-2 rounded-md border border-border bg-accent p-3">
-      <p className="text-sm font-medium">Signing secret (shown once)</p>
-      <code className="break-all rounded bg-card px-2 py-1 text-xs" aria-label="Signing secret">
+      <p className="text-sm font-medium">Secret de signature (affiché une seule fois)</p>
+      <code className="break-all rounded bg-card px-2 py-1 text-xs" aria-label="Secret de signature">
         {secret}
       </code>
       <Button type="button" variant="outline" size="sm" className="self-start" onClick={copy}>
-        {copied ? "Copied" : "Copy secret"}
+        {copied ? "Copié" : "Copier le secret"}
       </Button>
     </div>
   );

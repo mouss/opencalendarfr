@@ -55,10 +55,10 @@ export function ConnectProvider({ children }: { children: ReactNode }) {
           {target?.kind === "caldav" && (
             <>
               <DialogHeader>
-                <DialogTitle>Connect a CalDAV calendar</DialogTitle>
+                <DialogTitle>Connecter un calendrier CalDAV</DialogTitle>
                 <DialogDescription>
-                  iCloud, Fastmail, Nextcloud or any CalDAV server. Busy times block your slots; bookings are written
-                  back.
+                  iCloud, Fastmail, Nextcloud ou n’importe quel serveur CalDAV. Les plages occupées bloquent vos créneaux ; les
+                  réservations y sont écrites.
                 </DialogDescription>
               </DialogHeader>
               <CaldavForm key={target.preset} initialPreset={target.preset} onConnected={connected} />
@@ -67,9 +67,9 @@ export function ConnectProvider({ children }: { children: ReactNode }) {
           {target?.kind === "feed" && (
             <>
               <DialogHeader>
-                <DialogTitle>Add a calendar feed</DialogTitle>
+                <DialogTitle>Ajouter un flux de calendrier</DialogTitle>
                 <DialogDescription>
-                  Any ICS or webcal link. Read-only: its events block your availability.
+                  Tout lien ICS ou webcal. Lecture seule : ses événements bloquent vos disponibilités.
                 </DialogDescription>
               </DialogHeader>
               <IcsFeedForm onConnected={connected} />
@@ -98,13 +98,13 @@ export const tileClass =
   "flex min-h-11 flex-col items-start gap-2 rounded-[12px] border border-border bg-card p-4 text-left text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const TILES: { label: string; hint: string; mark: ReactNode; target: ConnectTarget }[] = [
-  { label: "iCloud", hint: "App-specific password", mark: "iC", target: { kind: "caldav", preset: "icloud" } },
+  { label: "iCloud", hint: "Mot de passe spécifique à l’application", mark: "iC", target: { kind: "caldav", preset: "icloud" } },
   { label: "Fastmail", hint: "CalDAV", mark: "Fm", target: { kind: "caldav", preset: "fastmail" } },
   { label: "Nextcloud", hint: "CalDAV", mark: "Nc", target: { kind: "caldav", preset: "nextcloud" } },
-  { label: "Other CalDAV", hint: "Any server URL", mark: "Dv", target: { kind: "caldav", preset: "other" } },
+  { label: "Autre CalDAV", hint: "URL de n’importe quel serveur", mark: "Dv", target: { kind: "caldav", preset: "other" } },
   {
-    label: "Calendar feed",
-    hint: "ICS link, read-only",
+    label: "Flux de calendrier",
+    hint: "Lien ICS, lecture seule",
     mark: <Rss className="size-[18px]" aria-hidden />,
     target: { kind: "feed" },
   },
@@ -132,7 +132,7 @@ export function ConnectMenu({ oauth }: { oauth: OAuthTile[] }) {
       <DropdownMenuTrigger asChild>
         <Button className={HEADER_BUTTON_CLASS}>
           <Plus aria-hidden />
-          Connect a calendar
+          Connecter un calendrier
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
@@ -161,10 +161,10 @@ export function ConnectTiles({ oauth }: { oauth: OAuthTile[] }) {
         <a
           key={provider.id}
           href={`/api/integrations/${provider.id}/connect`}
-          aria-label={`Connect ${provider.name}`}
+          aria-label={`Connecter ${provider.name}`}
           className={tileClass}
         >
-          <TileBody label={provider.name} hint="Sign in" mark={provider.mark} />
+          <TileBody label={provider.name} hint="Se connecter" mark={provider.mark} />
         </a>
       ))}
       {TILES.map((tile) => (

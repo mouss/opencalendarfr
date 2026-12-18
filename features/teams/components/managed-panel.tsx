@@ -31,20 +31,20 @@ export function ManagedPanel({
   };
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-medium">Assignment and locked fields</h2>
+      <h2 className="font-medium">Attribution et champs verrouillés</h2>
       <p className="text-sm text-muted-foreground">
-        Each assigned member gets their own copy at their own URL. Locked fields always follow this template; members
-        can change the rest.
+        Chaque membre assigné reçoit sa propre copie à sa propre URL. Les champs verrouillés suivent toujours ce modèle ;
+        les membres peuvent modifier le reste.
       </p>
       <PayloadForm
         action={action}
         payload={{ assignees: [...assigned], lockedFields: [...locked] }}
-        submitLabel="Save assignments"
+        submitLabel="Enregistrer les attributions"
       >
         {() => (
           <div className="grid gap-4 sm:grid-cols-2">
             <FieldSet className="gap-2">
-              <FieldLegend variant="label">Assigned members</FieldLegend>
+              <FieldLegend variant="label">Membres assignés</FieldLegend>
               {members.map((m) => (
                 <Field key={m.userId} orientation="horizontal">
                   <Checkbox
@@ -59,7 +59,7 @@ export function ManagedPanel({
               ))}
             </FieldSet>
             <FieldSet className="gap-2">
-              <FieldLegend variant="label">Locked fields</FieldLegend>
+              <FieldLegend variant="label">Champs verrouillés</FieldLegend>
               {(Object.keys(LOCKABLE_LABELS) as LockableField[]).map((f) => (
                 <Field key={f} orientation="horizontal">
                   <Checkbox

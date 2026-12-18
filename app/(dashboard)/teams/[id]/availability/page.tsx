@@ -22,7 +22,7 @@ import {
 } from "@/lib/availability/tz";
 import { requestTime } from "@/lib/clock";
 
-export const metadata: Metadata = { title: "Team availability" };
+export const metadata: Metadata = { title: "Disponibilités de l’équipe" };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
@@ -77,28 +77,28 @@ export default async function TeamAvailabilityPage({ params, searchParams }: Pag
           {team.name}
         </Link>
         <PageHeader
-          title="Team availability"
-          description={`Working hours and busy time for everyone in ${team.name}, in ${timeZone.replaceAll("_", " ")}.`}
+          title="Disponibilités de l’équipe"
+          description={`Heures de travail et périodes occupées de tous les membres de ${team.name}, dans le fuseau ${timeZone.replaceAll("_", " ")}.`}
         />
       </div>
-      <nav aria-label="Period" className="flex flex-wrap items-center justify-between gap-2">
+      <nav aria-label="Période" className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex gap-2">
           <Button asChild variant="outline" className="h-11 rounded-md bg-card px-3.5 text-[13px] md:h-9">
             <Link href={link(formatDate(addDays(first, -days)), view)}>
               <ChevronLeft aria-hidden />
-              Previous
+              Précédent
             </Link>
           </Button>
           <Button asChild variant="outline" className="h-11 rounded-md bg-card px-3.5 text-[13px] md:h-9">
             <Link href={link(formatDate(addDays(first, days)), view)}>
-              Next
+              Suivant
               <ChevronRight aria-hidden />
             </Link>
           </Button>
         </div>
         <div className="flex gap-0.5 rounded-md bg-muted p-0.5">
-          {segment("day", "Day")}
-          {segment("week", "Week")}
+          {segment("day", "Jour")}
+          {segment("week", "Semaine")}
         </div>
       </nav>
       <Card className="gap-0 px-4 py-4 md:px-5 md:py-[18px]">

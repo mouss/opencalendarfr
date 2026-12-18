@@ -17,16 +17,16 @@ describe("zoneClock", () => {
   const now = new Date("2026-09-29T18:30:00Z");
 
   it("shows the offset and the 24-hour wall time", () => {
-    expect(zoneClock("Europe/Istanbul", now, false)).toBe("GMT+3 · 21:30 now");
+    expect(zoneClock("Europe/Istanbul", now, false)).toBe("UTC+3 · 21:30 maintenant");
   });
 
   it("shows 12-hour time when asked", () => {
-    expect(zoneClock("Europe/Istanbul", now, true)).toBe("GMT+3 · 9:30 PM now");
+    expect(zoneClock("Europe/Istanbul", now, true)).toBe("UTC+3 · 9:30 PM maintenant");
   });
 
   it("handles UTC and half-hour offsets", () => {
-    expect(zoneClock("UTC", now, false)).toMatch(/^GMT(\+0)? · 18:30 now$/);
-    expect(zoneClock("Asia/Kolkata", now, false)).toBe("GMT+5:30 · 00:00 now");
+    expect(zoneClock("UTC", now, false)).toMatch(/^UTC(\+0)? · 18:30 maintenant$/);
+    expect(zoneClock("Asia/Kolkata", now, false)).toBe("UTC+5:30 · 00:00 maintenant");
   });
 
   it("returns an empty string for an unknown zone", () => {

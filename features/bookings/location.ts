@@ -5,7 +5,7 @@ import type { ChosenLocation } from "./server/service";
 
 /** What the booking page shows for a location before booking (details only after booking). */
 export function publicLocationLabel(loc: EventTypeLocationView): string {
-  if (loc.kind === "in_person" && loc.value) return `In person: ${loc.value}`;
+  if (loc.kind === "in_person" && loc.value) return `En personne : ${loc.value}`;
   return LOCATION_LABELS[loc.kind];
 }
 

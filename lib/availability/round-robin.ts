@@ -10,7 +10,7 @@
  * The reason is a short sentence stored on the booking ("why did Alice get this?").
  */
 
-export const PRIORITY_LABELS = ["lowest", "low", "medium", "high", "highest"] as const;
+export const PRIORITY_LABELS = ["la plus basse", "basse", "moyenne", "haute", "la plus haute"] as const;
 
 export interface RoundRobinCandidate {
   readonly userId: string;
@@ -35,16 +35,16 @@ function compare(a: RoundRobinCandidate, b: RoundRobinCandidate): number {
 }
 
 function explain(chosen: RoundRobinCandidate, runnerUp: RoundRobinCandidate | undefined, windowDays: number): string {
-  const count = `${chosen.recentBookings} booking${chosen.recentBookings === 1 ? "" : "s"} in the last ${windowDays} days`;
-  if (!runnerUp) return `Only available host (${count}).`;
+  const count = `${chosen.recentBookings} ${chosen.recentBookings > 1 ? "réservations" : "réservation"} au cours des ${windowDays} derniers jours`;
+  if (!runnerUp) return `Seul hôte disponible (${count}).`;
   if (load(chosen) < load(runnerUp)) {
-    return `Lowest weighted load: ${count} at weight ${chosen.weight}, vs ${runnerUp.name} with ${runnerUp.recentBookings} at weight ${runnerUp.weight}.`;
+    return `Charge pondérée la plus faible : ${count} avec un poids de ${chosen.weight}, contre ${runnerUp.name} avec ${runnerUp.recentBookings} et un poids de ${runnerUp.weight}.`;
   }
   if (chosen.priority > runnerUp.priority) {
-    return `Tied on load with ${runnerUp.name}; higher priority (${PRIORITY_LABELS[chosen.priority]} vs ${PRIORITY_LABELS[runnerUp.priority]}).`;
+    return `Égalité de charge avec ${runnerUp.name} ; priorité plus élevée (${PRIORITY_LABELS[chosen.priority]} contre ${PRIORITY_LABELS[runnerUp.priority]}).`;
   }
-  if (chosen.recentBookings < runnerUp.recentBookings) return `Tied on load and priority with ${runnerUp.name}; fewer bookings (${count}).`;
-  return `Tied with ${runnerUp.name} on load, priority and bookings; picked in a fixed order.`;
+  if (chosen.recentBookings < runnerUp.recentBookings) return `Égalité de charge et de priorité avec ${runnerUp.name} ; moins de réservations (${count}).`;
+  return `Égalité avec ${runnerUp.name} sur la charge, la priorité et le nombre de réservations ; choisi dans un ordre fixe.`;
 }
 
 export function selectRoundRobinHost(candidates: readonly RoundRobinCandidate[], windowDays: number): RoundRobinChoice | null {

@@ -144,7 +144,7 @@ describe("seats (EVT-012)", () => {
     expect([a.seat?.notes, b.seat?.notes]).toEqual(["seat one only", "seat two only"]);
     expect(b.joined).toBe(true);
     expect(b.booking.id).toBe(a.booking.id);
-    expect(a.booking.title).toBe("Intro with Ada"); // no attendee name in a shared title
+    expect(a.booking.title).toBe("Intro avec Ada"); // no attendee name in a shared title
     expect(await code(createBooking(db, { ...input, booker: booker(3) }))).toMatch(/SLOT_UNAVAILABLE:seats_full/);
     expect(await code(createBooking(db, { ...input, booker: booker(4), guests: ["x@example.com"] }))).toBe("TOO_MANY_GUESTS");
 
@@ -236,7 +236,7 @@ describe("troubleshooter (AVL-008)", () => {
     await createBooking(db, input);
     const result = await explainDay(db, { host, eventType, date: "2026-10-05", now: NOW, externalBusy: async () => [{ start: MON_10 + 60 * MIN, end: MON_10 + 90 * MIN, ref: "Work calendar" }] });
     const at = (ms: number) => result.slots.find((s) => s.start === ms);
-    expect(at(MON_10)).toMatchObject({ status: "booking_conflict", source: "Intro between Ada and Booker 1" });
+    expect(at(MON_10)).toMatchObject({ status: "booking_conflict", source: "Intro entre Ada et Booker 1" });
     expect(at(MON_10 + 60 * MIN)).toMatchObject({ status: "external_calendar_busy", source: "Work calendar" });
     expect(at(MON_10 + 120 * MIN)?.status).toBe("available");
     expect(at(Date.parse("2026-10-05T03:00:00Z"))?.status).toBe("outside_working_hours");
@@ -295,7 +295,7 @@ describe("booking.process for M3 events (NTF-004/005, API-001)", () => {
     expect(sent).toEqual([]);
     await handler([{ id: "w-ok", data: { workflowId: reminder.id, bookingId: created.booking.id, expectedStart: MON_10 } }]);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ to: "b1@example.com", props: { subject: "Reminder: Intro between Ada and Booker 1 on Monday, October 5, 2026" } });
+    expect(sent[0]).toMatchObject({ to: "b1@example.com", props: { subject: "Rappel : Intro entre Ada et Booker 1 le Monday, October 5, 2026" } });
     await cancelByAttendee(db, { uid: created.booking.uid, token: created.token, now: NOW });
     await handler([{ id: "w-cancelled", data: { workflowId: reminder.id, bookingId: created.booking.id, expectedStart: MON_10 } }]);
     expect(sent).toHaveLength(1);
@@ -332,8 +332,8 @@ describe("booking.process for M3 events (NTF-004/005, API-001)", () => {
       { id: "w-seats", data: { workflowId: reminder.id, bookingId: a.booking.id, expectedStart: MON_10 } },
     ]);
     const bodyFor = (to: string) => sent.find((e) => e.to === to)!.props.body;
-    expect(bodyFor("b1@example.com")).toContain("Hi Booker 1");
-    expect(bodyFor("b2@example.com")).toContain("Hi Booker 2");
+    expect(bodyFor("b1@example.com")).toContain("Bonjour Booker 1");
+    expect(bodyFor("b2@example.com")).toContain("Bonjour Booker 2");
     expect(bodyFor("b2@example.com")).not.toContain("Booker 1");
   });
 });

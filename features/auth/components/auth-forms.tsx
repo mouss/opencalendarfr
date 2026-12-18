@@ -37,10 +37,10 @@ const formValue = (event: FormEvent<HTMLFormElement>, name: string) =>
   String(new FormData(event.currentTarget).get(name) ?? "");
 
 function errorMessage(error: { status?: number; message?: string; code?: string } | null): string {
-  if (!error) return "Something went wrong. Please try again.";
-  if (error.status === 403 && error.code === "EMAIL_NOT_VERIFIED") return "Please verify your email first. We sent you a new link.";
-  if (error.status === 429) return error.message || "Too many attempts. Please wait a moment and try again.";
-  return error.message || "Something went wrong. Please try again.";
+  if (!error) return "Une erreur est survenue. Veuillez réessayer.";
+  if (error.status === 403 && error.code === "EMAIL_NOT_VERIFIED") return "Veuillez d’abord vérifier votre adresse e-mail. Nous vous avons envoyé un nouveau lien.";
+  if (error.status === 429) return error.message || "Trop de tentatives. Veuillez patienter un instant avant de réessayer.";
+  return error.message || "Une erreur est survenue. Veuillez réessayer.";
 }
 
 function useSubmit() {
@@ -52,7 +52,7 @@ function useSubmit() {
     try {
       setStatus(await action());
     } catch {
-      setStatus({ tone: "error", message: "Network error. Please try again." });
+      setStatus({ tone: "error", message: "Erreur réseau. Veuillez réessayer." });
     } finally {
       setPending(false);
     }
@@ -74,11 +74,11 @@ function SocialButtons({ providers, next = "/dashboard" }: { providers: SocialPr
           variant="outline"
           onClick={() => authClient.signIn.social({ provider, callbackURL: next })}
         >
-          Continue with {PROVIDER_LABELS[provider]}
+          Continuer avec {PROVIDER_LABELS[provider]}
         </Button>
       ))}
       <div className="my-2 flex items-center gap-3 text-xs text-muted-foreground">
-        <Separator className="flex-1" /> or <Separator className="flex-1" />
+        <Separator className="flex-1" /> ou <Separator className="flex-1" />
       </div>
     </div>
   );
@@ -97,7 +97,7 @@ export function LoginForm({ providers, next = "/dashboard" }: { providers: Socia
         const { error } = await authClient.signIn.magicLink({ email, callbackURL: next });
         return error
           ? { tone: "error", message: errorMessage(error) }
-          : { tone: "success", message: "Check your inbox for a sign-in link. It expires in 15 minutes." };
+          : { tone: "success", message: "Consultez votre boîte de réception : un lien de connexion vous a été envoyé. Il expire dans 15 minutes." };
       });
     }
     return run(async () => {
@@ -111,35 +111,35 @@ export function LoginForm({ providers, next = "/dashboard" }: { providers: Socia
 
   return (
     <Card>
-      <AuthCardHeader title="Sign in" description="Welcome back." />
+      <AuthCardHeader title="Se connecter" description="Bon retour parmi nous." />
       <CardContent className="flex flex-col gap-5">
         <SocialButtons providers={providers} next={next} />
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
-          <FormField label="Email" htmlFor="email">
+          <FormField label="E-mail" htmlFor="email">
             <Input id="email" name="email" type="email" autoComplete="email" required />
           </FormField>
           {mode === "password" && (
-            <FormField label="Password" htmlFor="password">
+            <FormField label="Mot de passe" htmlFor="password">
               <Input id="password" name="password" type="password" autoComplete="current-password" required />
             </FormField>
           )}
           {status && <StatusAlert status={status} />}
           <Button type="submit" disabled={pending}>
             {pending && <Spinner />}
-            {pending ? "Please wait…" : mode === "password" ? "Sign in" : "Email me a sign-in link"}
+            {pending ? "Veuillez patienter…" : mode === "password" ? "Se connecter" : "Recevoir un lien de connexion par e-mail"}
           </Button>
         </form>
         <div className="flex flex-col items-center gap-1 text-center text-sm">
           <Button type="button" variant="link" className="text-muted-foreground" onClick={() => setMode(mode === "password" ? "magic" : "password")}>
-            {mode === "password" ? "Sign in with an email link instead" : "Sign in with a password instead"}
+            {mode === "password" ? "Se connecter avec un lien e-mail à la place" : "Se connecter avec un mot de passe à la place"}
           </Button>
           <Button asChild variant="link" className="text-muted-foreground">
-            <Link href="/forgot-password">Forgot your password?</Link>
+            <Link href="/forgot-password">Mot de passe oublié ?</Link>
           </Button>
           <p className="text-muted-foreground">
-            No account?{" "}
+            Pas encore de compte ?{" "}
             <Link href="/signup" className="font-medium text-foreground underline-offset-4 hover:underline">
-              Sign up
+              Créer un compte
             </Link>
           </p>
         </div>
@@ -170,29 +170,29 @@ export function SignupForm({ providers }: { providers: SocialProvider[] }) {
 
   return (
     <Card>
-      <AuthCardHeader title="Create your account" description="Start sharing your booking link in minutes." />
+      <AuthCardHeader title="Créez votre compte" description="Partagez votre lien de réservation en quelques minutes." />
       <CardContent className="flex flex-col gap-5">
         <SocialButtons providers={providers} />
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
-          <FormField label="Name" htmlFor="name">
+          <FormField label="Nom" htmlFor="name">
             <Input id="name" name="name" autoComplete="name" required maxLength={100} />
           </FormField>
-          <FormField label="Email" htmlFor="email">
+          <FormField label="E-mail" htmlFor="email">
             <Input id="email" name="email" type="email" autoComplete="email" required />
           </FormField>
-          <FormField label="Password" htmlFor="password" hint="At least 10 characters.">
+          <FormField label="Mot de passe" htmlFor="password" hint="Au moins 10 caractères.">
             <Input id="password" name="password" type="password" autoComplete="new-password" minLength={10} required />
           </FormField>
           {status && <StatusAlert status={status} />}
           <Button type="submit" disabled={pending}>
             {pending && <Spinner />}
-            {pending ? "Creating account…" : "Create account"}
+            {pending ? "Création du compte…" : "Créer un compte"}
           </Button>
         </form>
         <p className="text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
+          Vous avez déjà un compte ?{" "}
           <Link href="/login" className="font-medium text-foreground underline-offset-4 hover:underline">
-            Sign in
+            Se connecter
           </Link>
         </p>
       </CardContent>
@@ -209,25 +209,25 @@ export function ForgotPasswordForm() {
       const { error } = await authClient.requestPasswordReset({ email, redirectTo: "/reset-password" });
       return error
         ? { tone: "error", message: errorMessage(error) }
-        : { tone: "success", message: "If an account exists for that email, we sent a reset link. It expires in 60 minutes." };
+        : { tone: "success", message: "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation vous a été envoyé. Il expire dans 60 minutes." };
     });
   };
   return (
     <Card>
-      <AuthCardHeader title="Reset your password" description="We'll email you a link to choose a new one." />
+      <AuthCardHeader title="Réinitialisez votre mot de passe" description="Nous vous enverrons un lien par e-mail pour en choisir un nouveau." />
       <CardContent className="flex flex-col gap-5">
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
-          <FormField label="Email" htmlFor="email">
+          <FormField label="E-mail" htmlFor="email">
             <Input id="email" name="email" type="email" autoComplete="email" required />
           </FormField>
           {status && <StatusAlert status={status} />}
           <Button type="submit" disabled={pending}>
             {pending && <Spinner />}
-            Send reset link
+            Envoyer le lien de réinitialisation
           </Button>
         </form>
         <Button asChild variant="link" className="self-center text-muted-foreground">
-          <Link href="/login">Back to sign in</Link>
+          <Link href="/login">Retour à la connexion</Link>
         </Button>
       </CardContent>
     </Card>
@@ -237,7 +237,7 @@ export function ForgotPasswordForm() {
 export function ResetPasswordForm({ token }: { token: string | null }) {
   const router = useRouter();
   const { pending, status, run } = useSubmit();
-  if (!token) return <StatusAlert status={{ tone: "error", message: "This reset link is invalid or has expired. Request a new one." }} />;
+  if (!token) return <StatusAlert status={{ tone: "error", message: "Ce lien de réinitialisation est invalide ou expiré. Demandez-en un nouveau." }} />;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -250,16 +250,16 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
   };
   return (
     <Card>
-      <AuthCardHeader title="Choose a new password" />
+      <AuthCardHeader title="Choisissez un nouveau mot de passe" />
       <CardContent>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
-          <FormField label="New password" htmlFor="password" hint="At least 10 characters.">
+          <FormField label="Nouveau mot de passe" htmlFor="password" hint="Au moins 10 caractères.">
             <Input id="password" name="password" type="password" autoComplete="new-password" minLength={10} required />
           </FormField>
           {status && <StatusAlert status={status} />}
           <Button type="submit" disabled={pending}>
             {pending && <Spinner />}
-            Update password
+            Mettre à jour le mot de passe
           </Button>
         </form>
       </CardContent>

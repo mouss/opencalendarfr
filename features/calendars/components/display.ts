@@ -56,4 +56,4 @@ export function calendarsSummary(connections: readonly ConnectionView[]): Calend
   return { checked, destination, connections: connections.length, needsAttention: connections.filter((c) => c.invalid).length };
 }
 
-export const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n: number, word: string): string => `${n} ${word}${n > 1 ? "s" : ""}`;

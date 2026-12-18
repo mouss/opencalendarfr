@@ -11,12 +11,12 @@ import { clientIp, overLimit } from "@/lib/security/public-limits";
 import { createRoutingFormSchema, routingFormSchema } from "../schemas";
 import { createForm, deleteForm, RoutingError, setFormDisabled, submitResponse, type RoutingTarget, updateForm } from "./service";
 
-const FIX: ActionState = { status: "error", message: "Please fix the highlighted fields." };
+const FIX: ActionState = { status: "error", message: "Veuillez corriger les champs signalés." };
 
 function stateFor(error: RoutingError): ActionState {
   switch (error.code) {
     case "NOT_FOUND":
-      return { status: "error", message: "This routing form no longer exists." };
+      return { status: "error", message: "Ce formulaire de routage n’existe plus." };
     case "INVALID_TARGET":
     case "INVALID_ANSWERS":
       return { ...FIX, fieldErrors: error.fieldErrors };
@@ -50,7 +50,7 @@ export async function saveRoutingFormAction(id: string, _prev: ActionState, form
   }
   revalidatePath("/routing-forms");
   revalidatePath(`/routing-forms/${id}`);
-  return { status: "success", message: "Saved." };
+  return { status: "success", message: "Enregistré." };
 }
 
 const acceptingSchema = z.object({ id: z.string().min(1).max(64), accepting: z.boolean() });
@@ -59,7 +59,7 @@ const acceptingSchema = z.object({ id: z.string().min(1).max(64), accepting: z.b
 export async function setRoutingFormAcceptingAction(id: string, accepting: boolean): Promise<ActionState> {
   const user = await requireUser();
   const parsed = acceptingSchema.safeParse({ id, accepting });
-  if (!parsed.success) return { status: "error", message: "That didn't work. Please try again." };
+  if (!parsed.success) return { status: "error", message: "Une erreur est survenue. Veuillez réessayer." };
   try {
     await setFormDisabled(getDb(), user.id, parsed.data.id, !parsed.data.accepting);
   } catch (error) {
@@ -68,7 +68,7 @@ export async function setRoutingFormAcceptingAction(id: string, accepting: boole
   }
   revalidatePath("/routing-forms");
   revalidatePath(`/routing-forms/${parsed.data.id}`);
-  return { status: "success", message: parsed.data.accepting ? "Accepting responses." : "Closed for responses." };
+  return { status: "success", message: parsed.data.accepting ? "Accepte les réponses." : "Fermé aux réponses." };
 }
 
 export async function deleteRoutingFormAction(id: string): Promise<void> {
@@ -89,7 +89,7 @@ const submitSchema = z.object({ answers: z.record(z.string().max(40), z.unknown(
 /** Public submit (RTE-002…005): no session, rate limited per client IP and per form. */
 export async function submitRoutingFormAction(formId: string, _prev: SubmitState, formData: FormData): Promise<SubmitState> {
   if ((await overLimit("routing", clientIp(await headers()))) || (await overLimit("routingForm", formId.slice(0, 64)))) {
-    return { status: "error", message: "Too many requests. Please wait a moment and try again." };
+    return { status: "error", message: "Trop de requêtes. Veuillez patienter un instant et réessayer." };
   }
   const parsed = parsePayload(formData, submitSchema);
   if (!parsed.ok) return parsed.state;

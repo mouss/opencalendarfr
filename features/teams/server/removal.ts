@@ -32,7 +32,7 @@ export type RemovalHooks = {
 
 export type RemovalResult = { cancelled: number; reassigned: number };
 
-const CANCEL_REASON = "The host is no longer available.";
+const CANCEL_REASON = "L’hôte n’est plus disponible.";
 
 async function futureTeamBookings(tx: Tx, teamId: string, userId: string, now: number) {
   return tx
@@ -116,7 +116,7 @@ async function reassignOne(tx: Tx, row: BookingRow, leaving: string, now: number
     .set({
       organizerId: organizer,
       sequence: row.sequence + 1,
-      assignmentReason: replacement ? `Reassigned after the previous host left the team. ${replacement.reason}` : row.assignmentReason,
+      assignmentReason: replacement ? `Réattribuée après le départ de l’hôte précédent de l’équipe. ${replacement.reason}` : row.assignmentReason,
     })
     .where(eq(booking.id, row.id))
     .returning();

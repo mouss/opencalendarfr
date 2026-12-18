@@ -186,7 +186,7 @@ export function BookingWidget(props: BookingWidgetProps) {
       setSlots(data.slots);
       setLoadedKey(key);
     } catch {
-      if (seq === requestSeq.current) setLoadError("Couldn't load available times. Please try again.");
+      if (seq === requestSeq.current) setLoadError("Impossible de charger les horaires disponibles. Veuillez réessayer.");
     } finally {
       if (seq === requestSeq.current) setLoading(false);
     }
@@ -266,7 +266,7 @@ export function BookingWidget(props: BookingWidgetProps) {
         <div className="grid gap-0 @3xl/booker:grid-cols-[260px_1fr]">
           {details}
           <div className="p-4 @lg/booker:p-6" aria-busy="true">
-            <span className="sr-only">Loading availability…</span>
+            <span className="sr-only">Chargement des disponibilités…</span>
             <div className="flex max-w-md flex-col gap-3" aria-hidden>
               <Skeleton className="h-6 w-40" />
               <div className="grid grid-cols-7 gap-1">
@@ -343,7 +343,7 @@ export function BookingWidget(props: BookingWidgetProps) {
               )}
               {slotNotice !== null && (
                 <Alert className="mb-4">
-                  <AlertDescription>That time is no longer available — pick another time on {formatWeekdayDate(slotNotice, prefs)}.</AlertDescription>
+                  <AlertDescription>Cet horaire n’est plus disponible — choisissez un autre horaire le {formatWeekdayDate(slotNotice, prefs)}.</AlertDescription>
                 </Alert>
               )}
               {shown === "week" ? (

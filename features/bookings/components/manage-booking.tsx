@@ -24,7 +24,7 @@ export function LocalTime({ start, end }: { start: number; end: number }) {
   return <span suppressHydrationWarning>{label ?? new Date(start).toISOString().replace("T", " ").slice(0, 16) + " UTC"}</span>;
 }
 
-export function CancelBookingForm({ uid, token, label = "Cancel booking", series = false }: { uid: string; token: string; label?: string; series?: boolean }) {
+export function CancelBookingForm({ uid, token, label = "Annuler la réservation", series = false }: { uid: string; token: string; label?: string; series?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [scope, setScope] = useState<"booking" | "series">("booking");
@@ -57,25 +57,25 @@ export function CancelBookingForm({ uid, token, label = "Cancel booking", series
       {series && (
         <FieldSet className="gap-1.5">
           <FieldLegend variant="label" className="mb-1">
-            What do you want to cancel?
+            Que souhaitez-vous annuler ?
           </FieldLegend>
           <RadioGroup name="scope" value={scope} onValueChange={(v) => setScope(v === "series" ? "series" : "booking")}>
             <Field orientation="horizontal">
               <RadioGroupItem id="scope-booking" value="booking" />
               <FieldLabel htmlFor="scope-booking" className="font-normal">
-                Only this occurrence
+                Uniquement cette occurrence
               </FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <RadioGroupItem id="scope-series" value="series" />
               <FieldLabel htmlFor="scope-series" className="font-normal">
-                This and all remaining occurrences
+                Celle-ci et toutes les occurrences restantes
               </FieldLabel>
             </Field>
           </RadioGroup>
         </FieldSet>
       )}
-      <FormField label="Reason for cancelling (optional)" htmlFor="reason">
+      <FormField label="Motif d’annulation (facultatif)" htmlFor="reason">
         <Input id="reason" name="reason" maxLength={500} />
       </FormField>
       {error && (
@@ -86,10 +86,10 @@ export function CancelBookingForm({ uid, token, label = "Cancel booking", series
       <div className="flex gap-2">
         <Button type="submit" variant="destructive" disabled={pending}>
           {pending && <Spinner />}
-          {pending ? "Cancelling…" : "Confirm cancellation"}
+          {pending ? "Annulation…" : "Confirmer l’annulation"}
         </Button>
         <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-          Keep booking
+          Conserver la réservation
         </Button>
       </div>
     </form>

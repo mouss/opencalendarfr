@@ -9,10 +9,10 @@ guardBrowserErrors();
 
 async function signUp(page: Page, email: string) {
   await page.goto("/signup");
-  await page.getByLabel("Name").fill("Erin Example");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByLabel("Nom").fill("Erin Example");
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Mot de passe").fill(PASSWORD);
+  await page.getByRole("button", { name: "Créer un compte" }).click();
   await expect(page).toHaveURL(/\/check-email/);
 }
 
@@ -40,48 +40,48 @@ test("sign up → verify email → dashboard → save settings → sign out → 
 
   // Unverified accounts cannot sign in yet.
   await page.goto("/login");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByText(/please verify your email/i)).toBeVisible();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Mot de passe").fill(PASSWORD);
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
+  await expect(page.getByText(/vérifier votre adresse e-mail/i)).toBeVisible();
 
   // Verification link from the queued email (sent by the pg-boss worker through SMTP).
-  await page.goto(await waitForEmailLink(email, /verify/i));
+  await page.goto(await waitForEmailLink(email, /Vérifiez/i));
   await expect(page).toHaveURL(/\/dashboard/);
-  await expect(page.getByRole("heading", { name: /welcome, erin/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /bienvenue, erin/i })).toBeVisible();
 
   // Settings: save profile preferences.
-  await page.getByRole("link", { name: "Settings" }).click();
+  await page.getByRole("link", { name: "Paramètres" }).click();
   const username = `erin${Date.now()}`;
-  await page.getByLabel("Username").fill(username);
-  await pickOption(page, page.getByLabel("Time zone"), "Europe/Istanbul");
-  await pickOption(page, page.getByLabel("Week starts on"), "Sunday");
-  await page.getByRole("radio", { name: "12-hour" }).check();
-  await page.getByRole("radio", { name: "Dark", exact: true }).check();
-  await page.getByRole("button", { name: "Save settings" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Settings saved." })).toBeVisible();
+  await page.getByLabel("Nom d’utilisateur").fill(username);
+  await pickOption(page, page.getByLabel("Fuseau horaire"), "Europe/Istanbul");
+  await pickOption(page, page.getByLabel("La semaine commence le"), "Dimanche");
+  await page.getByRole("radio", { name: /12 heures/ }).check();
+  await page.getByRole("radio", { name: "Sombre", exact: true }).check();
+  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Paramètres enregistrés." })).toBeVisible();
   // App shell: only <main> scrolls. Radix's hidden form inputs (mounted after hydration, so check
   // on a live page) once stretched the document past the window here, leaving a grey band.
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   await expect(page.locator("html")).toHaveClass(/dark/);
 
   await page.reload();
-  await expect(page.getByLabel("Username")).toHaveValue(username);
+  await expect(page.getByLabel("Nom d’utilisateur")).toHaveValue(username);
   await expect(page.locator('input[name="timeZone"]')).toHaveValue("Europe/Istanbul");
 
   // Reserved usernames are rejected with a field error.
-  await page.getByLabel("Username").fill("dashboard");
-  await page.getByRole("button", { name: "Save settings" }).click();
-  await expect(page.getByText("This username is reserved")).toBeVisible();
+  await page.getByLabel("Nom d’utilisateur").fill("dashboard");
+  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(page.getByText("Ce nom d’utilisateur est réservé")).toBeVisible();
 
   // Sign out, then open a protected page: sign in returns there (safe `next` redirect).
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Se déconnecter" }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.goto("/settings/profile");
   await expect(page).toHaveURL(/\/login\?next=/);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Mot de passe").fill(PASSWORD);
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page).toHaveURL(/\/settings\/profile$/);
 
   // An off-site `next` is ignored.
@@ -92,36 +92,36 @@ test("sign up → verify email → dashboard → save settings → sign out → 
 test("magic link sign-in (AUTH-002)", async ({ page }) => {
   const email = uniqueEmail("mo");
   await page.goto("/login");
-  await page.getByRole("button", { name: /email link instead/i }).click();
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
-  await expect(page.getByRole("status")).toContainText(/check your inbox/i);
+  await page.getByRole("button", { name: /lien e-mail à la place/i }).click();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByRole("button", { name: "Recevoir un lien de connexion par e-mail" }).click();
+  await expect(page.getByRole("status")).toContainText(/Consultez votre boîte de réception/i);
 
-  await page.goto(await waitForEmailLink(email, /sign in/i));
+  await page.goto(await waitForEmailLink(email, /connexion/i));
   await expect(page).toHaveURL(/\/dashboard/);
 });
 
 test("password reset (AUTH-001)", async ({ page }) => {
   const email = uniqueEmail("pat");
   await signUp(page, email);
-  await page.goto(await waitForEmailLink(email, /verify/i));
+  await page.goto(await waitForEmailLink(email, /Vérifiez/i));
   await expect(page).toHaveURL(/\/dashboard/);
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Se déconnecter" }).click();
 
   await page.goto("/forgot-password");
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Send reset link" }).click();
-  await expect(page.getByRole("status")).toContainText(/reset link/i);
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByRole("button", { name: "Envoyer le lien de réinitialisation" }).click();
+  await expect(page.getByRole("status")).toContainText(/lien de réinitialisation/i);
 
-  await page.goto(await waitForEmailLink(email, /reset/i));
+  await page.goto(await waitForEmailLink(email, /Réinitialiser/i));
   await expect(page).toHaveURL(/\/reset-password\?token=/);
   const newPassword = "a brand new passphrase";
-  await page.getByLabel("New password").fill(newPassword);
-  await page.getByRole("button", { name: "Update password" }).click();
+  await page.getByLabel("Nouveau mot de passe").fill(newPassword);
+  await page.getByRole("button", { name: "Mettre à jour le mot de passe" }).click();
   await expect(page).toHaveURL(/\/login\?reset=1/);
 
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(newPassword);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Mot de passe").fill(newPassword);
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard/);
 });

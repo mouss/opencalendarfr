@@ -13,7 +13,7 @@ import { parseEmbedOptions } from "@/lib/embed/protocol";
 export async function generateMetadata({ params }: PageProps<"/forms/[id]">): Promise<Metadata> {
   const { id } = await params;
   const form = await getPublicForm(getDb(), id);
-  return { title: form?.name ?? "Not found" };
+  return { title: form?.name ?? "Introuvable" };
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);

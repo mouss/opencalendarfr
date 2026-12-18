@@ -39,7 +39,7 @@ async function client(ctx: Ctx) {
 function mapDavError(error: unknown, what: string): IntegrationError {
   if (error instanceof IntegrationError) return error;
   const message = error instanceof Error ? error.message : "";
-  if (/401|403|unauthori[sz]ed|invalid credentials/i.test(message)) return new IntegrationError("auth", `${what}: credentials rejected`);
+  if (/401|403|unauthori[sz]ed|invalid credentials/i.test(message)) return new IntegrationError("auth", `${what} : identifiants refusés`);
   return toIntegrationError(error, what);
 }
 
@@ -157,7 +157,7 @@ export const ICS_FEED_CALENDAR_ID = "feed";
 export const icsFeedCalendar: CalendarAdapter<IcsFeedCredential> = {
   async listCalendars(ctx) {
     const url = new URL(ctx.credential.url);
-    return [{ externalId: ICS_FEED_CALENDAR_ID, name: `${url.hostname} (read-only feed)`, readOnly: true }];
+    return [{ externalId: ICS_FEED_CALENDAR_ID, name: `${url.hostname} (flux en lecture seule)`, readOnly: true }];
   },
   async getBusy(ctx, calendarIds, range) {
     const res = await ensureOk(await ctx.fetch(ctx.credential.url, { headers: { accept: "text/calendar" } }), "ICS feed");
@@ -168,7 +168,7 @@ export const icsFeedCalendar: CalendarAdapter<IcsFeedCredential> = {
 
 export const icsFeed: ProviderDefinition<IcsFeedCredential> = {
   id: "ics_feed",
-  name: "ICS feed (read-only)",
+  name: "Flux ICS (lecture seule)",
   auth: "ics_url",
   credentialSchema: icsFeedCredentialSchema,
   calendar: icsFeedCalendar,

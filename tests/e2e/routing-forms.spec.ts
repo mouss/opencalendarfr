@@ -17,27 +17,27 @@ test("routing form: rule to a prefilled booking page, fallback message, headless
   await configureProfile(page, username, "UTC");
   await createEventType(page, "Sales demo", { minNotice: "0" });
   await page.getByRole("link", { name: "Sales demo", exact: true }).click();
-  await page.getByRole("button", { name: "Add question" }).click();
+  await page.getByRole("button", { name: "Ajouter une question" }).click();
   await page.getByLabel("Question", { exact: true }).fill("Company");
-  await page.getByLabel("Identifier").fill("company");
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByText("Event type saved.")).toBeVisible();
+  await page.getByLabel("Identifiant").fill("company");
+  await page.getByRole("button", { name: "Enregistrer les modifications" }).click();
+  await expect(page.getByText("Type d’événement enregistré.")).toBeVisible();
 
   // Builder (RTE-001/002/003)
   await page.goto("/routing-forms/new");
-  await page.getByLabel("Name", { exact: true }).fill("Qualify");
-  await pickOption(page, page.locator("#newFieldType"), "Text");
-  await page.getByRole("button", { name: "Add question" }).click();
+  await page.getByLabel("Nom", { exact: true }).fill("Qualify");
+  await pickOption(page, page.locator("#newFieldType"), "Texte");
+  await page.getByRole("button", { name: "Ajouter la question" }).click();
   await page.locator("#f-label-0").fill("Company");
   await page.locator("#f-key-0").fill("company");
-  await page.getByRole("button", { name: "Add rule" }).click();
+  await page.getByRole("button", { name: "Ajouter une règle" }).click();
   await pickOption(page, page.locator("#rule-0-c0-field"), "Company");
-  await pickOption(page, page.locator("#rule-0-c0-op"), "contains");
+  await pickOption(page, page.locator("#rule-0-c0-op"), "contient");
   await page.locator("#rule-0-c0-value").fill("acme");
   await pickOption(page, page.locator("#rule-0-action-event"), "Sales demo (/sales-demo)");
-  await pickOption(page, page.locator("#fallback-kind"), "A custom message");
+  await pickOption(page, page.locator("#fallback-kind"), "Un message personnalisé");
   await page.locator("#fallback-message").fill("Thanks! We will email you.");
-  await page.getByRole("button", { name: "Save routing form" }).click();
+  await page.getByRole("button", { name: "Enregistrer le formulaire de routage" }).click();
   await expect(page).toHaveURL(/\/routing-forms\/(?!new$)[^/]+$/);
   const formId = new URL(page.url()).pathname.split("/").at(-1)!;
   await expectAccessible(page);
@@ -47,16 +47,16 @@ test("routing form: rule to a prefilled booking page, fallback message, headless
   await visitor.goto(`/forms/${formId}`);
   await expectAccessible(visitor);
   await visitor.getByLabel("Company").fill("ACME Corp");
-  await visitor.getByRole("button", { name: "Continue" }).click();
+  await visitor.getByRole("button", { name: "Continuer" }).click();
   await expect(visitor).toHaveURL(new RegExp(`/${username}/sales-demo\\?.*routing=`));
   await pickFirstAvailableDay(visitor);
   await (await firstSlotButton(visitor)).click();
   await expect(visitor.getByLabel("Company")).toHaveValue("ACME Corp");
   const email = uniqueEmail("routed");
-  await visitor.getByLabel("Your name").fill("Routed Visitor");
-  await visitor.getByLabel("Email").fill(email);
-  await visitor.getByRole("button", { name: "Confirm booking" }).click();
-  await expect(visitor.getByRole("heading", { name: "You are scheduled" })).toBeVisible();
+  await visitor.getByLabel("Votre nom").fill("Routed Visitor");
+  await visitor.getByLabel("E-mail").fill(email);
+  await visitor.getByRole("button", { name: "Confirmer la réservation" }).click();
+  await expect(visitor.getByRole("heading", { name: "Votre réservation est confirmée" })).toBeVisible();
   const linked = await queryValue<string>(
     `SELECT b.routing_form_response_id FROM booking b JOIN attendee a ON a.booking_id = b.id WHERE a.email = $1`,
     [email],
@@ -66,7 +66,7 @@ test("routing form: rule to a prefilled booking page, fallback message, headless
   // Fallback (RTE-003)
   await visitor.goto(`/forms/${formId}`);
   await visitor.getByLabel("Company").fill("Globex");
-  await visitor.getByRole("button", { name: "Continue" }).click();
+  await visitor.getByRole("button", { name: "Continuer" }).click();
   await expect(visitor.getByText("Thanks! We will email you.")).toBeVisible();
 
   // Headless routing (RTE-006)

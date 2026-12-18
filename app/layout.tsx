@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const instanceTheme = themeCss(settings.theme, settings.radius);
   return (
     <html
-      lang="en"
+      lang="fr"
       suppressHydrationWarning
       data-default-theme={settings.defaultTheme}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}

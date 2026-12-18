@@ -8,10 +8,10 @@ import { LOCATION_LABELS, type LocationKind } from "./schemas";
 export type EventTypeStatus = "active" | "hidden" | "off";
 export type EventTypeFilter = "all" | EventTypeStatus;
 export const EVENT_TYPE_FILTERS: readonly { value: EventTypeFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "active", label: "Active" },
-  { value: "hidden", label: "Hidden" },
-  { value: "off", label: "Off" },
+  { value: "all", label: "Tous" },
+  { value: "active", label: "Actifs" },
+  { value: "hidden", label: "Masqués" },
+  { value: "off", label: "Désactivés" },
 ];
 
 export type BadgeTone = "warning" | "outline" | "muted";
@@ -27,16 +27,16 @@ export function durationLabel(minutes: readonly number[]): string {
 }
 
 const SHORT_LOCATION: Partial<Record<LocationKind | "phone", string>> = {
-  phone: "Phone call",
-  phone_host: "Phone call",
-  phone_attendee: "Phone call",
-  link: "Meeting link",
+  phone: "Appel téléphonique",
+  phone_host: "Appel téléphonique",
+  phone_attendee: "Appel téléphonique",
+  link: "Lien de la réunion",
 };
 
 /** The first location in words ("In person" shows the address), "+2" when there are more. */
 export function locationLabel(locations: readonly { kind: LocationKind | "phone"; value: string | null }[]): string {
   const [first, ...rest] = locations;
-  if (!first) return "No location";
+  if (!first) return "Aucun lieu";
   const base =
     first.kind === "in_person" && first.value
       ? first.value
@@ -44,7 +44,7 @@ export function locationLabel(locations: readonly { kind: LocationKind | "phone"
   return rest.length ? `${base} +${rest.length}` : base;
 }
 
-const RECURRING: Record<string, string> = { weekly: "Weekly", monthly: "Monthly" };
+const RECURRING: Record<string, string> = { weekly: "Hebdomadaire", monthly: "Mensuelle" };
 
 /** Status and setting chips shown next to the title, most important first. */
 export function rowBadges(et: {
@@ -56,19 +56,19 @@ export function rowBadges(et: {
   linkOnly: boolean;
 }): RowBadge[] {
   const badges: RowBadge[] = [];
-  if (!et.enabled) badges.push({ label: "Off", tone: "outline" });
-  else if (et.hidden) badges.push({ label: "Hidden", tone: "outline" });
-  if (et.requiresConfirmation) badges.push({ label: "Requires confirmation", tone: "warning" });
-  if (et.linkOnly) badges.push({ label: "Private links only", tone: "muted" });
-  if (et.recurringFrequency) badges.push({ label: RECURRING[et.recurringFrequency] ?? "Recurring", tone: "muted" });
-  if (et.seatsPerSlot) badges.push({ label: `${et.seatsPerSlot} seats`, tone: "muted" });
+  if (!et.enabled) badges.push({ label: "Désactivé", tone: "outline" });
+  else if (et.hidden) badges.push({ label: "Masqué", tone: "outline" });
+  if (et.requiresConfirmation) badges.push({ label: "Confirmation requise", tone: "warning" });
+  if (et.linkOnly) badges.push({ label: "Liens privés uniquement", tone: "muted" });
+  if (et.recurringFrequency) badges.push({ label: RECURRING[et.recurringFrequency] ?? "Récurrent", tone: "muted" });
+  if (et.seatsPerSlot) badges.push({ label: `${et.seatsPerSlot} ${et.seatsPerSlot > 1 ? "places" : "place"}`, tone: "muted" });
   return badges;
 }
 
 /** The right-hand figure: this week's bookings, or why there are none. */
 export function weekSummary(status: EventTypeStatus, count: number): { value: string; label: string } {
-  if (status === "off") return { value: "—", label: "not bookable" };
-  return { value: String(count), label: status === "hidden" ? "by link" : "this week" };
+  if (status === "off") return { value: "—", label: "non réservable" };
+  return { value: String(count), label: status === "hidden" ? "par lien" : "cette semaine" };
 }
 
 export function filterCounts(rows: readonly { status: EventTypeStatus }[]): Record<EventTypeFilter, number> {

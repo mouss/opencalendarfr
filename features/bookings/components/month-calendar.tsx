@@ -64,16 +64,16 @@ export function MonthCalendar(props: Props) {
   return (
     // Side by side once the panel (not the window) is wide enough; see BookingWidget.
     <div className={cn("grid gap-4 @xl/panel:gap-6", !props.stacked && "@xl/panel:grid-cols-[1fr_220px]")}>
-      <section aria-label="Choose a date" aria-busy={props.busy}>
+      <section aria-label="Choisir une date" aria-busy={props.busy}>
         <div className="mb-2 flex items-center justify-between @xl/panel:mb-4">
           <h2 className="font-medium" aria-live="polite">
             {monthLabel}
           </h2>
           <div className="flex gap-1">
-            <Button type="button" variant="ghost" size="icon" aria-label="Previous month" disabled={!canGoBack} onClick={() => props.onChangeMonth(-1)}>
+            <Button type="button" variant="ghost" size="icon" aria-label="Mois précédent" disabled={!canGoBack} onClick={() => props.onChangeMonth(-1)}>
               <ChevronLeft className="size-4" aria-hidden />
             </Button>
-            <Button type="button" variant="ghost" size="icon" aria-label="Next month" onClick={() => props.onChangeMonth(1)}>
+            <Button type="button" variant="ghost" size="icon" aria-label="Mois suivant" onClick={() => props.onChangeMonth(1)}>
               <ChevronRight className="size-4" aria-hidden />
             </Button>
           </div>
@@ -83,7 +83,7 @@ export function MonthCalendar(props: Props) {
             <div key={w}>{w}</div>
           ))}
         </div>
-        <div className="mt-1 grid grid-cols-7 gap-1" role="group" aria-label="Days">
+        <div className="mt-1 grid grid-cols-7 gap-1" role="group" aria-label="Jours">
           {Array.from({ length: leading }, (_, i) => (
             <div key={`pad-${i}`} />
           ))}
@@ -99,7 +99,7 @@ export function MonthCalendar(props: Props) {
                 variant={selected ? "default" : available ? "secondary" : "ghost"}
                 disabled={!available}
                 aria-pressed={selected}
-                aria-label={`${label}${available ? "" : ", no times available"}`}
+                aria-label={`${label}${available ? "" : ", aucun horaire disponible"}`}
                 onClick={() => {
                   revealPending.current = true;
                   props.onSelectDate(key);
@@ -119,7 +119,7 @@ export function MonthCalendar(props: Props) {
         </div>
         {props.loading && (
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
-            <Spinner /> Loading…
+            <Spinner /> Chargement…
           </p>
         )}
         {props.loadError && (
@@ -128,11 +128,11 @@ export function MonthCalendar(props: Props) {
           </Alert>
         )}
         {!props.loading && !props.loadError && props.empty && (
-          <p className="mt-3 text-sm text-muted-foreground">No times available this month. Try the next month.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Aucun horaire disponible ce mois-ci. Essayez le mois suivant.</p>
         )}
         {props.preferences}
       </section>
-      <section ref={timesRef} aria-label="Choose a time" className="scroll-mt-4">
+      <section ref={timesRef} aria-label="Choisir une heure" className="scroll-mt-4">
         {selectedDate ? (
           <>
             <h2 className="mb-3 text-sm font-medium">{formatDateLong(byDate.get(selectedDate)?.[0]?.start ?? props.nowMs, prefs)}</h2>
@@ -152,7 +152,7 @@ export function MonthCalendar(props: Props) {
             </ul>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">Select a date to see available times.</p>
+          <p className="text-sm text-muted-foreground">Sélectionnez une date pour voir les horaires disponibles.</p>
         )}
       </section>
     </div>

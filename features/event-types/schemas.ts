@@ -18,10 +18,10 @@ export const LOCATION_NEEDS_VALUE: Record<LocationKind, "address" | "phone" | "u
 };
 
 export const LOCATION_LABELS: Record<LocationKind, string> = {
-  in_person: "In person",
-  phone_host: "Phone call (invitee calls you)",
-  phone_attendee: "Phone call (you call the invitee)",
-  link: "Custom meeting link",
+  in_person: "En personne",
+  phone_host: "Appel téléphonique (l’invité vous appelle)",
+  phone_attendee: "Appel téléphonique (vous appelez l’invité)",
+  link: "Lien de la réunion personnalisé",
   jitsi: "Jitsi Meet",
   google_meet: "Google Meet",
   ms_teams: "Microsoft Teams",
@@ -34,12 +34,12 @@ export const locationSchema = z
   .object({ kind: z.enum(LOCATION_KINDS), value: z.string().trim().max(500).nullable() })
   .superRefine((loc, ctx) => {
     const needs = LOCATION_NEEDS_VALUE[loc.kind];
-    if (needs && !loc.value) ctx.addIssue({ code: "custom", path: ["value"], message: "Enter the location details" });
+    if (needs && !loc.value) ctx.addIssue({ code: "custom", path: ["value"], message: "Saisissez les détails du lieu" });
     if (needs === "url" && loc.value && !/^https?:\/\/\S+$/i.test(loc.value)) {
-      ctx.addIssue({ code: "custom", path: ["value"], message: "Enter a valid http(s) link" });
+      ctx.addIssue({ code: "custom", path: ["value"], message: "Saisissez un lien http(s) valide" });
     }
     if (needs === "phone" && loc.value && !PHONE_PATTERN.test(loc.value.replace(/[\s()-]/g, ""))) {
-      ctx.addIssue({ code: "custom", path: ["value"], message: "Enter the number in international format, e.g. +90 555 123 4567" });
+      ctx.addIssue({ code: "custom", path: ["value"], message: "Saisissez le numéro au format international, ex. +90 555 123 4567" });
     }
   })
   .transform((loc) => ({
@@ -54,17 +54,17 @@ const minutes = (max: number) => z.number().int().min(0).max(max);
 export const QUESTION_TYPES = ["short_text", "long_text", "number", "email", "phone", "select", "multi_select", "radio", "checkbox", "boolean", "url"] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 export const QUESTION_LABELS: Record<QuestionType, string> = {
-  short_text: "Short text",
-  long_text: "Long text",
-  number: "Number",
-  email: "Email",
-  phone: "Phone",
-  select: "Dropdown",
-  multi_select: "Multiple choice (dropdown)",
-  radio: "Radio buttons",
-  checkbox: "Checkboxes",
-  boolean: "Yes / no",
-  url: "Link (URL)",
+  short_text: "Texte court",
+  long_text: "Texte long",
+  number: "Nombre",
+  email: "E-mail",
+  phone: "Téléphone",
+  select: "Liste déroulante",
+  multi_select: "Choix multiples (liste déroulante)",
+  radio: "Boutons radio",
+  checkbox: "Cases à cocher",
+  boolean: "Oui / non",
+  url: "Lien (URL)",
 };
 export const QUESTION_HAS_OPTIONS = new Set<QuestionType>(["select", "multi_select", "radio", "checkbox"]);
 /** Keys the booking form already uses; custom questions can't take them (BKG-014 prefill). */
@@ -76,18 +76,18 @@ export const questionSchema = z
       .string()
       .trim()
       .toLowerCase()
-      .regex(/^[a-z][a-z0-9_-]{0,39}$/, "Start with a letter; letters, numbers, - and _ only"),
+      .regex(/^[a-z][a-z0-9_-]{0,39}$/, "Commencez par une lettre ; lettres, chiffres, - et _ uniquement"),
     type: z.enum(QUESTION_TYPES),
-    label: z.string().trim().min(1, "Label is required").max(200),
+    label: z.string().trim().min(1, "Le libellé est obligatoire").max(200),
     placeholder: z.string().trim().max(200).nullable(),
     required: z.boolean(),
     hidden: z.boolean(),
     options: z.array(z.string().trim().max(100)).max(30),
   })
   .superRefine((q, ctx) => {
-    if (RESERVED_KEYS.has(q.key)) ctx.addIssue({ code: "custom", path: ["key"], message: "This identifier is reserved" });
-    if (QUESTION_HAS_OPTIONS.has(q.type) && !q.options.some(Boolean)) ctx.addIssue({ code: "custom", path: ["options"], message: "Add at least one option" });
-    if (q.hidden && q.required) ctx.addIssue({ code: "custom", path: ["required"], message: "A hidden question can't be required" });
+    if (RESERVED_KEYS.has(q.key)) ctx.addIssue({ code: "custom", path: ["key"], message: "Cet identifiant est réservé" });
+    if (QUESTION_HAS_OPTIONS.has(q.type) && !q.options.some(Boolean)) ctx.addIssue({ code: "custom", path: ["options"], message: "Ajoutez au moins une option" });
+    if (q.hidden && q.required) ctx.addIssue({ code: "custom", path: ["required"], message: "Une question masquée ne peut pas être obligatoire" });
   })
   .transform((q) => ({ ...q, options: QUESTION_HAS_OPTIONS.has(q.type) ? [...new Set(q.options.filter(Boolean))] : [] }));
 export type Question = z.infer<typeof questionSchema>;
@@ -103,17 +103,17 @@ const periodLimits = z
 
 /** Placeholders for the custom event name (EVT-017). */
 export const EVENT_NAME_VARIABLES = ["{event}", "{host}", "{attendee}", "{location}"] as const;
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Utilisez le format AAAA-MM-JJ");
 
 export const slugSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .regex(/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/, "Letters, numbers and hyphens only");
+  .regex(/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/, "Lettres, chiffres et tirets uniquement");
 
 export const eventTypeFormSchema = z
   .object({
-    title: z.string().trim().min(1, "Title is required").max(100),
+    title: z.string().trim().min(1, "Le titre est obligatoire").max(100),
     slug: slugSchema,
     description: z.string().max(5000).nullable(),
     durationMinutes: z.number().int().min(5).max(720),
@@ -150,34 +150,34 @@ export const eventTypeFormSchema = z
   })
   .superRefine((v, ctx) => {
     const rolling = v.horizonType === "rolling_days" || v.horizonType === "rolling_business_days";
-    if (rolling && !v.horizonDays) ctx.addIssue({ code: "custom", path: ["horizonDays"], message: "Number of days is required" });
+    if (rolling && !v.horizonDays) ctx.addIssue({ code: "custom", path: ["horizonDays"], message: "Le nombre de jours est obligatoire" });
     if (v.horizonType === "date_range") {
-      if (!v.rangeStart) ctx.addIssue({ code: "custom", path: ["rangeStart"], message: "Start date is required" });
-      if (!v.rangeEnd) ctx.addIssue({ code: "custom", path: ["rangeEnd"], message: "End date is required" });
+      if (!v.rangeStart) ctx.addIssue({ code: "custom", path: ["rangeStart"], message: "La date de début est obligatoire" });
+      if (!v.rangeEnd) ctx.addIssue({ code: "custom", path: ["rangeEnd"], message: "La date de fin est obligatoire" });
       if (v.rangeStart && v.rangeEnd && v.rangeEnd < v.rangeStart) {
-        ctx.addIssue({ code: "custom", path: ["rangeEnd"], message: "End must be on or after start" });
+        ctx.addIssue({ code: "custom", path: ["rangeEnd"], message: "La date de fin doit être égale ou postérieure à la date de début" });
       }
     }
     if (new Set(v.locations.map((l) => l.kind)).size !== v.locations.length) {
-      ctx.addIssue({ code: "custom", path: ["locations"], message: "Each location type can only be added once" });
+      ctx.addIssue({ code: "custom", path: ["locations"], message: "Chaque type de lieu ne peut être ajouté qu’une seule fois" });
     }
     if (new Set(v.questions.map((q) => q.key)).size !== v.questions.length) {
-      ctx.addIssue({ code: "custom", path: ["questions"], message: "Each question needs its own identifier" });
+      ctx.addIssue({ code: "custom", path: ["questions"], message: "Chaque question doit avoir son propre identifiant" });
     }
     if (v.seatsPerSlot && v.recurringFrequency) {
-      ctx.addIssue({ code: "custom", path: ["seatsPerSlot"], message: "Seats can't be combined with recurring bookings" });
+      ctx.addIssue({ code: "custom", path: ["seatsPerSlot"], message: "Les places ne peuvent pas être combinées avec des réservations récurrentes" });
     }
     if (v.seatsPerSlot && v.requiresConfirmation) {
-      ctx.addIssue({ code: "custom", path: ["seatsPerSlot"], message: "Seats can't be combined with requiring confirmation" });
+      ctx.addIssue({ code: "custom", path: ["seatsPerSlot"], message: "Les places ne peuvent pas être combinées avec la confirmation obligatoire" });
     }
     if (v.recurringFrequency && !v.recurringMaxCount) {
-      ctx.addIssue({ code: "custom", path: ["recurringMaxCount"], message: "Set the maximum number of occurrences" });
+      ctx.addIssue({ code: "custom", path: ["recurringMaxCount"], message: "Indiquez le nombre maximal d’occurrences" });
     }
     if (v.redirectUrl && !/^https:\/\/[^\s]+$/i.test(v.redirectUrl)) {
-      ctx.addIssue({ code: "custom", path: ["redirectUrl"], message: "Enter an https:// address" });
+      ctx.addIssue({ code: "custom", path: ["redirectUrl"], message: "Saisissez une adresse https://" });
     }
     if (v.lockTimeZone && !isValidTimeZone(v.lockTimeZone)) {
-      ctx.addIssue({ code: "custom", path: ["lockTimeZone"], message: "Unknown time zone" });
+      ctx.addIssue({ code: "custom", path: ["lockTimeZone"], message: "Fuseau horaire inconnu" });
     }
   })
   .transform((v) => ({

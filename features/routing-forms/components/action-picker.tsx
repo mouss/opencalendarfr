@@ -19,9 +19,9 @@ type Props = {
 };
 
 const KIND_LABELS: Record<RoutingAction["kind"], string> = {
-  event_type: "An event type",
-  external_url: "An external URL",
-  message: "A custom message",
+  event_type: "Un type d’événement",
+  external_url: "Une URL externe",
+  message: "Un message personnalisé",
 };
 
 /** Radix Select items can't have an empty value; this stands in for "nothing chosen yet". */
@@ -54,7 +54,7 @@ export function ActionPicker({ idPrefix, label, action, eventTypes, onChange, er
         </Select>
       </FormField>
       {action.kind === "event_type" && (
-        <FormField label="Event type" htmlFor={`${idPrefix}-event`} error={eventError}>
+        <FormField label="Type d’événement" htmlFor={`${idPrefix}-event`} error={eventError}>
           <Select
             value={action.eventTypeId || NONE}
             onValueChange={(v) => onChange({ kind: "event_type", eventTypeId: v === NONE ? "" : v })}
@@ -63,7 +63,7 @@ export function ActionPicker({ idPrefix, label, action, eventTypes, onChange, er
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={NONE}>Choose…</SelectItem>
+              <SelectItem value={NONE}>Choisir…</SelectItem>
               {eventTypes.map((et) => (
                 <SelectItem key={et.id} value={et.id}>
                   {et.title} (/{et.slug})

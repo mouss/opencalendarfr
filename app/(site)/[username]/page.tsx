@@ -27,7 +27,7 @@ async function load(raw: string): Promise<Loaded | null> {
 
 export async function generateMetadata({ params }: PageProps<"/[username]">): Promise<Metadata> {
   const found = await load((await params).username);
-  return { title: found ? found.heading : "Not found" };
+  return { title: found ? found.heading : "Introuvable" };
 }
 
 export default async function ProfilePage({ params }: PageProps<"/[username]">) {

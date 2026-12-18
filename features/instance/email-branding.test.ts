@@ -9,7 +9,7 @@ describe("emailBranding", () => {
       logoUrl: null,
       buttonColor: "#111827",
       buttonTextColor: "#ffffff",
-      bookingFooter: "Sent by OpenCalendar on behalf of your host.",
+      bookingFooter: "Envoyé par OpenCalendar pour le compte de votre hôte.",
     });
   });
 
@@ -33,6 +33,6 @@ describe("emailBranding", () => {
   });
 
   it("names the app in the default footers", () => {
-    expect(emailFooter({ appName: "Acme", emailFooterText: null }, "account")).toMatch(/^Sent by Acme\./);
+    expect(emailFooter({ appName: "Acme", emailFooterText: null }, "account")).toMatch(/^Envoyé par Acme\./);
   });
 });

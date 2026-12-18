@@ -9,7 +9,7 @@ import { DEFAULT_SETTINGS, type ResolvedSettings } from "../defaults";
 import { savePlatformAction } from "../server/actions";
 import { AdminForm, FIELD_CLASS, fieldsCardClass, SelectField, SwitchField, TextField } from "./admin-form";
 
-const MODE_LABELS: Record<SignupMode, string> = { open: "Open to everyone", invite_only: "Invite only", disabled: "Closed" };
+const MODE_LABELS: Record<SignupMode, string> = { open: "Ouvert à toutes et tous", invite_only: "Sur invitation uniquement", disabled: "Fermé" };
 
 type Props = {
   settings: ResolvedSettings;
@@ -20,31 +20,31 @@ type Props = {
 
 export function PlatformForm({ settings, envSignupMode, providers, timeZones }: Props) {
   return (
-    <AdminForm id="platform-settings" title="Platform" description="Who can join, what visitors read first, and defaults for new accounts." action={savePlatformAction}>
-      <SettingsSection id="signup" title="Sign-ups" description="The first account always becomes the administrator, whatever the mode.">
+    <AdminForm id="platform-settings" title="Plateforme" description="Qui peut s’inscrire, ce que les visiteurs lisent en premier et les valeurs par défaut des nouveaux comptes." action={savePlatformAction}>
+      <SettingsSection id="signup" title="Inscriptions" description="Le premier compte devient toujours l’administrateur, quel que soit le mode.">
         <div className={fieldsCardClass}>
           <SelectField
             name="signupMode"
-            label="Who can create an account"
+            label="Qui peut créer un compte"
             defaultValue={settings.signupMode ?? "env"}
-            options={{ env: `Server default (${MODE_LABELS[envSignupMode]})`, ...MODE_LABELS }}
-            hint="Invite only: people a team invited can join with a sign-in link or OAuth."
+            options={{ env: `Valeur du serveur (${MODE_LABELS[envSignupMode]})`, ...MODE_LABELS }}
+            hint="Sur invitation uniquement : les personnes invitées par une équipe peuvent rejoindre avec un lien de connexion ou OAuth."
           />
           {providers.length > 0 && (
             <div className="flex flex-col gap-4">
               {providers.includes("google") && (
                 <SwitchField
                   name="oauthGoogleHidden"
-                  label="Hide “Continue with Google”"
-                  hint="Only hides the button; remove the Google credentials from the server to turn it off."
+                  label="Masquer « Continuer avec Google »"
+                  hint="Masque uniquement le bouton ; retirez les identifiants Google du serveur pour le désactiver."
                   defaultChecked={settings.oauthGoogleHidden}
                 />
               )}
               {providers.includes("microsoft") && (
                 <SwitchField
                   name="oauthMicrosoftHidden"
-                  label="Hide “Continue with Microsoft”"
-                  hint="Only hides the button; remove the Microsoft credentials from the server to turn it off."
+                  label="Masquer « Continuer avec Microsoft »"
+                  hint="Masque uniquement le bouton ; retirez les identifiants Microsoft du serveur pour le désactiver."
                   defaultChecked={settings.oauthMicrosoftHidden}
                 />
               )}
@@ -53,29 +53,29 @@ export function PlatformForm({ settings, envSignupMode, providers, timeZones }: 
         </div>
       </SettingsSection>
 
-      <SettingsSection id="texts" title="Texts" description="Plain text; leave a field blank for the default.">
+      <SettingsSection id="texts" title="Textes" description="Texte brut ; laissez un champ vide pour utiliser la valeur par défaut.">
         <div className={fieldsCardClass}>
-          <TextField name="landingHeadline" label="Home page headline" defaultValue={settings.landingHeadline === DEFAULT_SETTINGS.landingHeadline ? "" : settings.landingHeadline} placeholder={DEFAULT_SETTINGS.landingHeadline} maxLength={120} />
-          <TextField name="landingBody" label="Home page text" defaultValue={settings.landingBody === DEFAULT_SETTINGS.landingBody ? "" : settings.landingBody} placeholder={DEFAULT_SETTINGS.landingBody} maxLength={600} multiline />
-          <TextField name="loginMessage" label="Sign-in notice" defaultValue={settings.loginMessage ?? ""} hint="Shown above the sign-in and sign-up forms, e.g. who to contact for access." maxLength={300} multiline />
+          <TextField name="landingHeadline" label="Titre de la page d’accueil" defaultValue={settings.landingHeadline === DEFAULT_SETTINGS.landingHeadline ? "" : settings.landingHeadline} placeholder={DEFAULT_SETTINGS.landingHeadline} maxLength={120} />
+          <TextField name="landingBody" label="Texte de la page d’accueil" defaultValue={settings.landingBody === DEFAULT_SETTINGS.landingBody ? "" : settings.landingBody} placeholder={DEFAULT_SETTINGS.landingBody} maxLength={600} multiline />
+          <TextField name="loginMessage" label="Message de connexion" defaultValue={settings.loginMessage ?? ""} hint="Affiché au-dessus des formulaires de connexion et de création de compte, par ex. qui contacter pour obtenir l’accès." maxLength={300} multiline />
         </div>
       </SettingsSection>
 
-      <SettingsSection id="defaults" title="New account defaults" description="Applied when an account is created; people can change them in their settings.">
+      <SettingsSection id="defaults" title="Valeurs par défaut des nouveaux comptes" description="Appliquées à la création d’un compte ; chacun peut les modifier dans ses paramètres.">
         <div className={cn(fieldsCardClass, "grid gap-4 sm:grid-cols-3")}>
-          <FormField label="Time zone" htmlFor="defaultTimeZone">
+          <FormField label="Fuseau horaire" htmlFor="defaultTimeZone">
             <Combobox
               id="defaultTimeZone"
               name="defaultTimeZone"
-              options={[{ value: "default", label: "UTC (default)" }, ...timeZoneOptions(timeZones)]}
+              options={[{ value: "default", label: "UTC (par défaut)" }, ...timeZoneOptions(timeZones)]}
               defaultValue={settings.defaultTimeZone ?? "default"}
-              searchPlaceholder="Search time zones…"
-              emptyText="No time zone found."
+              searchPlaceholder="Rechercher un fuseau horaire…"
+              emptyText="Aucun fuseau horaire trouvé."
               className={FIELD_CLASS}
             />
           </FormField>
-          <SelectField name="defaultWeekStart" label="Week starts on" defaultValue={String(settings.defaultWeekStart ?? "default")} options={[["default", "Monday (default)"], ["0", "Sunday"], ["1", "Monday"], ["6", "Saturday"]]} />
-          <SelectField name="defaultTimeFormat" label="Time format" defaultValue={String(settings.defaultTimeFormat ?? "default")} options={[["default", "24-hour (default)"], ["12", "12-hour"], ["24", "24-hour"]]} />
+          <SelectField name="defaultWeekStart" label="La semaine commence le" defaultValue={String(settings.defaultWeekStart ?? "default")} options={[["default", "Lundi (par défaut)"], ["0", "Dimanche"], ["1", "Lundi"], ["6", "Samedi"]]} />
+          <SelectField name="defaultTimeFormat" label="Format de l’heure" defaultValue={String(settings.defaultTimeFormat ?? "default")} options={[["default", "24 heures (par défaut)"], ["12", "12 heures"], ["24", "24 heures"]]} />
         </div>
       </SettingsSection>
     </AdminForm>

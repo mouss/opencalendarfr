@@ -275,7 +275,7 @@ describe("troubleshooter for team admins (AVL-008)", () => {
     const ten = result.slots.find((s) => s.start === MON("10:00"))!;
     expect(ten).toMatchObject({ status: "booking_conflict" });
     expect(ten.source).toBeUndefined();
-    expect(result.slots.find((s) => s.start === MON("08:00"))).toMatchObject({ status: "outside_working_hours", source: "Schedule “Working hours”" });
+    expect(result.slots.find((s) => s.start === MON("08:00"))).toMatchObject({ status: "outside_working_hours", source: "Planning « Heures de travail »" });
   });
 });
 

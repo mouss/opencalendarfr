@@ -13,15 +13,15 @@ export function initials(name: string): string {
 export function zoneClock(timeZone: string, now: Date, hour12: boolean): string {
   try {
     const offset =
-      new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value ??
+      new Intl.DateTimeFormat("fr-FR", { timeZone, timeZoneName: "shortOffset" }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value ??
       "";
-    const time = new Intl.DateTimeFormat("en-US", {
+    const time = new Intl.DateTimeFormat("fr-FR", {
       timeZone,
       hour: hour12 ? "numeric" : "2-digit",
       minute: "2-digit",
       hourCycle: hour12 ? "h12" : "h23",
     }).format(now);
-    return `${offset} · ${time} now`;
+    return `${offset} · ${time} maintenant`;
   } catch {
     return ""; // an unknown zone shows nothing rather than breaking the form
   }

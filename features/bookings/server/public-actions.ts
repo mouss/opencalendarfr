@@ -32,21 +32,21 @@ export type PublicResult<T = undefined> =
   | ({ ok: true } & (T extends undefined ? object : { data: T }))
   | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
-const TOO_MANY = { ok: false as const, message: "Too many requests. Please wait a minute and try again." };
+const TOO_MANY = { ok: false as const, message: "Trop de requêtes. Veuillez patienter une minute et réessayer." };
 
 const FAILURE_MESSAGES: Record<string, string> = {
-  SLOT_UNAVAILABLE: "Sorry, that time was just taken. Please pick another one.",
-  INVALID_DURATION: "That duration isn't available for this event.",
-  TOO_MANY_GUESTS: "Too many guests for this event.",
-  DUPLICATE: "This booking was already submitted. Check your email for the confirmation.",
-  NO_SCHEDULE: "This host hasn't set up their availability yet.",
-  RESCHEDULE_NOT_ALLOWED: "This booking can no longer be rescheduled.",
-  NOT_FOUND: "We couldn't find this booking.",
-  ALREADY_CANCELLED: "This booking is already cancelled.",
-  IN_PAST: "This meeting has already taken place.",
-  LINK_INVALID: "This booking link is invalid, expired or has already been used.",
-  NOT_ALLOWED: "The host doesn't allow changing this booking online anymore. Please contact them directly.",
-  INVALID_RECURRENCE: "That number of occurrences isn't available for this event.",
+  SLOT_UNAVAILABLE: "Désolé, cet horaire vient d’être pris. Veuillez en choisir un autre.",
+  INVALID_DURATION: "Cette durée n’est pas disponible pour cet événement.",
+  TOO_MANY_GUESTS: "Trop d’invités pour cet événement.",
+  DUPLICATE: "Cette réservation a déjà été envoyée. Consultez votre e-mail pour la confirmation.",
+  NO_SCHEDULE: "Cet hôte n’a pas encore configuré ses disponibilités.",
+  RESCHEDULE_NOT_ALLOWED: "Cette réservation ne peut plus être reprogrammée.",
+  NOT_FOUND: "Nous n’avons pas trouvé cette réservation.",
+  ALREADY_CANCELLED: "Cette réservation est déjà annulée.",
+  IN_PAST: "Cette réunion a déjà eu lieu.",
+  LINK_INVALID: "Ce lien de réservation est invalide, expiré ou a déjà été utilisé.",
+  NOT_ALLOWED: "L’hôte n’autorise plus la modification de cette réservation en ligne. Veuillez le contacter directement.",
+  INVALID_RECURRENCE: "Ce nombre d’occurrences n’est pas disponible pour cet événement.",
 };
 
 async function resolve(key: TargetKey) {
@@ -68,7 +68,7 @@ async function routingResponseFor(db: ReturnType<typeof getDb>, id: string | und
 export async function holdSlotAction(raw: unknown): Promise<PublicResult> {
   if (await overLimit("hold", clientIp(await headers()))) return TOO_MANY;
   const parsed = holdSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, message: "Invalid request." };
+  if (!parsed.success) return { ok: false, message: "Requête invalide." };
   const target = await resolve(parsed.data);
   if (!target) return { ok: false, message: FAILURE_MESSAGES.NOT_FOUND };
   // Holds are per host; a team slot's host is only known at booking time, so none is taken.
@@ -87,7 +87,7 @@ export async function holdSlotAction(raw: unknown): Promise<PublicResult> {
       externalBusy: externalBusyFor(target.host, target.eventType.id),
     });
   } catch (error) {
-    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "Unavailable." };
+    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "Indisponible." };
     throw error;
   }
   return { ok: true };
@@ -100,12 +100,12 @@ function validateAnswers(questions: Parameters<typeof answersSchema>[0], raw: un
   const parsed = answersSchema(questions).safeParse(raw);
   if (parsed.success) return { ok: true, answers: parsed.data };
   const errors = Object.fromEntries(parsed.error.issues.map((i) => [`answers.${String(i.path[0])}`, i.message]));
-  return { ok: false, result: { ok: false, message: "Please check the form.", fieldErrors: errors } };
+  return { ok: false, result: { ok: false, message: "Veuillez vérifier le formulaire.", fieldErrors: errors } };
 }
 
 export async function createBookingAction(raw: CreateBookingPayload): Promise<CreateResult> {
   const parsed = createBookingSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, message: "Please check the form.", fieldErrors: fieldErrors(parsed.error) };
+  if (!parsed.success) return { ok: false, message: "Veuillez vérifier le formulaire.", fieldErrors: fieldErrors(parsed.error) };
   const input = parsed.data;
   if ((await overLimit("book", clientIp(await headers()))) || (await overLimit("bookPerEmail", input.booker.email))) {
     return TOO_MANY;
@@ -113,7 +113,7 @@ export async function createBookingAction(raw: CreateBookingPayload): Promise<Cr
 
   const env = getEnv();
   if (env.CAPTCHA === "altcha" && !(await verifyCaptcha(getDb(), env.AUTH_SECRET, input.captcha))) {
-    return { ok: false, message: "We couldn't verify this request. Please try again." };
+    return { ok: false, message: "Nous n’avons pas pu vérifier cette requête. Veuillez réessayer." };
   }
   // Guests get emails too: each address has its own "as guest" limit, so the form can't be used to
   // mail-bomb someone — and listing someone as a guest never uses up their own booking quota.
@@ -121,7 +121,7 @@ export async function createBookingAction(raw: CreateBookingPayload): Promise<Cr
     if (await overLimit("bookAsGuest", guest)) return TOO_MANY;
   }
   const target = await resolve(input);
-  if (!target) return { ok: false, message: "This booking page is not available." };
+  if (!target) return { ok: false, message: "Cette page de réservation n’est pas disponible." };
   const teamHosts = target.target.hosts;
   const answers = validateAnswers(target.eventType.questions, input.responses);
   if (!answers.ok) return answers.result;
@@ -135,8 +135,8 @@ export async function createBookingAction(raw: CreateBookingPayload): Promise<Cr
   } catch (error) {
     if (error instanceof LocationChoiceError) {
       return error.field === "phone"
-        ? { ok: false, message: "Please check the form.", fieldErrors: { phone: "Enter your phone number" } }
-        : { ok: false, message: "Please choose a location." };
+        ? { ok: false, message: "Veuillez vérifier le formulaire.", fieldErrors: { phone: "Saisissez votre numéro de téléphone" } }
+        : { ok: false, message: "Veuillez choisir un lieu." };
     }
     throw error;
   }
@@ -217,7 +217,7 @@ export async function createBookingAction(raw: CreateBookingPayload): Promise<Cr
       data: { redirect: `/booking/${b.uid}?token=${encodeURIComponent(created.token)}&new=1${input.embed ? "&embed=1" : ""}`, uid: b.uid, status: b.status },
     };
   } catch (error) {
-    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "Booking failed." };
+    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "La réservation a échoué." };
     throw error;
   }
 }
@@ -225,7 +225,7 @@ export async function createBookingAction(raw: CreateBookingPayload): Promise<Cr
 export async function cancelBookingAction(raw: unknown): Promise<PublicResult> {
   if (await overLimit("cancel", clientIp(await headers()))) return TOO_MANY;
   const parsed = cancelBookingSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, message: "Invalid request." };
+  if (!parsed.success) return { ok: false, message: "Requête invalide." };
   const { scope, ...input } = parsed.data;
   const onCommit = (tx: Tx, cancelled: { id: string }) =>
     enqueue("bookingProcess", { bookingId: cancelled.id, event: "cancelled" }, { db: fromDrizzle(tx, sql) }).then(() => undefined);
@@ -258,7 +258,7 @@ export async function cancelBookingAction(raw: unknown): Promise<PublicResult> {
     else await cancelByAttendee(db, { ...input, now: Date.now(), onCommit });
     return { ok: true };
   } catch (error) {
-    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "Cancellation failed." };
+    if (error instanceof BookingFailure) return { ok: false, message: FAILURE_MESSAGES[error.code] ?? "L’annulation a échoué." };
     throw error;
   }
 }

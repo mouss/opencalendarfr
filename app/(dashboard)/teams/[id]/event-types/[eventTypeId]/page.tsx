@@ -23,7 +23,7 @@ import { getTeam, listMembers } from "@/features/teams/server/service";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Edit team event type" };
+export const metadata: Metadata = { title: "Modifier le type d’événement d’équipe" };
 
 /** A team event type: settings, then hosts (TEAM-004…007) or assignments and locks (TEAM-008). */
 export default async function TeamEventTypePage({ params }: PageProps<"/teams/[id]/event-types/[eventTypeId]">) {
@@ -57,7 +57,7 @@ export default async function TeamEventTypePage({ params }: PageProps<"/teams/[i
           <div className="flex flex-wrap items-center gap-3">
             {embed && <EmbedButton target={embed} appUrl={appUrl} className="h-10 rounded-md bg-card px-3.5 text-sm" />}
             <a href={`${teamUrl}/${et.slug}`} className="text-sm font-medium underline-offset-4 hover:underline">
-              Open booking page ↗
+              Ouvrir la page de réservation ↗
             </a>
           </div>
         )}
@@ -106,22 +106,22 @@ export default async function TeamEventTypePage({ params }: PageProps<"/teams/[i
       <Card>
         <CardHeader>
           <CardTitle>
-            <h2>Delete</h2>
+            <h2>Supprimer</h2>
           </CardTitle>
           <CardDescription>
-            Not possible while it{managed ? " or a member copy" : ""} has upcoming bookings.
+            Impossible tant que des réservations à venir existent{managed ? " sur ce type ou une copie de membre" : ""}.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <PayloadForm
             action={deleteTeamEventTypeAction.bind(null, id, eventTypeId)}
             payload={{}}
-            submitLabel="Delete event type"
+            submitLabel="Supprimer le type d’événement"
             variant="destructive"
             confirm={{
-              title: "Delete this event type?",
-              description: "Its booking page stops working. This can't be undone.",
-              action: "Delete event type",
+              title: "Supprimer ce type d’événement ?",
+              description: "Sa page de réservation cesse de fonctionner. Cette action est irréversible.",
+              action: "Supprimer le type d’événement",
             }}
           />
         </CardContent>

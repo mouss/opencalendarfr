@@ -40,7 +40,7 @@ export function DecisionForm({ bookingId, signed, initial = "accept" }: { bookin
       )}
       <input type="hidden" name="decision" value={decision} />
       {decision === "reject" && (
-        <FormField label="Reason (sent to the invitee, optional)" htmlFor={`reason-${bookingId ?? signed?.uid}`}>
+        <FormField label="Motif (envoyé à l’invité, facultatif)" htmlFor={`reason-${bookingId ?? signed?.uid}`}>
           <Input id={`reason-${bookingId ?? signed?.uid}`} name="reason" maxLength={500} />
         </FormField>
       )}
@@ -54,11 +54,11 @@ export function DecisionForm({ bookingId, signed, initial = "accept" }: { bookin
           <>
             <Button type="submit" disabled={pending}>
               {pending && <Spinner />}
-              Accept
+              Accepter
             </Button>
             {!signed && (
               <Button type="button" variant="outline" onClick={() => setDecision("reject")}>
-                Reject…
+                Refuser…
               </Button>
             )}
           </>
@@ -66,11 +66,11 @@ export function DecisionForm({ bookingId, signed, initial = "accept" }: { bookin
           <>
             <Button type="submit" variant="destructive" disabled={pending}>
               {pending && <Spinner />}
-              Reject booking
+              Refuser la réservation
             </Button>
             {!signed && (
               <Button type="button" variant="ghost" onClick={() => setDecision("accept")}>
-                Back
+                Retour
               </Button>
             )}
           </>

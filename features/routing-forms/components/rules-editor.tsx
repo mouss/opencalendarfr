@@ -41,7 +41,7 @@ function ValueInput({
   if (operator === "between") {
     return (
       <div className="grid grid-cols-2 gap-2">
-        <FormField label="From" htmlFor={`${id}-lo`} error={error}>
+        <FormField label="De" htmlFor={`${id}-lo`} error={error}>
           <Input
             id={`${id}-lo`}
             type="number"
@@ -50,7 +50,7 @@ function ValueInput({
             onChange={(e) => onChange([e.target.value, value[1] ?? ""])}
           />
         </FormField>
-        <FormField label="To" htmlFor={`${id}-hi`}>
+        <FormField label="À" htmlFor={`${id}-hi`}>
           <Input
             id={`${id}-hi`}
             type="number"
@@ -64,7 +64,7 @@ function ValueInput({
   }
   if (operator === "in") {
     return (
-      <FormField label="Values (one per line)" htmlFor={id} error={error}>
+      <FormField label="Valeurs (une par ligne)" htmlFor={id} error={error}>
         <Textarea
           id={id}
           className="min-h-20"
@@ -83,13 +83,13 @@ function ValueInput({
   }
   if ((operator === "equals" || operator === "not_equals") && field && field.options.length > 0) {
     return (
-      <FormField label="Value" htmlFor={id} error={error}>
+      <FormField label="Valeur" htmlFor={id} error={error}>
         <Select value={value[0] || NONE} onValueChange={(v) => onChange([fromSelect(v)])}>
           <SelectTrigger id={id} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={NONE}>Choose…</SelectItem>
+            <SelectItem value={NONE}>Choisir…</SelectItem>
             {field.options
               .filter((o) => o.trim() !== "")
               .map((o) => (
@@ -104,7 +104,7 @@ function ValueInput({
   }
   const numeric = operator === "gt" || operator === "lt" || field?.type === "number";
   return (
-    <FormField label="Value" htmlFor={id} error={error}>
+    <FormField label="Valeur" htmlFor={id} error={error}>
       <Input
         id={id}
         type={numeric ? "number" : "text"}
@@ -152,7 +152,7 @@ function ConditionRow({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={NONE}>Choose…</SelectItem>
+            <SelectItem value={NONE}>Choisir…</SelectItem>
             {fields
               .filter((f) => f.key !== "")
               .map((f) => (
@@ -192,7 +192,7 @@ function ConditionRow({
         variant="ghost"
         size="icon"
         className="mt-6"
-        aria-label="Remove condition"
+        aria-label="Supprimer la condition"
         onClick={onRemove}
       >
         <Trash2 className="size-4" aria-hidden />
@@ -226,22 +226,22 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
   return (
     <section className="flex flex-col gap-3" aria-labelledby="rules-heading">
       <h2 id="rules-heading" className="font-medium">
-        Routing rules
+        Règles de routage
       </h2>
       <p className="text-sm text-muted-foreground">
-        Rules are checked from top to bottom; the first one that matches decides where the visitor goes.
+        Les règles sont vérifiées de haut en bas ; la première qui correspond détermine où va le visiteur.
       </p>
       <ol className="flex flex-col gap-3">
         {rules.map((rule, i) => (
           <li key={rule.id} className="flex flex-col gap-3 rounded-md border border-border p-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-medium">Rule {i + 1}</h3>
+              <h3 className="text-sm font-medium">Règle {i + 1}</h3>
               <div className="flex gap-1">
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Move rule ${i + 1} up`}
+                  aria-label={`Déplacer la règle ${i + 1} vers le haut`}
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
@@ -251,7 +251,7 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Move rule ${i + 1} down`}
+                  aria-label={`Déplacer la règle ${i + 1} vers le bas`}
                   disabled={i === rules.length - 1}
                   onClick={() => move(i, 1)}
                 >
@@ -261,7 +261,7 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Remove rule ${i + 1}`}
+                  aria-label={`Supprimer la règle ${i + 1}`}
                   onClick={() => onChange(rules.filter((_, j) => j !== i))}
                 >
                   <Trash2 className="size-4" aria-hidden />
@@ -271,14 +271,14 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
             {errors[`rules.${i}.conditions`] && (
               <p className="text-sm text-destructive">{errors[`rules.${i}.conditions`]}</p>
             )}
-            <FormField label="When" htmlFor={`rule-${i}-match`}>
+            <FormField label="Quand" htmlFor={`rule-${i}-match`}>
               <Select value={rule.match} onValueChange={(v) => update(i, { match: v as RoutingRule["match"] })}>
                 <SelectTrigger id={`rule-${i}-match`} className="w-full sm:w-72">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All of these match (AND)</SelectItem>
-                  <SelectItem value="any">Any of these matches (OR)</SelectItem>
+                  <SelectItem value="all">Toutes ces conditions (ET)</SelectItem>
+                  <SelectItem value="any">Au moins une de ces conditions (OU)</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -307,12 +307,12 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
                   })
                 }
               >
-                Add condition
+                Ajouter une condition
               </Button>
             )}
             <ActionPicker
               idPrefix={`rule-${i}-action`}
-              label="Then route to"
+              label="Puis rediriger vers"
               action={rule.action}
               eventTypes={eventTypes}
               errors={errors}
@@ -324,7 +324,7 @@ export function RulesEditor({ rules, fields, eventTypes, onChange, errors }: Pro
       </ol>
       {rules.length < MAX_RULES && (
         <Button type="button" variant="outline" className="self-start" onClick={addRule}>
-          Add rule
+          Ajouter une règle
         </Button>
       )}
     </section>

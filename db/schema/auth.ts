@@ -23,7 +23,7 @@ export const user = pgTable("user", {
   image: text("image"),
   username: text("username").unique(),
   timeZone: text("time_zone").notNull().default("UTC"),
-  locale: text("locale").notNull().default("en"),
+  locale: text("locale").notNull().default("fr"),
   weekStart: smallint("week_start").notNull().default(1),
   timeFormat: smallint("time_format").notNull().default(24),
   role: userRole("role").notNull().default("user"),

@@ -8,25 +8,25 @@ import type { RoutingAction, RoutingAnswers, RoutingField, RoutingFieldType, Rou
 
 export const FIELD_TYPES = ["text", "email", "phone", "number", "select", "multi_select", "radio"] as const satisfies readonly RoutingFieldType[];
 export const FIELD_LABELS: Record<RoutingFieldType, string> = {
-  text: "Text",
-  email: "Email",
-  phone: "Phone",
-  number: "Number",
-  select: "Dropdown",
-  multi_select: "Multiple choice (checkboxes)",
-  radio: "Single choice (radio buttons)",
+  text: "Texte",
+  email: "E-mail",
+  phone: "Téléphone",
+  number: "Nombre",
+  select: "Liste déroulante",
+  multi_select: "Choix multiples (cases à cocher)",
+  radio: "Choix unique (boutons radio)",
 };
 export const FIELD_HAS_OPTIONS: ReadonlySet<RoutingFieldType> = new Set(["select", "multi_select", "radio"]);
 
 export const OPERATORS = ["equals", "not_equals", "contains", "in", "gt", "lt", "between"] as const satisfies readonly RoutingOperator[];
 export const OPERATOR_LABELS: Record<RoutingOperator, string> = {
-  equals: "is",
-  not_equals: "is not",
-  contains: "contains",
-  in: "is one of",
-  gt: "is greater than",
-  lt: "is less than",
-  between: "is between",
+  equals: "est",
+  not_equals: "n’est pas",
+  contains: "contient",
+  in: "fait partie de",
+  gt: "est supérieur à",
+  lt: "est inférieur à",
+  between: "est compris entre",
 };
 
 /** Operators that make sense for a field type (the editor only offers these). */
@@ -48,16 +48,16 @@ export const MAX_OPTIONS = 50;
 
 const fieldSchema = z
   .object({
-    key: z.string().trim().regex(KEY_PATTERN, "Use lowercase letters, digits and underscores, starting with a letter"),
-    label: z.string().trim().min(1, "Enter a label").max(200),
+    key: z.string().trim().regex(KEY_PATTERN, "Utilisez des lettres minuscules, des chiffres et des tirets bas, en commençant par une lettre"),
+    label: z.string().trim().min(1, "Saisissez un libellé").max(200),
     type: z.enum(FIELD_TYPES),
     required: z.boolean().default(false),
-    options: z.array(z.string().trim().min(1, "Options can't be empty").max(200)).max(MAX_OPTIONS).default([]),
+    options: z.array(z.string().trim().min(1, "Une option ne peut pas être vide").max(200)).max(MAX_OPTIONS).default([]),
   })
   .superRefine((f, ctx) => {
     if (FIELD_HAS_OPTIONS.has(f.type)) {
-      if (f.options.length === 0) ctx.addIssue({ code: "custom", path: ["options"], message: "Add at least one option" });
-      if (new Set(f.options).size !== f.options.length) ctx.addIssue({ code: "custom", path: ["options"], message: "Options must be different" });
+      if (f.options.length === 0) ctx.addIssue({ code: "custom", path: ["options"], message: "Ajoutez au moins une option" });
+      if (new Set(f.options).size !== f.options.length) ctx.addIssue({ code: "custom", path: ["options"], message: "Les options doivent être différentes" });
     }
   })
   .transform((f): RoutingField => ({ ...f, options: FIELD_HAS_OPTIONS.has(f.type) ? f.options : [] }));
@@ -66,46 +66,46 @@ const httpsUrl = z
   .string()
   .trim()
   .max(2000)
-  .refine((v) => /^https:\/\/[^\s]+$/i.test(v), "Enter an https:// address");
+  .refine((v) => /^https:\/\/[^\s]+$/i.test(v), "Saisissez une adresse https://");
 
 export const actionSchema: z.ZodType<RoutingAction> = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("event_type"), eventTypeId: z.string().min(1, "Pick an event type").max(64) }),
+  z.object({ kind: z.literal("event_type"), eventTypeId: z.string().min(1, "Choisissez un type d’événement").max(64) }),
   z.object({ kind: z.literal("external_url"), url: httpsUrl }),
-  z.object({ kind: z.literal("message"), message: z.string().trim().min(1, "Enter a message").max(1000) }),
+  z.object({ kind: z.literal("message"), message: z.string().trim().min(1, "Saisissez un message").max(1000) }),
 ]);
 
 const conditionSchema = z
   .object({
     field: z.string().max(40),
     operator: z.enum(OPERATORS),
-    value: z.array(z.string().trim().min(1, "Enter a value").max(200)).max(MAX_VALUES),
+    value: z.array(z.string().trim().min(1, "Saisissez une valeur").max(200)).max(MAX_VALUES),
   })
   .superRefine((c, ctx) => {
     const bad = (message: string) => ctx.addIssue({ code: "custom", path: ["value"], message });
     if (c.operator === "in") {
-      if (c.value.length === 0) bad("Enter at least one value");
+      if (c.value.length === 0) bad("Saisissez au moins une valeur");
     } else if (c.operator === "between") {
       const [lo, hi] = c.value;
-      if (c.value.length !== 2 || !NUMERIC.test(lo) || !NUMERIC.test(hi)) bad("Enter two numbers");
-      else if (Number(lo) > Number(hi)) bad("The first number must not exceed the second");
+      if (c.value.length !== 2 || !NUMERIC.test(lo) || !NUMERIC.test(hi)) bad("Saisissez deux nombres");
+      else if (Number(lo) > Number(hi)) bad("Le premier nombre ne doit pas dépasser le second");
     } else if (c.value.length !== 1) {
-      bad("Enter a value");
+      bad("Saisissez une valeur");
     } else if ((c.operator === "gt" || c.operator === "lt") && !NUMERIC.test(c.value[0])) {
-      bad("Enter a number");
+      bad("Saisissez un nombre");
     }
   });
 
 const ruleSchema = z.object({
   id: z.string().trim().min(1).max(64),
   match: z.enum(["all", "any"]),
-  conditions: z.array(conditionSchema).min(1, "Add at least one condition").max(MAX_CONDITIONS),
+  conditions: z.array(conditionSchema).min(1, "Ajoutez au moins une condition").max(MAX_CONDITIONS),
   action: actionSchema,
 });
 
 /** The editor payload (RTE-001…003). The owner (`teamId`) is only set when creating. */
 export const routingFormSchema = z
   .object({
-    name: z.string().trim().min(1, "Enter a name").max(100),
+    name: z.string().trim().min(1, "Saisissez un nom").max(100),
     description: z.string().trim().max(500).nullable().default(null),
     fields: z.array(fieldSchema).max(MAX_FIELDS),
     rules: z.array(ruleSchema).max(MAX_RULES),
@@ -115,15 +115,15 @@ export const routingFormSchema = z
   .superRefine((form, ctx) => {
     const keys = new Set<string>();
     form.fields.forEach((f, i) => {
-      if (keys.has(f.key)) ctx.addIssue({ code: "custom", path: ["fields", i, "key"], message: "Identifiers must be unique" });
+      if (keys.has(f.key)) ctx.addIssue({ code: "custom", path: ["fields", i, "key"], message: "Les identifiants doivent être uniques" });
       keys.add(f.key);
     });
     const ruleIds = new Set<string>();
     form.rules.forEach((rule, i) => {
-      if (ruleIds.has(rule.id)) ctx.addIssue({ code: "custom", path: ["rules", i, "id"], message: "Duplicate rule" });
+      if (ruleIds.has(rule.id)) ctx.addIssue({ code: "custom", path: ["rules", i, "id"], message: "Règle en doublon" });
       ruleIds.add(rule.id);
       rule.conditions.forEach((c, j) => {
-        if (!keys.has(c.field)) ctx.addIssue({ code: "custom", path: ["rules", i, "conditions", j, "field"], message: "Pick a field" });
+        if (!keys.has(c.field)) ctx.addIssue({ code: "custom", path: ["rules", i, "conditions", j, "field"], message: "Choisissez une question" });
       });
     });
   })
@@ -139,7 +139,7 @@ export const DEFAULT_ROUTING_FORM: RoutingFormInput = {
   description: null,
   fields: [],
   rules: [],
-  fallback: { kind: "message", message: "Thanks! We will get back to you soon." },
+  fallback: { kind: "message", message: "Merci ! Nous reviendrons vers vous rapidement." },
   disabled: false,
 };
 
@@ -147,25 +147,25 @@ const text = (max: number) => z.string().trim().max(max);
 
 function valueSchema(f: RoutingField): z.ZodType<string | string[] | number> {
   const options = new Set(f.options);
-  const oneOf = text(200).refine((v) => options.has(v), "Pick one of the options");
+  const oneOf = text(200).refine((v) => options.has(v), "Choisissez l’une des options");
   switch (f.type) {
     case "text":
-      return text(500).min(1, "This field is required");
+      return text(500).min(1, "Ce champ est obligatoire");
     case "email":
-      return text(254).toLowerCase().pipe(z.email("Enter a valid email"));
+      return text(254).toLowerCase().pipe(z.email("Saisissez une adresse e-mail valide"));
     case "phone":
-      return text(40).regex(PHONE_LIKE, "Enter a valid phone number");
+      return text(40).regex(PHONE_LIKE, "Saisissez un numéro de téléphone valide");
     case "number":
       // Coercion would turn "" into 0: only real numbers and numeric strings count.
       return z
-        .union([z.number(), text(40).regex(NUMERIC, "Enter a number")])
+        .union([z.number(), text(40).regex(NUMERIC, "Saisissez un nombre")])
         .transform(Number)
-        .pipe(z.number().finite("Enter a number"));
+        .pipe(z.number().finite("Saisissez un nombre"));
     case "select":
     case "radio":
       return oneOf;
     case "multi_select":
-      return z.array(oneOf).min(1, "Pick at least one option").max(MAX_OPTIONS).transform((v) => [...new Set(v)]);
+      return z.array(oneOf).min(1, "Choisissez au moins une option").max(MAX_OPTIONS).transform((v) => [...new Set(v)]);
   }
 }
 
@@ -184,12 +184,12 @@ export function answersSchema(fields: readonly RoutingField[]): z.ZodType<Routin
     for (const [f, schema] of schemas) {
       const value = input[f.key];
       if (isEmpty(value)) {
-        if (f.required) ctx.addIssue({ code: "custom", path: [f.key], message: "This field is required" });
+        if (f.required) ctx.addIssue({ code: "custom", path: [f.key], message: "Ce champ est obligatoire" });
         continue;
       }
       const parsed = schema.safeParse(value);
       if (parsed.success) out[f.key] = parsed.data;
-      else ctx.addIssue({ code: "custom", path: [f.key], message: parsed.error.issues[0]?.message ?? "Invalid value" });
+      else ctx.addIssue({ code: "custom", path: [f.key], message: parsed.error.issues[0]?.message ?? "Valeur invalide" });
     }
     return out;
   });

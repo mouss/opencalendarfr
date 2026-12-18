@@ -22,17 +22,17 @@ const linkSchema = z.object({ expiresAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 export async function createPrivateLinkAction(eventTypeId: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
   const parsed = linkSchema.safeParse({ expiresAt: formData.get("expiresAt") ?? "" });
-  if (!parsed.success) return { status: "error", message: "Pick a valid expiry date." };
+  if (!parsed.success) return { status: "error", message: "Choisissez une date d’expiration valide." };
   // Valid through the chosen day (UTC end of day; a few hours of slack around the host's zone is fine).
   const expiresAt = parsed.data.expiresAt ? new Date(`${parsed.data.expiresAt}T23:59:59Z`) : null;
   try {
     await createPrivateLink(getDb(), cipherFromEnv(getEnv()), user.id, eventTypeId, expiresAt);
   } catch (error) {
-    if (error instanceof EventTypeError) return { status: "error", message: "Couldn't create the link." };
+    if (error instanceof EventTypeError) return { status: "error", message: "Impossible de créer le lien." };
     throw error;
   }
   revalidatePath(path(eventTypeId));
-  return { status: "success", message: "Link created." };
+  return { status: "success", message: "Lien créé." };
 }
 
 export async function deletePrivateLinkAction(eventTypeId: string, id: string): Promise<void> {
@@ -52,11 +52,11 @@ export async function saveWorkflowAction(eventTypeId: string, workflowId: string
     if (workflowId) await updateWorkflow(getDb(), user.id, workflowId, parsed.data);
     else await createWorkflow(getDb(), user.id, eventTypeId, parsed.data);
   } catch (error) {
-    if (error instanceof WorkflowError) return { status: "error", message: "This workflow no longer exists." };
+    if (error instanceof WorkflowError) return { status: "error", message: "Ce workflow n’existe plus." };
     throw error;
   }
   revalidatePath(path(eventTypeId));
-  return { status: "success", message: "Workflow saved." };
+  return { status: "success", message: "Workflow enregistré." };
 }
 
 export async function toggleWorkflowAction(eventTypeId: string, workflowId: string, enabled: boolean): Promise<void> {

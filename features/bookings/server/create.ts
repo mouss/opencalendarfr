@@ -376,7 +376,7 @@ async function insertBookings(
   // Seated bookings have no booker-level manage token: each seat gets its own (EVT-012).
   const manageTokenHash = hashToken(seated ? randomToken() : token);
   // Seats share one booking: its title must never name one attendee (EVT-012).
-  const template = seated ? (et.eventNameTemplate?.includes("{attendee}") ? null : et.eventNameTemplate) ?? "{event} with {host}" : et.eventNameTemplate;
+  const template = seated ? (et.eventNameTemplate?.includes("{attendee}") ? null : et.eventNameTemplate) ?? "{event} avec {host}" : et.eventNameTemplate;
   // Collective bookings name the group (e.g. the team); round robin names the picked host.
   const hostLabel = assignment.hostIds.length > 1 && input.hostsLabel && !assignment.reason ? input.hostsLabel : host.name;
   const title = bookingTitle(template, { event: et.title, host: hostLabel, attendee: input.booker.name, location: input.location?.value ?? null });
