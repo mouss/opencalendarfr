@@ -27,12 +27,12 @@ export function kindForStatus(status: number): IntegrationErrorKind {
 export async function ensureOk(response: Response, what: string): Promise<Response> {
   if (response.ok) return response;
   await response.body?.cancel().catch(() => undefined);
-  throw new IntegrationError(kindForStatus(response.status), `${what} failed with HTTP ${response.status}`, response.status);
+  throw new IntegrationError(kindForStatus(response.status), `${what} a échoué avec le statut HTTP ${response.status}`, response.status);
 }
 
 /** Maps network failures (DNS, timeouts, refused connections) to "transient". */
 export function toIntegrationError(error: unknown, what: string): IntegrationError {
   if (error instanceof IntegrationError) return error;
   const name = error instanceof Error ? error.name : "Error";
-  return new IntegrationError("transient", `${what} failed (${name})`);
+  return new IntegrationError("transient", `${what} a échoué (${name})`);
 }

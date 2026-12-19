@@ -32,11 +32,11 @@ describe("event types list helpers", () => {
   });
 
   it("summarizes locations", () => {
-    expect(locationLabel([])).toBe("No location");
+    expect(locationLabel([])).toBe("Aucun lieu");
     expect(locationLabel([{ kind: "jitsi", value: null }])).toBe("Jitsi Meet");
-    expect(locationLabel([{ kind: "phone_attendee", value: "+905551112233" }])).toBe("Phone call");
+    expect(locationLabel([{ kind: "phone_attendee", value: "+905551112233" }])).toBe("Appel téléphonique");
     expect(locationLabel([{ kind: "in_person", value: "Kadıköy office" }])).toBe("Kadıköy office");
-    expect(locationLabel([{ kind: "in_person", value: null }])).toBe("In person");
+    expect(locationLabel([{ kind: "in_person", value: null }])).toBe("En personne");
     expect(
       locationLabel([
         { kind: "google_meet", value: null },
@@ -49,23 +49,23 @@ describe("event types list helpers", () => {
   it("builds badges in order of importance", () => {
     expect(rowBadges(base)).toEqual([]);
     expect(rowBadges({ ...base, hidden: true, recurringFrequency: "weekly" }).map((b) => b.label)).toEqual([
-      "Hidden",
-      "Weekly",
+      "Masqué",
+      "Hebdomadaire",
     ]);
     expect(
       rowBadges({ ...base, enabled: false, hidden: true, requiresConfirmation: true, seatsPerSlot: 4, linkOnly: true }),
     ).toEqual([
-      { label: "Off", tone: "outline" },
-      { label: "Requires confirmation", tone: "warning" },
-      { label: "Private links only", tone: "muted" },
-      { label: "4 seats", tone: "muted" },
+      { label: "Désactivé", tone: "outline" },
+      { label: "Confirmation requise", tone: "warning" },
+      { label: "Liens privés uniquement", tone: "muted" },
+      { label: "4 places", tone: "muted" },
     ]);
   });
 
   it("describes the week figure per status", () => {
-    expect(weekSummary("active", 5)).toEqual({ value: "5", label: "this week" });
-    expect(weekSummary("hidden", 1)).toEqual({ value: "1", label: "by link" });
-    expect(weekSummary("off", 3)).toEqual({ value: "—", label: "not bookable" });
+    expect(weekSummary("active", 5)).toEqual({ value: "5", label: "cette semaine" });
+    expect(weekSummary("hidden", 1)).toEqual({ value: "1", label: "par lien" });
+    expect(weekSummary("off", 3)).toEqual({ value: "—", label: "non réservable" });
   });
 
   const rows = [

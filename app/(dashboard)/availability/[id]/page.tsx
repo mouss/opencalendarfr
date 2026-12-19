@@ -20,7 +20,7 @@ import { requireUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 import { requestTime } from "@/lib/clock";
 
-export const metadata: Metadata = { title: "Edit schedule" };
+export const metadata: Metadata = { title: "Modifier le planning" };
 
 const headerButton = cn(HEADER_BUTTON_CLASS, "h-11 bg-card md:h-10");
 
@@ -36,8 +36,8 @@ export default async function ScheduleEditPage({ params }: PageProps<"/availabil
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Availability"
-        description="When people can book you. Event types use your default schedule unless you pick another."
+        title="Disponibilités"
+        description="Quand les personnes peuvent réserver avec vous. Les types d’événement utilisent votre planning par défaut, sauf si vous en choisissez un autre."
         actions={
           <>
             {!schedule.isDefault && (
@@ -46,7 +46,7 @@ export default async function ScheduleEditPage({ params }: PageProps<"/availabil
                 <form action={setDefaultScheduleAction.bind(null, id)}>
                   <Button type="submit" variant="outline" className={headerButton}>
                     <Star aria-hidden />
-                    Set as default
+                    Définir par défaut
                   </Button>
                 </form>
               </>
@@ -54,7 +54,7 @@ export default async function ScheduleEditPage({ params }: PageProps<"/availabil
             <form action={createScheduleAction}>
               <Button type="submit" variant="outline" className={headerButton}>
                 <Plus aria-hidden />
-                New schedule
+                Nouveau planning
               </Button>
             </form>
           </>

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { PreviewHost } from "@/features/embed/components/preview-host";
 import { parsePreviewParams } from "@/features/embed/options";
 
-export const metadata: Metadata = { title: "Embed preview", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Aperçu de l’intégration", robots: { index: false, follow: false } };
 
 /**
  * The embed builder's live preview (features/embed/components/embed-dialog.tsx frames it): a
@@ -25,7 +25,7 @@ export default async function EmbedPreviewPage({
     return (
       <main className="flex min-h-screen items-center justify-center bg-background p-6">
         <p role="alert" className="text-sm text-muted-foreground">
-          This preview link is not valid.
+          Ce lien d’aperçu n’est pas valide.
         </p>
       </main>
     );

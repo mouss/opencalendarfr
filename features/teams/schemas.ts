@@ -5,20 +5,20 @@ import { TEAM_ROLES } from "./roles";
 /** Team forms (TEAM-001…003, TEAM-005…008). Shared by server actions and client editors. */
 
 export const teamFormSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
+  name: z.string().trim().min(1, "Le nom est obligatoire").max(100),
   slug: slugSchema,
   logoUrl: z
     .string()
     .trim()
     .max(2000)
-    .regex(/^https:\/\/\S+$/i, "Enter an https:// address")
+    .regex(/^https:\/\/\S+$/i, "Saisissez une adresse https://")
     .nullable()
     .or(z.literal("").transform(() => null))
     .default(null),
   brandColor: z
     .string()
     .trim()
-    .regex(/^#[0-9a-f]{6}$/i, "Use a hex color like #2563eb")
+    .regex(/^#[0-9a-f]{6}$/i, "Utilisez une couleur hexadécimale comme #2563eb")
     .nullable()
     .or(z.literal("").transform(() => null))
     .default(null),
@@ -26,7 +26,7 @@ export const teamFormSchema = z.object({
 export type TeamForm = z.infer<typeof teamFormSchema>;
 
 export const inviteSchema = z.object({
-  email: z.string().trim().toLowerCase().email("Enter a valid email").max(254),
+  email: z.string().trim().toLowerCase().email("Saisissez une adresse e-mail valide").max(254),
   role: z.enum(TEAM_ROLES),
 });
 
@@ -53,14 +53,14 @@ export const hostsSchema = z
     /** Every member is a host, including people who join later; `hosts` then only carries settings. */
     assignAll: z.boolean().default(false),
   })
-  .refine((v) => new Set(v.hosts.map((h) => h.userId)).size === v.hosts.length, { message: "Each member can only be added once", path: ["hosts"] });
+  .refine((v) => new Set(v.hosts.map((h) => h.userId)).size === v.hosts.length, { message: "Chaque membre ne peut être ajouté qu’une fois", path: ["hosts"] });
 
 export const SCHEDULING_TYPES = ["collective", "round_robin", "managed"] as const;
 export type SchedulingType = (typeof SCHEDULING_TYPES)[number];
 export const SCHEDULING_LABELS: Record<SchedulingType, string> = {
-  collective: "Collective — everyone attends",
-  round_robin: "Round robin — one host per booking",
-  managed: "Managed — a copy for each assigned member",
+  collective: "Collectif — tout le monde participe",
+  round_robin: "Round robin — un hôte par réservation",
+  managed: "Géré — une copie pour chaque membre assigné",
 };
 
 /**
@@ -79,14 +79,14 @@ export const LOCKABLE_FIELDS = {
 } as const;
 export type LockableField = keyof typeof LOCKABLE_FIELDS;
 export const LOCKABLE_LABELS: Record<LockableField, string> = {
-  title: "Title, description and event name",
-  durations: "Durations",
-  locations: "Locations",
-  questions: "Booking questions",
-  timing: "Buffers, notice and booking window",
-  limits: "Limits and guests",
-  confirmation: "Requires confirmation",
-  policies: "Cancellation and redirect policies",
+  title: "Titre, description et nom d’événement",
+  durations: "Durées",
+  locations: "Lieux",
+  questions: "Questions de réservation",
+  timing: "Temps tampons, préavis et fenêtre de réservation",
+  limits: "Limites et invités",
+  confirmation: "Confirmation requise",
+  policies: "Politiques d’annulation et de redirection",
 };
 
 export const managedSchema = z.object({

@@ -7,7 +7,7 @@ import { initials, plural, ROLE_LABELS } from "../overview";
 import type { MemberActivity } from "../server/overview";
 import { RolePill, SMALL_BUTTON_CLASS } from "./team-cards";
 
-const todayText = (n: number) => (n === 0 ? "No meetings" : plural(n, "meeting"));
+const todayText = (n: number) => (n === 0 ? "Aucune réunion" : plural(n, "réunion"));
 
 /**
  * One team's members with how busy they are (accepted bookings today and this week). On phones
@@ -18,12 +18,12 @@ export function MembersTable({ teamId, teamName, members }: { teamId: string; te
     <Card aria-labelledby="team-members-heading" role="region" className="gap-0 py-0">
       <div className="flex items-center justify-between gap-3 px-4 py-4 md:px-5 md:py-[18px]">
         <h2 id="team-members-heading" className="text-base font-semibold">
-          {teamName} members
+          Membres de {teamName}
         </h2>
         <Button asChild variant="outline" className={`${SMALL_BUTTON_CLASS} bg-card`}>
-          <Link href={`/teams/${teamId}#invite`} aria-label={`Invite people to ${teamName}`}>
+          <Link href={`/teams/${teamId}#invite`} aria-label={`Inviter des personnes dans ${teamName}`}>
             <Plus aria-hidden className="size-3.5" />
-            Invite
+            Inviter
           </Link>
         </Button>
       </div>
@@ -31,16 +31,16 @@ export function MembersTable({ teamId, teamName, members }: { teamId: string; te
         <TableHeader className="bg-background">
           <TableRow className="border-y border-border hover:bg-transparent">
             <TableHead scope="col" className="h-9 px-4 text-xs font-medium text-muted-foreground md:px-5">
-              Member
+              Membre
             </TableHead>
             <TableHead scope="col" className="hidden h-9 w-[136px] text-xs font-medium text-muted-foreground md:table-cell">
-              Role
+              Rôle
             </TableHead>
             <TableHead scope="col" className="hidden h-9 w-[216px] text-xs font-medium text-muted-foreground md:table-cell">
-              Today
+              Aujourd’hui
             </TableHead>
             <TableHead scope="col" className="hidden h-9 w-[120px] pr-5 text-xs font-medium text-muted-foreground md:table-cell">
-              This week
+              Cette semaine
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -59,7 +59,7 @@ export function MembersTable({ teamId, teamName, members }: { teamId: string; te
                     <span className="truncate text-sm font-medium">{m.name}</span>
                     <span className="truncate text-xs text-muted-foreground">{m.email}</span>
                     <span className="text-xs text-muted-foreground md:hidden">
-                      {ROLE_LABELS[m.role]} · Today: {todayText(m.today)} · This week: {m.week}
+                      {ROLE_LABELS[m.role]} · Aujourd’hui : {todayText(m.today)} · Cette semaine : {m.week}
                     </span>
                   </div>
                 </div>

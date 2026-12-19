@@ -23,8 +23,8 @@ async function freshPage(browser: Browser): Promise<Page> {
 }
 
 async function save(page: Page) {
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Settings saved." })).toBeVisible();
+  await page.getByRole("button", { name: "Enregistrer les modifications" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Paramètres enregistrés." })).toBeVisible();
 }
 
 test.afterAll(async () => {
@@ -47,7 +47,7 @@ test("an admin sees the admin area", async ({ browser }) => {
   await admin.reload();
   await admin.getByRole("link", { name: "Administration" }).click();
   await expect(admin.getByRole("heading", { name: "Administration" })).toBeVisible();
-  await expect(admin.getByText("Active administrators")).toBeVisible();
+  await expect(admin.getByText("Administrateurs actifs")).toBeVisible();
   await expectAccessible(admin);
 });
 
@@ -55,22 +55,22 @@ test("branding renames the app and controls the footer (ADM-011)", async ({ brow
   await admin.goto("/admin/branding");
   await waitForHydration(admin);
   await expectAccessible(admin);
-  await admin.getByLabel("App name").fill(APP_NAME);
-  await admin.getByRole("switch", { name: /Hide “Powered by OpenCalendar”/ }).click();
+  await admin.getByLabel("Nom de l’application").fill(APP_NAME);
+  await admin.getByRole("switch", { name: /Masquer « Propulsé par OpenCalendar »/ }).click();
   await save(admin);
 
   await admin.goto("/dashboard");
   await expect(admin).toHaveTitle(new RegExp(`· ${APP_NAME}$`));
   await expect(admin.getByRole("link", { name: APP_NAME }).first()).toBeVisible();
   const footer = admin.locator("footer").last();
-  await expect(footer).not.toContainText("Powered by");
-  await expect(footer.getByRole("link", { name: "Source code (AGPL-3.0)" })).toBeVisible();
+  await expect(footer).not.toContainText("Propulsé par");
+  await expect(footer.getByRole("link", { name: "Code source AGPL-3.0" })).toBeVisible();
 
   // Hiding the source link moves it to /about, which always offers the code.
   await admin.goto("/admin/branding");
   await waitForHydration(admin);
-  await admin.getByRole("switch", { name: "Hide the source code link" }).click();
-  await expect(admin.getByText(/AGPL-3.0 \(section 13\)/)).toBeVisible();
+  await admin.getByRole("switch", { name: "Masquer le lien vers le code source" }).click();
+  await expect(admin.getByText(/AGPL-3.0 \(article 13\)/)).toBeVisible();
   await save(admin);
 
   const visitor = await freshPage(browser);
@@ -87,7 +87,7 @@ test("uploads a favicon served from the database (ADM-011)", async () => {
   await waitForHydration(admin);
   await admin.locator("#asset-favicon").setInputFiles({ name: "icon.png", mimeType: "image/png", buffer: PNG });
   await admin.locator("#asset-favicon").locator("xpath=following-sibling::button").click();
-  await expect(admin.getByRole("img", { name: "Current favicon" })).toBeVisible();
+  await expect(admin.getByRole("img", { name: "Aperçu actuel : Favicon" })).toBeVisible();
 
   const href = await admin.locator('link[rel="icon"]').first().getAttribute("href");
   expect(href).toMatch(/^\/api\/branding\/favicon\?v=[0-9a-f]{16}$/);
@@ -100,18 +100,18 @@ test("uploads a favicon served from the database (ADM-011)", async () => {
   // A file that only claims to be an image is refused.
   await admin.locator("#asset-logo").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("<html></html>") });
   await admin.locator("#asset-logo").locator("xpath=following-sibling::button").click();
-  await expect(admin.getByText(/Unsupported file type/)).toBeVisible();
+  await expect(admin.getByText(/Type de fichier non pris en charge/)).toBeVisible();
 });
 
 test("theme colors apply everywhere and unreadable ones are refused (ADM-011)", async () => {
   await admin.goto("/admin/theme");
   await waitForHydration(admin);
   await expectAccessible(admin);
-  await admin.getByLabel("Primary (light)", { exact: true }).fill("#f5f5f5");
-  await admin.getByRole("button", { name: "Save changes" }).click();
-  await expect(admin.getByText(/Too close to the light background/)).toBeVisible();
+  await admin.getByLabel("Principale (clair)", { exact: true }).fill("#f5f5f5");
+  await admin.getByRole("button", { name: "Enregistrer les modifications" }).click();
+  await expect(admin.getByText(/Trop proche de l’arrière-plan clair/)).toBeVisible();
 
-  await admin.getByLabel("Primary (light)", { exact: true }).fill("#1d4ed8");
+  await admin.getByLabel("Principale (clair)", { exact: true }).fill("#1d4ed8");
   await save(admin);
   await admin.goto("/dashboard");
   await admin.evaluate(() => {
@@ -126,18 +126,18 @@ test("emails carry the instance name and footer (ADM-011)", async ({ browser }) 
   await admin.goto("/admin/emails");
   await waitForHydration(admin);
   await expectAccessible(admin);
-  await admin.getByLabel("Footer text").fill("Acme Inc., 1 Main Street");
+  await admin.getByLabel("Texte du pied de page").fill("Acme Inc., 1 Main Street");
   await save(admin);
 
   const visitor = await freshPage(browser);
   const email = uniqueEmail("branded");
   await visitor.goto("/login");
-  await visitor.getByRole("button", { name: /email link instead/i }).click();
-  await visitor.getByLabel("Email").fill(email);
-  await visitor.getByRole("button", { name: "Email me a sign-in link" }).click();
-  const message = await waitForEmail(email, /sign in/i);
+  await visitor.getByRole("button", { name: /lien e-mail à la place/i }).click();
+  await visitor.getByLabel("E-mail").fill(email);
+  await visitor.getByRole("button", { name: "Recevoir un lien de connexion par e-mail" }).click();
+  const message = await waitForEmail(email, /connexion/i);
   // Plain-text rendering upper-cases headings.
-  expect(message.text.toLowerCase()).toContain(`sign in to ${APP_NAME}`.toLowerCase());
+  expect(message.text.toLowerCase()).toContain(`se connecter à ${APP_NAME}`.toLowerCase());
   expect(message.text).not.toMatch(/opencalendar/i);
   expect(message.text).toContain("Acme Inc., 1 Main Street");
   await visitor.context().close();
@@ -147,14 +147,14 @@ test("platform settings control sign-ups and the sign-in notice (ADM-009)", asyn
   await admin.goto("/admin/platform");
   await waitForHydration(admin);
   await expectAccessible(admin);
-  await admin.getByLabel("Who can create an account").click();
-  await admin.getByRole("option", { name: "Closed" }).click();
-  await admin.getByLabel("Sign-in notice").fill("Ask IT for an account.");
+  await admin.getByLabel("Qui peut créer un compte").click();
+  await admin.getByRole("option", { name: "Fermé" }).click();
+  await admin.getByLabel("Message de connexion").fill("Ask IT for an account.");
   await save(admin);
 
   const visitor = await freshPage(browser);
   await visitor.goto("/signup");
-  await expect(visitor.getByRole("heading", { name: "Sign-ups are closed" })).toBeVisible();
+  await expect(visitor.getByRole("heading", { name: "Les inscriptions sont fermées" })).toBeVisible();
   await expect(visitor.getByTestId("login-message")).toHaveText("Ask IT for an account.");
   await visitor.context().close();
 });
@@ -164,34 +164,34 @@ test("admins disable and promote accounts but can't lock themselves out (ADM-009
   await waitForHydration(admin);
   await expectAccessible(admin);
   const row = admin.getByTestId(`user-row-${memberEmail}`);
-  await row.getByRole("button", { name: "Disable" }).click();
-  await expect(row.getByText("Disabled", { exact: true })).toBeVisible();
+  await row.getByRole("button", { name: "Désactiver" }).click();
+  await expect(row.getByText("Désactivé", { exact: true })).toBeVisible();
 
   await member.goto("/dashboard");
   await expect(member).toHaveURL(/\/login/);
 
-  await row.getByRole("button", { name: "Enable" }).click();
-  await expect(row.getByRole("button", { name: "Disable" })).toBeVisible();
-  await row.getByRole("button", { name: "Make admin" }).click();
-  await expect(row.getByText("Administrator")).toBeVisible();
+  await row.getByRole("button", { name: "Réactiver" }).click();
+  await expect(row.getByRole("button", { name: "Désactiver" })).toBeVisible();
+  await row.getByRole("button", { name: "Nommer administrateur" }).click();
+  await expect(row.getByText("Administrateur", { exact: true })).toBeVisible();
 
   await admin.goto("/admin/users?role=admin");
-  await expect(admin.getByText("You", { exact: true })).toBeVisible();
+  await expect(admin.getByText("Vous", { exact: true })).toBeVisible();
 });
 
 test("restores the default branding", async () => {
   for (const [path, fill] of [
     ["/admin/branding", async () => {
-      await admin.getByLabel("App name").fill("OpenCalendar");
-      await admin.getByRole("switch", { name: /Hide “Powered by OpenCalendar”/ }).click();
-      await admin.getByRole("switch", { name: "Hide the source code link" }).click();
+      await admin.getByLabel("Nom de l’application").fill("OpenCalendar");
+      await admin.getByRole("switch", { name: /Masquer « Propulsé par OpenCalendar »/ }).click();
+      await admin.getByRole("switch", { name: "Masquer le lien vers le code source" }).click();
     }],
-    ["/admin/theme", async () => admin.getByLabel("Primary (light)", { exact: true }).fill("")],
-    ["/admin/emails", async () => admin.getByLabel("Footer text").fill("")],
+    ["/admin/theme", async () => admin.getByLabel("Principale (clair)", { exact: true }).fill("")],
+    ["/admin/emails", async () => admin.getByLabel("Texte du pied de page").fill("")],
     ["/admin/platform", async () => {
-      await admin.getByLabel("Who can create an account").click();
-      await admin.getByRole("option", { name: /^Server default/ }).click();
-      await admin.getByLabel("Sign-in notice").fill("");
+      await admin.getByLabel("Qui peut créer un compte").click();
+      await admin.getByRole("option", { name: /^Valeur du serveur/ }).click();
+      await admin.getByLabel("Message de connexion").fill("");
     }],
   ] as const) {
     await admin.goto(path);
@@ -200,8 +200,8 @@ test("restores the default branding", async () => {
     await save(admin);
   }
   await admin.goto("/admin/branding");
-  await admin.getByRole("button", { name: "Use default" }).click();
-  await expect(admin.getByRole("img", { name: "Current favicon" })).toHaveCount(0);
+  await admin.getByRole("button", { name: "Utiliser la valeur par défaut" }).click();
+  await expect(admin.getByRole("img", { name: "Aperçu actuel : Favicon" })).toHaveCount(0);
   await admin.goto("/dashboard");
-  await expect(admin.locator("footer").last()).toContainText("Powered by OpenCalendar");
+  await expect(admin.locator("footer").last()).toContainText("Propulsé par OpenCalendar");
 });

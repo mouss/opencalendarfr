@@ -37,7 +37,7 @@ export type ResolvedSettings = {
 /** Today's built-in branding: an uncustomized instance looks exactly like OpenCalendar always did. */
 export const DEFAULT_SETTINGS: ResolvedSettings = {
   appName: "OpenCalendar",
-  description: "Open-source scheduling you can host yourself.",
+  description: "Planification open source que vous pouvez héberger vous-même.",
   hidePoweredBy: false,
   hideSourceLink: false,
   theme: {},
@@ -46,9 +46,9 @@ export const DEFAULT_SETTINGS: ResolvedSettings = {
   emailFooterText: null,
   emailButtonColor: "#111827",
   signupMode: null,
-  landingHeadline: "Scheduling you can host yourself",
+  landingHeadline: "La planification que vous pouvez héberger vous-même",
   landingBody:
-    "OpenCalendar is an open-source alternative to Calendly and Cal.com. Share a link, let people book time with you, and keep your data on your own server.",
+    "OpenCalendar est une alternative open source à Calendly et Cal.com. Partagez un lien, laissez les gens réserver un créneau avec vous et gardez vos données sur votre propre serveur.",
   loginMessage: null,
   oauthGoogleHidden: false,
   oauthMicrosoftHidden: false,

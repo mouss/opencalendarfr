@@ -47,6 +47,12 @@ const STRINGS = {
     seeAll: "See all available times",
     noTimes: "No times selected.",
   },
+  fr: {
+    timeZone: (tz: string) => `Les horaires sont affichés dans le fuseau ${tz}.`,
+    pick: "Choisissez un horaire qui vous convient :",
+    seeAll: "Voir tous les horaires disponibles",
+    noTimes: "Aucun horaire sélectionné.",
+  },
   tr: {
     timeZone: (tz: string) => `Saatler ${tz} saat dilimindedir.`,
     pick: "Size uygun bir saat seçin:",
@@ -81,15 +87,17 @@ export function escapeHtml(value: string): string {
 
 function canonicalLocale(locale: string): string {
   try {
-    return Intl.getCanonicalLocales(locale)[0] ?? "en";
+    return Intl.getCanonicalLocales(locale)[0] ?? "fr";
   } catch {
-    return "en";
+    return "fr";
   }
 }
 
 function stringsFor(locale: string): Strings {
   const language = locale.split("-")[0]?.toLowerCase();
-  return language === "tr" ? STRINGS.tr : STRINGS.en;
+  if (language === "en") return STRINGS.en;
+  if (language === "tr") return STRINGS.tr;
+  return STRINGS.fr;
 }
 
 /** Instance base URL without a trailing slash; only http(s), never credentials, query or hash. */
@@ -98,17 +106,17 @@ export function normalizeAppUrl(appUrl: string): string {
   try {
     url = new URL(appUrl);
   } catch {
-    throw new EmailEmbedError("appUrl must be an absolute URL");
+    throw new EmailEmbedError("appUrl doit être une URL absolue");
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:") throw new EmailEmbedError("appUrl must use http or https");
-  if (url.username || url.password) throw new EmailEmbedError("appUrl must not contain credentials");
+  if (url.protocol !== "https:" && url.protocol !== "http:") throw new EmailEmbedError("appUrl doit utiliser http ou https");
+  if (url.username || url.password) throw new EmailEmbedError("appUrl ne doit pas contenir d’identifiants");
   return `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
 }
 
 /** Path of the booking page, each part URL-encoded ("+" of dynamic groups kept literal). */
 export function bookingPath(calLink: string): string {
   const path = calLink.replace(/^\/+|\/+$/g, "");
-  if (!CAL_LINK.test(path)) throw new EmailEmbedError("Invalid calLink");
+  if (!CAL_LINK.test(path)) throw new EmailEmbedError("calLink invalide");
   return path
     .split("/")
     .map((segment) => segment.split("+").map(encodeURIComponent).join("+"))
@@ -160,8 +168,8 @@ type Model = {
 };
 
 function buildModel(input: EmailEmbedInput): Model {
-  if (!isValidTimeZone(input.timeZone)) throw new EmailEmbedError("Unknown time zone");
-  if (!Number.isInteger(input.duration) || input.duration <= 0) throw new EmailEmbedError("Invalid duration");
+  if (!isValidTimeZone(input.timeZone)) throw new EmailEmbedError("Fuseau horaire inconnu");
+  if (!Number.isInteger(input.duration) || input.duration <= 0) throw new EmailEmbedError("Durée invalide");
   const base = normalizeAppUrl(input.appUrl);
   const path = bookingPath(input.target.calLink);
   const locale = canonicalLocale(input.locale);

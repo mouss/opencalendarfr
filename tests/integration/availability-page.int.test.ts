@@ -73,7 +73,7 @@ describe("loadScheduleCards", () => {
       [weekendId, false, 2],
       [spareId, false, 0],
     ]);
-    expect(cards[0]).toMatchObject({ name: "Working hours", line: "Mon – Fri · 09:00 – 17:00 · 2 event types" });
+    expect(cards[0]).toMatchObject({ name: "Heures de travail", line: "Lun – Ven · 09:00 – 17:00 · 2 types d’événement" });
     expect(cards[0].rules).toHaveLength(5);
   });
 

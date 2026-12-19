@@ -42,9 +42,9 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-medium">Booking questions</h2>
+      <h2 className="font-medium">Questions de réservation</h2>
       <p className="text-sm text-muted-foreground">
-        Name and email are always asked. Answers can be prefilled with URL parameters named after the identifier (e.g. <code>?company=ACME</code>).
+        Le nom et l’e-mail sont toujours demandés. Les réponses peuvent être préremplies via des paramètres d’URL nommés d’après l’identifiant (ex. <code>?company=ACME</code>).
       </p>
       {errors.questions && (
         <Alert variant="destructive">
@@ -57,13 +57,13 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium">{QUESTION_LABELS[q.type]}</span>
               <div className="flex gap-1">
-                <Button type="button" variant="ghost" size="icon" aria-label={`Move "${q.label || "question"}" up`} disabled={i === 0} onClick={() => move(i, -1)}>
+                <Button type="button" variant="ghost" size="icon" aria-label={`Monter « ${q.label || "question"} »`} disabled={i === 0} onClick={() => move(i, -1)}>
                   <ArrowUp className="size-4" aria-hidden />
                 </Button>
-                <Button type="button" variant="ghost" size="icon" aria-label={`Move "${q.label || "question"}" down`} disabled={i === questions.length - 1} onClick={() => move(i, 1)}>
+                <Button type="button" variant="ghost" size="icon" aria-label={`Descendre « ${q.label || "question"} »`} disabled={i === questions.length - 1} onClick={() => move(i, 1)}>
                   <ArrowDown className="size-4" aria-hidden />
                 </Button>
-                <Button type="button" variant="ghost" size="icon" aria-label={`Remove "${q.label || "question"}"`} onClick={() => onChange(questions.filter((_, j) => j !== i))}>
+                <Button type="button" variant="ghost" size="icon" aria-label={`Retirer « ${q.label || "question"} »`} onClick={() => onChange(questions.filter((_, j) => j !== i))}>
                   <Trash2 className="size-4" aria-hidden />
                 </Button>
               </div>
@@ -72,12 +72,12 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
               <FormField label="Question" htmlFor={`q-label-${i}`} error={errors[`questions.${i}.label`]}>
                 <Input id={`q-label-${i}`} value={q.label} maxLength={200} onChange={(e) => update(i, { label: e.target.value })} />
               </FormField>
-              <FormField label="Identifier" htmlFor={`q-key-${i}`} error={errors[`questions.${i}.key`]} hint="Used for URL prefill and webhooks.">
+              <FormField label="Identifiant" htmlFor={`q-key-${i}`} error={errors[`questions.${i}.key`]} hint="Utilisé pour le préremplissage par URL et les webhooks.">
                 <Input id={`q-key-${i}`} value={q.key} maxLength={40} onChange={(e) => update(i, { key: e.target.value.toLowerCase() })} />
               </FormField>
               {QUESTION_HAS_OPTIONS.has(q.type) ? (
                 <div className="sm:col-span-2">
-                  <FormField label="Options (one per line)" htmlFor={`q-options-${i}`} error={errors[`questions.${i}.options`]}>
+                  <FormField label="Options (une par ligne)" htmlFor={`q-options-${i}`} error={errors[`questions.${i}.options`]}>
                     <Textarea
                       id={`q-options-${i}`}
                       className="min-h-20"
@@ -88,7 +88,7 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
                 </div>
               ) : (
                 q.type !== "boolean" && (
-                  <FormField label="Placeholder (optional)" htmlFor={`q-placeholder-${i}`}>
+                  <FormField label="Texte indicatif (facultatif)" htmlFor={`q-placeholder-${i}`}>
                     <Input id={`q-placeholder-${i}`} value={q.placeholder ?? ""} maxLength={200} onChange={(e) => update(i, { placeholder: e.target.value || null })} />
                   </FormField>
                 )
@@ -98,7 +98,7 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
               <Field orientation="horizontal" className="w-auto" data-disabled={q.hidden || undefined}>
                 <Checkbox id={`q-required-${i}`} checked={q.required} disabled={q.hidden} onCheckedChange={(v) => update(i, { required: v === true })} />
                 <FieldLabel htmlFor={`q-required-${i}`} className="font-normal">
-                  Required
+                  Obligatoire
                 </FieldLabel>
               </Field>
               <Field orientation="horizontal" className="w-auto">
@@ -108,7 +108,7 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
                   onCheckedChange={(v) => update(i, { hidden: v === true, required: v === true ? false : q.required })}
                 />
                 <FieldLabel htmlFor={`q-hidden-${i}`} className="font-normal">
-                  Hidden (prefill only)
+                  Masquée (préremplissage uniquement)
                 </FieldLabel>
               </Field>
             </div>
@@ -118,7 +118,7 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
       </ol>
       {questions.length < 30 && (
         <div className="flex items-end gap-2">
-          <FormField label="Add a question" htmlFor="newQuestionType">
+          <FormField label="Ajouter une question" htmlFor="newQuestionType">
             <Select value={newType} onValueChange={(value) => setNewType(value as QuestionType)}>
               <SelectTrigger id="newQuestionType" className="w-64">
                 <SelectValue />
@@ -140,7 +140,7 @@ export function QuestionsEditor({ questions, onChange, errors }: Props) {
               onChange([...questions, { key: keyFrom(QUESTION_LABELS[newType], taken), type: newType, label: "", placeholder: null, required: false, hidden: false, options: [] }]);
             }}
           >
-            Add question
+            Ajouter une question
           </Button>
         </div>
       )}

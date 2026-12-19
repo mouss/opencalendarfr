@@ -44,23 +44,24 @@ function RequestReschedule({ bookingId, invitee, onSent }: { bookingId: string; 
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button type="button" variant="outline" className={cn(rowButton, "bg-card")}>
-          Request reschedule
+          Demander à reprogrammer
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Email {invitee.name} to pick a new time?</AlertDialogTitle>
+          <AlertDialogTitle>Envoyer un e-mail à {invitee.name} pour choisir un nouvel horaire ?</AlertDialogTitle>
           <AlertDialogDescription>
-            {invitee.name} ({invitee.email}) will get an email asking them to choose a new date and time for this meeting, with a
-            link to do it. The meeting is not cancelled: it stays booked for its current time until they pick a new one, then it
-            moves and everyone gets the updated invitation.
+            {invitee.name} ({invitee.email}) recevra un e-mail l’invitant à choisir une nouvelle date et un nouvel horaire pour
+            cette réunion, avec un lien pour le faire. La réunion n’est pas annulée : elle reste réservée à son horaire actuel
+            jusqu’à ce que la personne en choisisse un nouveau, puis elle est déplacée et tout le monde reçoit l’invitation mise
+            à jour.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <form action={action} className="flex flex-col gap-4">
           <input type="hidden" name="bookingId" value={bookingId} />
           <div className="flex flex-col gap-2">
-            <Label htmlFor={inputId}>Message to {invitee.name} (optional, included in the email)</Label>
-            <Input id={inputId} name="reason" maxLength={500} placeholder="e.g. Something came up on my side, sorry!" />
+            <Label htmlFor={inputId}>Message à {invitee.name} (facultatif, inclus dans l’e-mail)</Label>
+            <Input id={inputId} name="reason" maxLength={500} placeholder="ex. Un imprévu de mon côté, désolé !" />
           </div>
           {state.status === "error" && (
             <Alert variant="destructive">
@@ -68,10 +69,10 @@ function RequestReschedule({ bookingId, invitee, onSent }: { bookingId: string; 
             </Alert>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel className="h-10 rounded-md">Don&rsquo;t send</AlertDialogCancel>
+            <AlertDialogCancel className="h-10 rounded-md">Ne pas envoyer</AlertDialogCancel>
             <Button type="submit" disabled={pending} className="h-10 rounded-md">
               {pending && <Spinner />}
-              {pending ? "Sending…" : "Send email"}
+              {pending ? "Envoi…" : "Envoyer l’e-mail"}
             </Button>
           </AlertDialogFooter>
         </form>
@@ -97,7 +98,7 @@ export function HostBookingActions({ bookingId, invitee, canReschedule }: { book
             className={cn(rowButton, "bg-destructive-soft hover:bg-destructive-soft/80")}
             onClick={() => setCancelling(true)}
           >
-            Cancel booking
+            Annuler la réservation
           </Button>
         </div>
         {sent && (
@@ -112,7 +113,7 @@ export function HostBookingActions({ bookingId, invitee, canReschedule }: { book
   return (
     <form action={action} className="flex w-full flex-col gap-2 md:max-w-sm">
       <input type="hidden" name="bookingId" value={bookingId} />
-      <Label htmlFor={`reason-${bookingId}`}>Reason for cancelling (sent to {invitee.name})</Label>
+      <Label htmlFor={`reason-${bookingId}`}>Motif d’annulation (envoyé à {invitee.name})</Label>
       <Input id={`reason-${bookingId}`} name="reason" maxLength={500} />
       {state.status === "error" && (
         <Alert variant="destructive">
@@ -122,10 +123,10 @@ export function HostBookingActions({ bookingId, invitee, canReschedule }: { book
       <div className="flex gap-2">
         <Button type="submit" variant="destructive" className={rowButton} disabled={pending}>
           {pending && <Spinner />}
-          Cancel booking
+          Annuler la réservation
         </Button>
         <Button type="button" variant="ghost" className={rowButton} onClick={() => setCancelling(false)}>
-          Back
+          Retour
         </Button>
       </div>
     </form>

@@ -242,7 +242,7 @@ export async function duplicateEventType(db: Database, userId: string, id: strin
     ...rest
   } = source;
   // Parsing keeps only form fields: a copy of a managed copy must not stay linked to the template.
-  const input = eventTypeFormSchema.parse({ ...rest, title: `${source.title} (copy)`, slug, extraDurations, locations, questions });
+  const input = eventTypeFormSchema.parse({ ...rest, title: `${source.title} (copie)`, slug, extraDurations, locations, questions });
   return createEventType(db, userId, input, { defaultReminder: true });
 }
 

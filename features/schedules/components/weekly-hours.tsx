@@ -40,7 +40,7 @@ function CopyDayButton({
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={`Copy ${name} to other days`}
+          aria-label={`Copier ${name} vers d’autres jours`}
           className={ICON_BUTTON_CLASS}
         >
           <Copy aria-hidden />
@@ -48,7 +48,7 @@ function CopyDayButton({
       </PopoverTrigger>
       <PopoverContent align="end" className="w-60 gap-3 p-4">
         <p className="text-sm font-medium" id={`copy-${weekday}-title`}>
-          Copy {name}’s hours to
+          Copier les horaires de {name} vers
         </p>
         <ul className="flex flex-col gap-1" aria-labelledby={`copy-${weekday}-title`}>
           {others.map((day) => (
@@ -66,7 +66,7 @@ function CopyDayButton({
         </ul>
         <div className="flex justify-between gap-2">
           <Button type="button" variant="ghost" className="h-9 rounded-md px-3" onClick={() => setTargets(others)}>
-            Select all
+            Tout sélectionner
           </Button>
           <Button
             type="button"
@@ -77,7 +77,7 @@ function CopyDayButton({
               setOpen(false);
             }}
           >
-            Apply
+            Appliquer
           </Button>
         </div>
       </PopoverContent>
@@ -110,7 +110,7 @@ function DayRow(props: {
         <Switch
           id={switchId}
           checked={on}
-          aria-label={`${name} available`}
+          aria-label={`${name} : disponible`}
           onCheckedChange={(v) => onChange(v ? [{ start: "09:00", end: "17:00" }] : [])}
         />
         <label htmlFor={switchId} className={cn("cursor-pointer text-sm font-medium", !on && "text-muted-foreground")}>
@@ -123,13 +123,13 @@ function DayRow(props: {
             <RangeRow
               key={i}
               range={range}
-              label={`${name} range ${i + 1}`}
+              label={`${name} : plage ${i + 1}`}
               onChange={(r) => onChange(ranges.map((x, j) => (j === i ? r : x)))}
               onRemove={() => onChange(ranges.filter((_, j) => j !== i))}
             />
           ))
         ) : (
-          <span className="hidden pt-2 text-sm text-muted-foreground md:block">Unavailable</span>
+          <span className="hidden pt-2 text-sm text-muted-foreground md:block">Indisponible</span>
         )}
       </div>
       <div className="flex gap-0.5">
@@ -137,7 +137,7 @@ function DayRow(props: {
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={`Add hours on ${name}`}
+          aria-label={`Ajouter des heures : ${name}`}
           disabled={!next}
           onClick={() => next && onChange([...ranges, next])}
           className={ICON_BUTTON_CLASS}

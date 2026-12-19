@@ -19,17 +19,17 @@ import { loadHostInput } from "./host-data";
 export type ExplainedSlot = { start: number; end: number; status: "available" | ExclusionReason; source?: string; seatsRemaining?: number };
 
 export const REASON_LABELS: Record<ExclusionReason, string> = {
-  min_notice: "Too soon (minimum notice)",
-  beyond_horizon: "Outside the booking window",
-  outside_working_hours: "Outside your working hours",
-  date_override: "Date override",
-  ooo: "Out of office",
-  booking_conflict: "Another booking",
-  external_calendar_busy: "Busy in a connected calendar",
-  buffer: "Buffer around another booking",
-  slot_held: "Held by someone filling in the form",
-  limit_reached: "Booking limit reached",
-  seats_full: "All seats taken",
+  min_notice: "Trop tôt (préavis minimum)",
+  beyond_horizon: "Hors de la fenêtre de réservation",
+  outside_working_hours: "En dehors de vos heures de travail",
+  date_override: "Exception de date",
+  ooo: "Hors du bureau",
+  booking_conflict: "Une autre réservation",
+  external_calendar_busy: "Occupé dans un calendrier connecté",
+  buffer: "Temps tampon autour d’une autre réservation",
+  slot_held: "Réservé par une personne en cours de formulaire",
+  limit_reached: "Limite de réservations atteinte",
+  seats_full: "Toutes les places sont prises",
 };
 
 export async function explainDay(
@@ -73,7 +73,7 @@ export async function explainDay(
     ...result.slots.map((s) => ({ start: s.start, end: s.end, status: "available" as const, ...(s.seatsRemaining !== undefined && { seatsRemaining: s.seatsRemaining }) })),
     ...excluded.map((e) => {
       // The rule behind working-hours reasons is the schedule itself (AVL-008 "source object").
-      const rule = e.reason === "outside_working_hours" || e.reason === "date_override" ? `Schedule “${sched.name}”` : undefined;
+      const rule = e.reason === "outside_working_hours" || e.reason === "date_override" ? `Planning « ${sched.name} »` : undefined;
       const source = e.ref ? (input.revealSources === false ? undefined : (titleOf.get(e.ref) ?? e.ref)) : rule;
       return { start: e.start, end: e.end, status: e.reason, ...(source && { source }) };
     }),

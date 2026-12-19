@@ -29,7 +29,7 @@ export default async function WebhooksPage() {
   const db = getDb();
   const now = requestTime();
   const [overview, eventTypes, profile] = await Promise.all([personalWebhookOverview(db, user.id, now), listOwnerEventTypes(db, user.id), getProfile(db, user.id)]);
-  const prefs = { locale: profile?.locale ?? "en", timeZone: profile?.timeZone ?? "UTC", hour12: profile?.timeFormat === 12 };
+  const prefs = { locale: profile?.locale ?? "fr", timeZone: profile?.timeZone ?? "UTC", hour12: profile?.timeFormat === 12 };
 
   return (
     <div className={PAGE_CLASS}>
@@ -37,9 +37,9 @@ export default async function WebhooksPage() {
         title="Webhooks"
         description={
           <>
-            We POST a signed JSON payload to your URL when bookings change or routing forms are submitted. Failed deliveries are retried.{" "}
+            Nous envoyons une charge utile JSON signée à votre URL lorsque des réservations changent ou que des formulaires de routage sont soumis. Les envois échoués sont à nouveau tentés.{" "}
             <a className="text-highlight-text underline underline-offset-4" href={`${env.SOURCE_URL}/blob/main/docs/03-architecture/api-and-webhooks.md#webhooks`}>
-              Payload and signature docs
+              Documentation des charges utiles et des signatures
             </a>
           </>
         }
@@ -47,7 +47,7 @@ export default async function WebhooksPage() {
           <Button asChild className={HEADER_BUTTON_CLASS}>
             <a href="#add-webhook">
               <Plus aria-hidden />
-              Add webhook
+              Ajouter un webhook
             </a>
           </Button>
         }
@@ -56,8 +56,8 @@ export default async function WebhooksPage() {
         overview={overview}
         now={now}
         prefs={prefs}
-        emptyText="No webhooks yet."
-        scopeLabel={(hook) => (hook.eventTypeTitle ? `${hook.eventTypeTitle} only` : "All my event types")}
+        emptyText="Aucun webhook pour le moment."
+        scopeLabel={(hook) => (hook.eventTypeTitle ? `${hook.eventTypeTitle} uniquement` : "Tous mes types d’événement")}
         actionsFor={(hook) => ({
           setActive: setWebhookActiveAction.bind(null, hook.id),
           remove: deleteWebhookAction.bind(null, hook.id),
@@ -71,10 +71,10 @@ export default async function WebhooksPage() {
         <Card className="gap-4 px-4 py-4 md:px-5 md:py-[18px]">
           <div className="flex flex-col gap-1">
             <h2 id="add-webhook-title" className="text-base font-semibold">
-              Add a webhook
+              Ajouter un webhook
             </h2>
             <p className="text-[13px] text-muted-foreground">
-              Covers your personal event types; team event types use the webhooks on each team page.
+              Couvre vos types d’événement personnels ; les types d’événement d’équipe utilisent les webhooks de chaque page d’équipe.
             </p>
           </div>
           <CreateWebhookForm eventTypes={eventTypes} allowPrivate={env.WEBHOOK_ALLOW_PRIVATE} />

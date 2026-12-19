@@ -16,7 +16,7 @@ import { googleCalendarUrl, outlookCalendarUrl } from "@/lib/calendar-links";
 import { requestTime } from "@/lib/clock";
 
 // The URL carries the manage token: never send it as a referrer, never index it.
-export const metadata: Metadata = { title: "Your booking", robots: { index: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Votre réservation", robots: { index: false }, referrer: "no-referrer" };
 
 /**
  * Confirmation and self-service page (BKG-007/008/009). With a valid manage token the booker
@@ -48,7 +48,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
   const location = canManage ? b.locationValue : null;
   const icsUrl = `/api/bookings/${encodeURIComponent(uid)}/ics${tokenValue ? `?token=${encodeURIComponent(tokenValue)}` : ""}`;
   // Without the manage token nobody learns who booked: show the event type, not the booking title.
-  const title = canManage ? b.title : `${eventType.title} with ${host.name}`;
+  const title = canManage ? b.title : `${eventType.title} avec ${host.name}`;
   const calendarEvent = { title, start, end, details: (seat ? seat.notes : found.canManage ? b.notes : null) ?? undefined, location: location ?? undefined };
 
   return (
@@ -64,33 +64,33 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
           </span>
           <h1 className="text-xl font-semibold">
             {b.status === "rejected"
-              ? "This booking request was declined"
+              ? "Cette demande de réservation a été refusée"
               : cancelled
                 ? b.rescheduled
-                  ? "This booking was rescheduled"
-                  : "This booking is cancelled"
+                  ? "Cette réservation a été reprogrammée"
+                  : "Cette réservation est annulée"
                 : pending
-                  ? "Waiting for the host to confirm"
+                  ? "En attente de confirmation de l’hôte"
                   : isNew
-                    ? "You are scheduled"
-                    : "Your booking"}
+                    ? "Votre réservation est confirmée"
+                    : "Votre réservation"}
           </h1>
         </div>
-        {isNew && !cancelled && !pending && <p className="text-sm text-muted-foreground">A calendar invitation is on its way to your email.</p>}
-        {pending && <p className="text-sm text-muted-foreground">{host.name} needs to accept this request. You’ll get an email with the calendar invitation once they do.</p>}
-        {series.length > 1 && <p className="text-sm text-muted-foreground">Part of a recurring booking: {series.length} upcoming occurrences.</p>}
+        {isNew && !cancelled && !pending && <p className="text-sm text-muted-foreground">Une invitation de calendrier est en route vers votre adresse e-mail.</p>}
+        {pending && <p className="text-sm text-muted-foreground">{host.name} doit accepter cette demande. Vous recevrez un e-mail avec l’invitation de calendrier dès que ce sera fait.</p>}
+        {series.length > 1 && <p className="text-sm text-muted-foreground">Partie d’une réservation récurrente : {series.length} prochaines occurrences.</p>}
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">What</dt>
+          <dt className="text-muted-foreground">Objet</dt>
           <dd className="font-medium">{title}</dd>
-          <dt className="text-muted-foreground">When</dt>
+          <dt className="text-muted-foreground">Quand</dt>
           <dd className={cancelled ? "line-through" : ""}>
             <LocalTime start={start} end={end} />
           </dd>
-          <dt className="text-muted-foreground">{found.hosts.length > 1 ? "Hosts" : "Host"}</dt>
+          <dt className="text-muted-foreground">{found.hosts.length > 1 ? "Hôtes" : "Hôte"}</dt>
           <dd>{found.hosts.map((h) => h.name).join(", ")}</dd>
           {canManage && (
             <>
-              <dt className="text-muted-foreground">Invitees</dt>
+              <dt className="text-muted-foreground">Invités</dt>
               <dd>
                 <ul>
                   {attendees.map((a) => (
@@ -104,7 +104,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
           )}
           {canManage && b.locationKind && (
             <>
-              <dt className="text-muted-foreground">Where</dt>
+              <dt className="text-muted-foreground">Lieu</dt>
               <dd className="break-all">
                 <LocationDetails kind={b.locationKind} value={location} />
               </dd>
@@ -112,7 +112,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
           )}
           {canManage && (b.cancellationReason || b.rejectionReason) && cancelled && (
             <>
-              <dt className="text-muted-foreground">Reason</dt>
+              <dt className="text-muted-foreground">Motif</dt>
               <dd>{b.rejectionReason ?? b.cancellationReason}</dd>
             </>
           )}
@@ -123,7 +123,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
           <Separator />
           <div className="flex flex-col gap-2">
             <p className="flex items-center gap-2 text-sm font-medium">
-              <CalendarPlus className="size-4" aria-hidden /> Add to calendar
+              <CalendarPlus className="size-4" aria-hidden /> Ajouter au calendrier
             </p>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline">
@@ -152,24 +152,24 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
           <div className="flex flex-wrap items-start gap-2">
             {selfReschedule && bookingPath && (
               <Button asChild>
-                <Link href={`${bookingPath}?reschedule=${encodeURIComponent(uid)}&token=${encodeURIComponent(tokenValue)}`}>Reschedule</Link>
+                <Link href={`${bookingPath}?reschedule=${encodeURIComponent(uid)}&token=${encodeURIComponent(tokenValue)}`}>Reprogrammer</Link>
               </Button>
             )}
-            <CancelBookingForm uid={uid} token={tokenValue} label={seat ? "Cancel my seat" : pending ? "Withdraw request" : "Cancel booking"} series={series.length > 1} />
+            <CancelBookingForm uid={uid} token={tokenValue} label={seat ? "Annuler ma place" : pending ? "Retirer la demande" : "Annuler la réservation"} series={series.length > 1} />
           </div>
           </>
         ) : (
           <>
           <Separator />
-          <p className="text-sm text-muted-foreground">This booking can’t be changed online anymore. Please contact {host.name} directly.</p>
+          <p className="text-sm text-muted-foreground">Cette réservation ne peut plus être modifiée en ligne. Veuillez contacter {host.name} directement.</p>
           </>
         ))}
         {cancelled && bookingPath && (
           <Alert>
             <AlertDescription>
-              Need a new time?{" "}
+              Besoin d’un nouveau créneau ?{" "}
               <Link className="font-medium" href={bookingPath}>
-                Book again
+                Réserver à nouveau
               </Link>
             </AlertDescription>
           </Alert>
@@ -180,7 +180,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
   );
 }
 
-const VIDEO_NAMES: Record<string, string> = { google_meet: "Google Meet", ms_teams: "Microsoft Teams", zoom: "Zoom", jitsi: "Jitsi Meet", link: "Meeting link" };
+const VIDEO_NAMES: Record<string, string> = { google_meet: "Google Meet", ms_teams: "Microsoft Teams", zoom: "Zoom", jitsi: "Jitsi Meet", link: "Lien de la réunion" };
 
 /** Location details for participants (INT-010/011). */
 function LocationDetails({ kind, value }: { kind: string; value: string | null }) {
@@ -191,10 +191,10 @@ function LocationDetails({ kind, value }: { kind: string; value: string | null }
   );
   if (kind in VIDEO_NAMES) {
     if (value && /^https?:\/\//.test(value)) return <>{VIDEO_NAMES[kind]}: {link(value)}</>;
-    return <>{VIDEO_NAMES[kind]} (the link will be in your confirmation email)</>;
+    return <>{VIDEO_NAMES[kind]} (le lien sera dans votre e-mail de confirmation)</>;
   }
-  if (kind === "in_person" && value) return <>{value} · {link(mapLink(value), "Open map")}</>;
-  if ((kind === "phone_host" || kind === "phone") && value) return <>Call {link(`tel:${value}`, value)}</>;
-  if (kind === "phone_attendee" && value) return <>The host will call you at {value}</>;
+  if (kind === "in_person" && value) return <>{value} · {link(mapLink(value), "Ouvrir la carte")}</>;
+  if ((kind === "phone_host" || kind === "phone") && value) return <>Appeler {link(`tel:${value}`, value)}</>;
+  if (kind === "phone_attendee" && value) return <>L’hôte vous appellera au {value}</>;
   return <>{value}</>;
 }

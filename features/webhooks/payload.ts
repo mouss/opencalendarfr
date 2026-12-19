@@ -42,14 +42,14 @@ export const SUBSCRIBABLE_TRIGGERS = [
 export type SubscribableTrigger = (typeof SUBSCRIBABLE_TRIGGERS)[number];
 
 export const TRIGGER_LABELS: Record<SubscribableTrigger, string> = {
-  BOOKING_CREATED: "Booking created",
-  BOOKING_REQUESTED: "Booking requested (needs confirmation)",
-  BOOKING_CANCELLED: "Booking cancelled",
-  BOOKING_RESCHEDULED: "Booking rescheduled",
-  BOOKING_REJECTED: "Booking rejected",
-  BOOKING_NO_SHOW_UPDATED: "No-show updated",
-  MEETING_ENDED: "Meeting ended",
-  FORM_SUBMITTED: "Routing form submitted",
+  BOOKING_CREATED: "Réservation créée",
+  BOOKING_REQUESTED: "Réservation demandée (en attente de confirmation)",
+  BOOKING_CANCELLED: "Réservation annulée",
+  BOOKING_RESCHEDULED: "Réservation reprogrammée",
+  BOOKING_REJECTED: "Réservation refusée",
+  BOOKING_NO_SHOW_UPDATED: "Statut d’absence mis à jour",
+  MEETING_ENDED: "Réunion terminée",
+  FORM_SUBMITTED: "Formulaire de routage soumis",
 };
 
 const responseValue = z.union([z.string(), z.array(z.string()), z.boolean(), z.number()]);

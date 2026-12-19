@@ -23,7 +23,7 @@ function notifying(
 ): (prev: ActionState, formData: FormData) => Promise<ActionState> {
   return async (prev, formData) => {
     const result = await run(prev, formData);
-    if (result.status === "success") onConnected?.(result.message ?? "Connected.");
+    if (result.status === "success") onConnected?.(result.message ?? "Connecté.");
     return result;
   };
 }
@@ -48,7 +48,7 @@ export function CaldavForm({ initialPreset = "icloud", onConnected }: { initialP
     <div className="flex flex-col gap-3">
       {/* Outside the <form>: the preset is not submitted, and a Radix Select inside it would snap
           back to its first value when React resets the form after the action. */}
-      <FormField label="Provider" htmlFor="caldav-preset">
+      <FormField label="Fournisseur" htmlFor="caldav-preset">
         <Select
           value={preset}
           onValueChange={(value) => {
@@ -71,19 +71,19 @@ export function CaldavForm({ initialPreset = "icloud", onConnected }: { initialP
       </FormField>
       <p className="text-xs text-muted-foreground">{CALDAV_PRESETS[preset].help}</p>
       <form action={action} className="flex flex-col gap-3">
-        <FormField label="Server URL" htmlFor="caldav-url" error={errors.serverUrl}>
+        <FormField label="URL du serveur" htmlFor="caldav-url" error={errors.serverUrl}>
           <Input id="caldav-url" name="serverUrl" type="url" required value={serverUrl} onChange={(e) => setServerUrl(e.target.value)} className={FIELD_CLASS} />
         </FormField>
-        <FormField label="Username" htmlFor="caldav-username" error={errors.username}>
+        <FormField label="Nom d’utilisateur" htmlFor="caldav-username" error={errors.username}>
           <Input id="caldav-username" name="username" autoComplete="username" required className={FIELD_CLASS} />
         </FormField>
-        <FormField label="Password" htmlFor="caldav-password" error={errors.password} hint="Use an app-specific password where your provider offers one.">
+        <FormField label="Mot de passe" htmlFor="caldav-password" error={errors.password} hint="Utilisez un mot de passe spécifique à l’application si votre fournisseur en propose un.">
           <Input id="caldav-password" name="password" type="password" autoComplete="current-password" required className={FIELD_CLASS} />
         </FormField>
         <StatusAlert state={state} />
         <Button type="submit" disabled={pending} className="h-10 self-start rounded-md px-4">
           {pending && <Spinner />}
-          {pending ? "Connecting…" : "Connect CalDAV"}
+          {pending ? "Connexion…" : "Connecter CalDAV"}
         </Button>
       </form>
     </div>
@@ -94,13 +94,13 @@ export function IcsFeedForm({ onConnected }: { onConnected?: OnConnected }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(notifying(connectIcsAction, onConnected), idle);
   return (
     <form action={action} className="flex flex-col gap-3">
-      <FormField label="Calendar feed URL (.ics)" htmlFor="ics-url" error={state.fieldErrors?.url} hint="Read-only: its events block your availability, nothing is written back.">
+      <FormField label="URL du flux de calendrier (.ics)" htmlFor="ics-url" error={state.fieldErrors?.url} hint="Lecture seule : ses événements bloquent vos disponibilités, rien n’y est écrit.">
         <Input id="ics-url" name="url" type="text" inputMode="url" placeholder="https://… or webcal://…" required className={FIELD_CLASS} />
       </FormField>
       <StatusAlert state={state} />
       <Button type="submit" disabled={pending} className="h-10 self-start rounded-md px-4">
         {pending && <Spinner />}
-        {pending ? "Adding…" : "Add feed"}
+        {pending ? "Ajout…" : "Ajouter le flux"}
       </Button>
     </form>
   );

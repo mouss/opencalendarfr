@@ -59,7 +59,7 @@ export function guardBrowserErrors() {
  * answers, so the run would hang. The email embed's preview is one; its content is an email, not
  * a page, and the panel around it is still checked.
  */
-const AXE_EXCLUDE = ['iframe[title="Email preview"]'];
+const AXE_EXCLUDE = ['iframe[title="Aperçu de l’e-mail"]'];
 
 export async function expectAccessible(page: Page) {
   const builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]);
@@ -82,12 +82,12 @@ export async function signUpVerified(page: Page, name: string, prefix: string): 
   const email = uniqueEmail(prefix);
   await resetRateLimits();
   await page.goto("/signup");
-  await page.getByLabel("Name").fill(name);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByLabel("Nom").fill(name);
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Mot de passe").fill(PASSWORD);
+  await page.getByRole("button", { name: "Créer un compte" }).click();
   await expect(page).toHaveURL(/\/check-email/);
-  await page.goto(await waitForEmailLink(email, /verify/i));
+  await page.goto(await waitForEmailLink(email, /Vérifiez/i));
   await expect(page).toHaveURL(/\/dashboard/);
   return email;
 }
@@ -106,7 +106,7 @@ export async function pickDate(page: Page, trigger: Locator, iso: string) {
   await trigger.click();
   const day = page.locator(`[data-slot="popover-content"] td[data-day="${iso}"] button`);
   for (let i = 0; i < 24 && !(await day.isVisible()); i++) {
-    await page.getByRole("button", { name: "Go to the Next Month" }).click();
+    await page.getByRole("button", { name: "Aller au mois suivant" }).click();
   }
   await day.click();
 }
@@ -126,32 +126,32 @@ export async function waitForHydration(page: Page) {
 export async function configureProfile(page: Page, username: string, timeZone: string) {
   await page.goto("/settings/profile");
   await waitForHydration(page);
-  await page.getByLabel("Username").fill(username);
-  await pickOption(page, page.getByLabel("Time zone"), timeZone.replaceAll("_", " "));
-  await page.getByRole("button", { name: "Save settings" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Settings saved." })).toBeVisible();
+  await page.getByLabel("Nom d’utilisateur").fill(username);
+  await pickOption(page, page.getByLabel("Fuseau horaire"), timeZone.replaceAll("_", " "));
+  await page.getByRole("button", { name: "Enregistrer les paramètres" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Paramètres enregistrés." })).toBeVisible();
 }
 
 /** Creates an event type through the UI; returns its slug. */
 export async function createEventType(page: Page, title: string, options: { minNotice?: string } = {}) {
   await page.goto("/event-types/new");
   await waitForHydration(page);
-  await page.getByLabel("Title").fill(title);
-  if (options.minNotice !== undefined) await page.getByLabel("Minimum notice", { exact: true }).fill(options.minNotice);
-  await page.getByRole("button", { name: "Create event type" }).click();
+  await page.getByLabel("Titre").fill(title);
+  if (options.minNotice !== undefined) await page.getByLabel("Préavis minimum", { exact: true }).fill(options.minNotice);
+  await page.getByRole("button", { name: "Créer le type d’événement" }).click();
   await expect(page).toHaveURL(/\/event-types$/);
   await expect(page.getByRole("link", { name: title, exact: true })).toBeVisible();
 }
 
 /** On a booking page: picks the first bookable day (advancing months if needed) and returns the day button. */
 export async function pickFirstAvailableDay(page: Page) {
-  const calendar = page.locator('section[aria-label="Choose a date"]');
-  const days = calendar.getByRole("group", { name: "Days" });
+  const calendar = page.locator('section[aria-label="Choisir une date"]');
+  const days = calendar.getByRole("group", { name: "Jours" });
   const available = days.locator("button:not([disabled])");
   for (let i = 0; i < 3; i++) {
     await expect(calendar).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
     if ((await available.count()) > 0) break;
-    await page.getByRole("button", { name: "Next month" }).click();
+    await page.getByRole("button", { name: "Mois suivant" }).click();
   }
   await available.first().click();
   await expect(days.locator('button[aria-pressed="true"]')).toHaveCount(1);
@@ -171,7 +171,7 @@ export async function resetRateLimits() {
 }
 
 export async function firstSlotButton(page: Page) {
-  const slot = page.locator('section[aria-label="Choose a time"] li button').first();
+  const slot = page.locator('section[aria-label="Choisir une heure"] li button').first();
   await expect(slot).toBeVisible();
   return slot;
 }

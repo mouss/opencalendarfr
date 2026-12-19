@@ -71,7 +71,7 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
       )}
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Name" htmlFor="rf-name" error={errors.name}>
+        <FormField label="Nom" htmlFor="rf-name" error={errors.name}>
           <Input
             id="rf-name"
             value={form.name}
@@ -81,7 +81,7 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
           />
         </FormField>
         {owners && (
-          <FormField label="Owner" htmlFor="rf-owner" hint="A team form is managed by the team's admins.">
+          <FormField label="Propriétaire" htmlFor="rf-owner" hint="Un formulaire d’équipe est géré par les administrateurs de l’équipe.">
             <Select
               value={ownerKey}
               onValueChange={(v) => {
@@ -107,7 +107,7 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
           </FormField>
         )}
         <FormField
-          label="Description (optional)"
+          label="Description (facultative)"
           htmlFor="rf-description"
           error={errors.description}
           className="sm:col-span-2"
@@ -122,7 +122,7 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
         <Field orientation="horizontal">
           <Switch id="rf-accepting" checked={!form.disabled} onCheckedChange={(v) => set({ disabled: !v })} />
           <FieldLabel htmlFor="rf-accepting" className="font-normal">
-            Accepting responses
+            Accepte les réponses
           </FieldLabel>
         </Field>
       </section>
@@ -138,12 +138,12 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
 
       <section className="flex flex-col gap-3" aria-labelledby="fallback-heading">
         <h2 id="fallback-heading" className="font-medium">
-          Fallback
+          Solution de repli
         </h2>
-        <p className="text-sm text-muted-foreground">Where visitors go when no rule matches.</p>
+        <p className="text-sm text-muted-foreground">Où sont envoyés les visiteurs lorsqu’aucune règle ne correspond.</p>
         <ActionPicker
           idPrefix="fallback"
-          label="Route to"
+          label="Rediriger vers"
           action={form.fallback}
           eventTypes={eventTypes}
           errors={errors}
@@ -155,7 +155,7 @@ export function RoutingFormBuilder({ initial, owners, ownerKey: initialOwner, ev
       <div>
         <Button type="submit" disabled={pending}>
           {pending && <Spinner />}
-          {pending ? "Saving…" : "Save routing form"}
+          {pending ? "Enregistrement…" : "Enregistrer le formulaire de routage"}
         </Button>
       </div>
     </form>

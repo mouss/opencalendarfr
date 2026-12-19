@@ -8,7 +8,7 @@ describe("renderEmail", () => {
       template: "verify-email",
       props: { name: "Ada", url: "https://cal.example.com/api/auth/verify-email?token=abc" },
     });
-    expect(email.subject).toMatch(/verify/i);
+    expect(email.subject).toMatch(/Vérifiez/i);
     expect(email.html).toContain("https://cal.example.com/api/auth/verify-email?token=abc");
     expect(email.text).toContain("https://cal.example.com/api/auth/verify-email?token=abc");
     expect(email.html).toContain("Ada");
@@ -19,13 +19,13 @@ describe("renderEmail", () => {
       template: "reset-password",
       props: { name: "Ada", url: "https://x.test/reset?token=1" },
     });
-    expect(email.subject).toMatch(/reset/i);
+    expect(email.subject).toMatch(/Réinitialiser/i);
     expect(email.text).toMatch(/60 minutes/);
   });
 
   it("renders the magic-link email and states the expiry", async () => {
     const email = await renderEmail({ template: "magic-link", props: { url: "https://x.test/m?token=1" } });
-    expect(email.subject).toMatch(/sign in/i);
+    expect(email.subject).toMatch(/connexion/i);
     expect(email.text).toMatch(/15 minutes/);
   });
 
@@ -34,7 +34,7 @@ describe("renderEmail", () => {
       template: "integration-error",
       props: { name: "Ada", provider: "Google Calendar", account: "ada@gmail.com", url: "https://x.test/settings/calendars" },
     });
-    expect(email.subject).toMatch(/Reconnect Google Calendar/);
+    expect(email.subject).toMatch(/Reconnectez Google Calendar/);
     expect(email.text).toContain("ada@gmail.com");
     expect(email.text).toContain("https://x.test/settings/calendars");
   });
@@ -66,10 +66,10 @@ describe("renderEmail", () => {
         manageUrl: "https://x.test/booking/u1?token=t1",
       },
     });
-    expect(email.subject).toBe("Please pick a new time: Intro between Ada and Grace");
-    expect(email.text).toContain("Ada asked you to pick a new time".toUpperCase());
-    expect(email.text).toContain("stays booked for this time until you pick a new one");
-    expect(email.text).toContain("Message from Ada: Something came up");
+    expect(email.subject).toBe("Choisissez un nouveau créneau : Intro between Ada and Grace");
+    expect(email.text).toContain("Ada vous demande de choisir un nouveau créneau".toUpperCase());
+    expect(email.text).toContain("Votre réunion reste réservée à ce créneau tant que vous n’en avez pas choisi un nouveau.");
+    expect(email.text).toContain("Message de Ada : Something came up");
     expect(email.html).toContain('href="https://x.test/ada/intro?reschedule=u1&amp;token=t1"');
     expect(email.html).toContain("https://x.test/booking/u1?token=t1");
     expect(email.text).toContain("13:00"); // 10:00 UTC in Istanbul
@@ -89,7 +89,7 @@ describe("renderEmail", () => {
 
     it("names the instance instead of OpenCalendar and uses its footer, logo and button color", async () => {
       const email = await renderEmail({ template: "magic-link", props: { url: "https://x.test/m?token=1" } }, acme);
-      expect(email.html).toContain("Sign in to Acme Meet");
+      expect(email.html).toContain("Se connecter à Acme Meet");
       expect(email.html).not.toContain("OpenCalendar");
       expect(email.text).toContain("Acme Inc., 1 Main St");
       expect(email.html).toContain('src="https://cal.acme.test/api/branding/logo?v=abc"');
@@ -98,7 +98,7 @@ describe("renderEmail", () => {
 
     it("keeps the OpenCalendar footer and no logo by default", async () => {
       const email = await renderEmail({ template: "magic-link", props: { url: "https://x.test/m?token=1" } });
-      expect(email.text).toContain("Sent by OpenCalendar.");
+      expect(email.text).toContain("Envoyé par OpenCalendar.");
       expect(email.html).not.toContain("<img");
     });
 
@@ -110,7 +110,7 @@ describe("renderEmail", () => {
         },
         acme,
       );
-      expect(email.subject).toBe("Ada invited you to Sales on Acme Meet");
+      expect(email.subject).toBe("Ada vous a invité à rejoindre Sales sur Acme Meet");
     });
   });
 });

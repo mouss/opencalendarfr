@@ -1,6 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
+import { fr } from "date-fns/locale";
 import { CalendarIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -44,7 +45,7 @@ export function DatePicker({
   onValueChange,
   min,
   max,
-  placeholder = "Pick a date",
+  placeholder = "Choisir une date",
   disabled,
   clearable,
   weekStartsOn,
@@ -77,13 +78,14 @@ export function DatePicker({
             {...aria}
           >
             <CalendarIcon aria-hidden />
-            {selected ? format(selected, "PPP") : placeholder}
+            {selected ? format(selected, "PPP", { locale: fr }) : placeholder}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             mode="single"
             selected={selected}
+            locale={fr}
             defaultMonth={selected ?? minDate}
             weekStartsOn={weekStartsOn as WeekDay | undefined}
             disabled={[...(minDate ? [{ before: minDate }] : []), ...(maxDate ? [{ after: maxDate }] : [])]}
@@ -101,7 +103,7 @@ export function DatePicker({
           variant="ghost"
           size="icon-xs"
           className="absolute right-1.5"
-          aria-label="Clear date"
+          aria-label="Effacer la date"
           onClick={() => commit("")}
         >
           <XIcon aria-hidden />

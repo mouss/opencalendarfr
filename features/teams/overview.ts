@@ -21,9 +21,9 @@ export function avatarStack(names: string[], max = 4): { shown: string[]; extra:
   return { shown, extra: names.length - shown.length };
 }
 
-export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
-export const ROLE_LABELS: Record<TeamRole, string> = { owner: "Owner", admin: "Admin", member: "Member" };
+export const ROLE_LABELS: Record<TeamRole, string> = { owner: "Propriétaire", admin: "Administrateur", member: "Membre" };
 
 /** The viewer's calendar day as UTC milliseconds [start, end). */
 export function todayWindow(now: number, timeZone: string): { start: number; end: number } {

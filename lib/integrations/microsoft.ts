@@ -129,12 +129,12 @@ export const microsoft: ProviderDefinition<Cred> = {
       const res = await ensureOk(await fetch(`${GRAPH}/me?$select=mail,userPrincipalName`, { headers: { authorization: `Bearer ${accessToken}` } }), "Graph me");
       const json = (await res.json()) as { mail?: string; userPrincipalName?: string };
       const label = json.mail ?? json.userPrincipalName;
-      if (!label) throw new IntegrationError("invalid", "Microsoft did not return an account name");
+      if (!label) throw new IntegrationError("invalid", "Microsoft n’a pas renvoyé de nom de compte");
       return label;
     },
   },
   client: (env) => env.oauth.microsoft,
-  configureHint: "Set MICROSOFT_CLIENT_ID and MICROSOFT_CLIENT_SECRET (Azure app with Calendars.ReadWrite).",
+  configureHint: "Définissez MICROSOFT_CLIENT_ID et MICROSOFT_CLIENT_SECRET (application Azure avec Calendars.ReadWrite).",
   credentialSchema: oauthCredentialSchema,
   calendar: microsoftCalendar,
 };

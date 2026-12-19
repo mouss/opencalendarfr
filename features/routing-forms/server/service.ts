@@ -119,7 +119,7 @@ async function assertTargetsAllowed(db: DbOrTx, owner: Owner, input: Pick<Routin
     .where(and(inArray(eventType.id, [...new Set(ids)]), allowedEventTypes(owner)));
   const allowed = new Set(rows.map((r) => r.id));
   const errors = Object.fromEntries(
-    refs.flatMap((r) => (r.action.kind === "event_type" && !allowed.has(r.action.eventTypeId) ? [[`${r.path}.eventTypeId`, "Pick one of your event types"]] : [])),
+    refs.flatMap((r) => (r.action.kind === "event_type" && !allowed.has(r.action.eventTypeId) ? [[`${r.path}.eventTypeId`, "Choisissez l’un de vos types d’événement"]] : [])),
   );
   if (Object.keys(errors).length > 0) throw new RoutingError("INVALID_TARGET", errors);
 }
@@ -195,7 +195,7 @@ export async function getResponseMessage(db: DbOrTx, formId: string, responseId:
   return row?.action.kind === "message" ? row.action.message : null;
 }
 
-const UNAVAILABLE: RoutingTarget = { kind: "message", message: "This booking page is not available right now. Please contact the organizer." };
+const UNAVAILABLE: RoutingTarget = { kind: "message", message: "Cette page de réservation n’est pas disponible pour le moment. Veuillez contacter l’organisateur." };
 
 async function resolveTarget(
   db: DbOrTx,

@@ -10,15 +10,15 @@ import { TimeZoneStep } from "./time-zone-step";
 export type SetupStep = { id: "email" | "username" | "timeZone" | "eventType"; done: boolean; description?: string };
 
 const TITLES: Record<SetupStep["id"], string> = {
-  email: "Verify your email address",
-  username: "Choose a username for your booking page",
-  timeZone: "Set your time zone",
-  eventType: "Create your first event type",
+  email: "Vérifiez votre adresse e-mail",
+  username: "Choisissez un nom d’utilisateur pour votre page de réservation",
+  timeZone: "Définissez votre fuseau horaire",
+  eventType: "Créez votre premier type d’événement",
 };
 
 const ACTIONS: Partial<Record<SetupStep["id"], { href: string; label: string }>> = {
-  username: { href: "/settings/profile", label: "Choose username" },
-  eventType: { href: "/event-types/new", label: "Create event type" },
+  username: { href: "/settings/profile", label: "Choisir un nom d’utilisateur" },
+  eventType: { href: "/event-types/new", label: "Créer un type d’événement" },
 };
 
 const ctaClass = "h-10 shrink-0 rounded-md px-4 text-sm";
@@ -32,11 +32,11 @@ function StepRow({ step, index, current }: { step: SetupStep; index: number; cur
           <Check className="size-3.5" strokeWidth={3} aria-hidden />
         </span>
         <span className="flex-1 text-sm font-medium text-muted-foreground line-through">
-          <span className="sr-only">Done: </span>
+          <span className="sr-only">Terminé : </span>
           {TITLES[step.id]}
         </span>
         <span aria-hidden className="text-xs text-success">
-          Done
+          Terminé
         </span>
       </li>
     );
@@ -75,14 +75,14 @@ export function SetupCard({ steps }: { steps: SetupStep[] }) {
     <Card className={cardClass}>
       <div className="flex flex-col gap-3 px-4 py-5 md:px-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold">Get set up</h2>
+          <h2 className="text-base font-semibold">Mise en route</h2>
           <span className="text-[13px] text-muted-foreground tabular-nums">
-            {done} of {steps.length} done
+            {done} sur {steps.length} terminés
           </span>
         </div>
         <Progress
           value={(done / steps.length) * 100}
-          aria-label="Setup progress"
+          aria-label="Progression de la configuration"
           className="h-1.5 *:data-[slot=progress-indicator]:rounded-full *:data-[slot=progress-indicator]:bg-highlight"
         />
       </div>
@@ -106,10 +106,10 @@ export function EmptyBookings() {
         <CalendarCheck className="size-5" strokeWidth={1.8} aria-hidden />
       </span>
       <h2 id="no-bookings" className="text-[15px] font-semibold">
-        No bookings yet
+        Aucune réservation pour le moment
       </h2>
       <p className="max-w-[360px] text-[13px] leading-normal text-muted-foreground">
-        When someone books a time, it appears here with everything you need to join.
+        Lorsque quelqu’un réserve un créneau, il apparaît ici avec tout ce qu’il faut pour le rejoindre.
       </p>
     </section>
   );

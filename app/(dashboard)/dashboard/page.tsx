@@ -20,7 +20,7 @@ import { requireUser } from "@/lib/auth/session";
 import { requestTime } from "@/lib/clock";
 import { formatWeekdayDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Home" };
+export const metadata: Metadata = { title: "Accueil" };
 
 const headerButton = "h-10 rounded-md px-3.5 text-sm";
 
@@ -32,7 +32,7 @@ export default async function DashboardPage() {
   const profile = await getProfile(db, user.id);
   const timeZone = profile?.timeZone ?? "UTC";
   const weekStart = profile?.weekStart ?? 1;
-  const prefs = { locale: profile?.locale ?? "en", timeZone, hour12: profile?.timeFormat === 12 };
+  const prefs = { locale: profile?.locale ?? "fr", timeZone, hour12: profile?.timeFormat === 12 };
 
   const [eventTypes, data, schedules, connections] = await Promise.all([
     listEventTypes(db, user.id),
@@ -52,21 +52,21 @@ export default async function DashboardPage() {
   const groups = dayGroups(data.upcoming, now, timeZone);
 
   const steps: SetupStep[] = [
-    { id: "email", done: Boolean(profile?.emailVerified), description: `We sent a link to ${profile?.email ?? user.email}.` },
-    { id: "username", done: Boolean(username), description: `Your booking page lives at ${host}/your-name.` },
+    { id: "email", done: Boolean(profile?.emailVerified), description: `Nous avons envoyé un lien à ${profile?.email ?? user.email}.` },
+    { id: "username", done: Boolean(username), description: `Votre page de réservation se trouve à ${host}/votre-nom.` },
     { id: "timeZone", done: timeZone !== "UTC" },
-    { id: "eventType", done: eventTypes.length > 0, description: "A meeting people can book, like a 30-minute intro call." },
+    { id: "eventType", done: eventTypes.length > 0, description: "Une réunion que l’on peut réserver, par exemple un appel découverte de 30 minutes." },
   ];
   const stepsLeft = steps.filter((s) => !s.done).length;
 
   const bookingPage = (
     <BookingPageCard
       url={pageUrl}
-      display={`${host}/${username ?? "your-name"}`}
+      display={`${host}/${username ?? "votre-nom"}`}
       subtitle={
         eventTypes.length > 0
-          ? `${publicTypes} public event type${publicTypes === 1 ? "" : "s"} · ${timeZone.replaceAll("_", " ")}`
-          : "Live once you add an event type."
+          ? `${publicTypes} ${publicTypes > 1 ? "types d’événements publics" : "type d’événement public"} · ${timeZone.replaceAll("_", " ")}`
+          : "En ligne dès que vous ajoutez un type d’événement."
       }
       live={Boolean(pageUrl) && eventTypes.length > 0}
     />
@@ -77,7 +77,7 @@ export default async function DashboardPage() {
     return (
       <div className="flex w-full max-w-[1104px] flex-col gap-5 md:gap-7">
         <header className="flex flex-col gap-1 md:gap-1.5">
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] md:text-[28px] md:leading-9">Welcome, {firstName}</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] md:text-[28px] md:leading-9">Bienvenue, {firstName}</h1>
           <p className="text-sm text-muted-foreground">{stepsLeftText(stepsLeft)}</p>
         </header>
         <div className="grid items-start gap-4 md:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
@@ -104,13 +104,13 @@ export default async function DashboardPage() {
         <div className="hidden gap-2 md:flex">
           {pageUrl && (
             <CopyButton value={pageUrl} variant="outline" className={`${headerButton} bg-card`}>
-              Copy booking link
+              Copier le lien de réservation
             </CopyButton>
           )}
           <Button asChild className={headerButton}>
             <Link href="/event-types/new">
               <Plus aria-hidden />
-              New event type
+              Nouveau type d’événement
             </Link>
           </Button>
         </div>

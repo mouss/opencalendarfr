@@ -18,7 +18,7 @@ import { requireUser } from "@/lib/auth/session";
 import { requestTime } from "@/lib/clock";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Teams" };
+export const metadata: Metadata = { title: "Équipes" };
 
 /** Teams the user belongs to, invitations for them, and a new-team form (TEAM-001/002). */
 export default async function TeamsPage() {
@@ -39,13 +39,13 @@ export default async function TeamsPage() {
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Teams"
-        description="Share round-robin and collective event types, and see everyone's availability together."
+        title="Équipes"
+        description="Partagez des types d’événement round robin et collectifs, et consultez les disponibilités de tout le monde ensemble."
         actions={
           <Button asChild className={HEADER_BUTTON_CLASS}>
             <Link href="#create-team">
               <Plus aria-hidden />
-              Create team
+              Créer une équipe
             </Link>
           </Button>
         }
@@ -53,7 +53,7 @@ export default async function TeamsPage() {
       <InvitationsList
         invitations={invitations.map((i) => ({ id: i.id, teamName: i.teamName, role: i.role, inviterName: i.inviterName }))}
       />
-      {teams.length === 0 && <p className="text-sm text-muted-foreground">You’re not in a team yet.</p>}
+      {teams.length === 0 && <p className="text-sm text-muted-foreground">Vous ne faites partie d’aucune équipe pour le moment.</p>}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {teams.map((t) => (
           <TeamCardView key={t.id} team={t} />

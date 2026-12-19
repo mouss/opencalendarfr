@@ -51,10 +51,10 @@ async function tokenRequest(fetch: FetchLike, config: OAuthConfig, client: Clien
   if (!res.ok) {
     // invalid_grant = refresh token revoked/expired: the user must reconnect (INT-012).
     const kind = json.error === "invalid_grant" ? "auth" : kindForStatus(res.status);
-    throw new IntegrationError(kind, `Token request failed (${json.error ?? res.status})`, res.status);
+    throw new IntegrationError(kind, `Échec de la demande de jeton (${json.error ?? res.status})`, res.status);
   }
   const parsed = tokenResponse.safeParse(json);
-  if (!parsed.success) throw new IntegrationError("invalid", "Unexpected token response");
+  if (!parsed.success) throw new IntegrationError("invalid", "Réponse de jeton inattendue");
   return parsed.data;
 }
 
@@ -85,7 +85,7 @@ export async function refreshAccessToken(
   credential: OAuthCredential,
   now: number,
 ): Promise<OAuthCredential> {
-  if (!credential.refreshToken) throw new IntegrationError("auth", "No refresh token; reconnect the account");
+  if (!credential.refreshToken) throw new IntegrationError("auth", "Aucun jeton de rafraîchissement ; reconnectez le compte");
   const t = await tokenRequest(fetch, config, client, { grant_type: "refresh_token", refresh_token: credential.refreshToken });
   return {
     accessToken: t.access_token,

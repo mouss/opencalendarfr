@@ -25,7 +25,7 @@ const schema = z.object({
 export async function hostCancelAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
   const parsed = schema.safeParse({ bookingId: formData.get("bookingId"), reason: formData.get("reason") || undefined });
-  if (!parsed.success) return { status: "error", message: "Invalid request." };
+  if (!parsed.success) return { status: "error", message: "Requête invalide." };
   try {
     await cancelByHost(getDb(), {
       hostId: user.id,
@@ -38,7 +38,7 @@ export async function hostCancelAction(_prev: ActionState, formData: FormData): 
       },
     });
   } catch (error) {
-    if (error instanceof BookingFailure) return { status: "error", message: "This booking can't be cancelled anymore." };
+    if (error instanceof BookingFailure) return { status: "error", message: "Cette réservation ne peut plus être annulée." };
     throw error;
   }
   revalidatePath("/bookings");
@@ -54,7 +54,7 @@ export async function hostCancelAction(_prev: ActionState, formData: FormData): 
 export async function requestRescheduleAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
   const parsed = schema.safeParse({ bookingId: formData.get("bookingId"), reason: formData.get("reason") || undefined });
-  if (!parsed.success) return { status: "error", message: "Invalid request." };
+  if (!parsed.success) return { status: "error", message: "Requête invalide." };
   const env = getEnv();
   const cipher = cipherFromEnv(env);
   const result = await requestReschedule(getDb(), cipher, {
@@ -69,19 +69,19 @@ export async function requestRescheduleAction(_prev: ActionState, formData: Form
       status: "error",
       message:
         result.reason === "NOT_FOUND"
-          ? "This booking can't be rescheduled anymore."
-          : "The invitee can't move this booking online (recurring, seated, or rescheduling is turned off). Contact them directly or cancel it.",
+          ? "Cette réservation ne peut plus être reprogrammée."
+          : "L’invité ne peut pas déplacer cette réservation en ligne (récurrente, avec places, ou reprogrammation désactivée). Contactez-le directement ou annulez-la.",
     };
   }
   const email = rescheduleRequestEmail(result);
-  if (!email) return { status: "error", message: "This booking has no invitee to email." };
+  if (!email) return { status: "error", message: "Cette réservation n’a pas d’invité à contacter par e-mail." };
   try {
     await enqueue("emailSend", sealEmail(cipher, email));
   } catch (error) {
     logger.error("booking.reschedule_request_email_failed", { bookingId: result.details.booking.id, ...errorSummary(error) });
-    return { status: "error", message: "The email couldn't be sent. Please try again." };
+    return { status: "error", message: "L’e-mail n’a pas pu être envoyé. Veuillez réessayer." };
   }
   logger.info("booking.reschedule_requested", { bookingId: result.details.booking.id });
   revalidatePath("/bookings");
-  return { status: "success", message: `We emailed ${email.props.attendeeName} a link to pick a new time. The meeting stays booked until they do.` };
+  return { status: "success", message: `Nous avons envoyé à ${email.props.attendeeName} un lien pour choisir un nouvel horaire. La réunion reste réservée tant que ce n’est pas fait.` };
 }

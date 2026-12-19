@@ -13,7 +13,7 @@ export async function deleteAccountAction(_prev: ActionState, formData: FormData
   const user = await requireUser();
   const confirmation = String(formData.get("confirm") ?? "").trim().toLowerCase();
   if (confirmation !== user.email.toLowerCase()) {
-    return { status: "error", message: "Type your email address exactly to confirm.", fieldErrors: { confirm: "Doesn't match" } };
+    return { status: "error", message: "Saisissez exactement votre adresse e-mail pour confirmer.", fieldErrors: { confirm: "Ne correspond pas" } };
   }
   // External events/meetings must go before the credentials are deleted with the account.
   const cancelled = await deleteAccount(getDb(), user.id, Date.now(), (bookingId) => syncCancelled(getIntegrationDeps(), bookingId));
@@ -23,5 +23,5 @@ export async function deleteAccountAction(_prev: ActionState, formData: FormData
   }
   logger.info("account.deleted", { cancelledBookings: cancelled.length });
   // The client does a full page load afterwards so no state of the deleted account survives.
-  return { status: "success", message: "Your account was deleted." };
+  return { status: "success", message: "Votre compte a été supprimé." };
 }

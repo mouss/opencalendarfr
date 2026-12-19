@@ -25,7 +25,7 @@ describe("format (I18N-001)", () => {
   });
 
   it("labels time zones with their offset", () => {
-    expect(timeZoneLabel("Asia/Kolkata", at)).toBe("Asia/Kolkata (GMT+5:30)");
+    expect(timeZoneLabel("Asia/Kolkata", at)).toBe("Asia/Kolkata (UTC+5:30)");
   });
 
   it("knows 12h vs 24h locale conventions", () => {

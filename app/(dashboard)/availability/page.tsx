@@ -14,7 +14,7 @@ import { hoursPerWeek, weeklyMinutes } from "@/features/schedules/week";
 import { requireUser } from "@/lib/auth/session";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = { title: "Availability" };
+export const metadata: Metadata = { title: "Disponibilités" };
 
 const cardButton = "h-11 rounded-md px-3.5 text-sm md:h-9";
 
@@ -37,13 +37,13 @@ function ScheduleSummaryCard({ schedule, weekStart }: { schedule: ScheduleCard; 
         {!schedule.isDefault && (
           <form action={setDefaultScheduleAction.bind(null, schedule.id)}>
             <Button type="submit" variant="ghost" className={cardButton}>
-              Set as default
+              Définir par défaut
             </Button>
           </form>
         )}
         <Button asChild variant="outline" className={cn(cardButton, "bg-card")}>
           <Link href={`/availability/${schedule.id}`}>
-            Edit<span className="sr-only"> {schedule.name}</span>
+            Modifier<span className="sr-only"> {schedule.name}</span>
           </Link>
         </Button>
       </div>
@@ -61,13 +61,13 @@ export default async function AvailabilityPage() {
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Availability"
-        description="When people can book you. Event types use your default schedule unless you pick another."
+        title="Disponibilités"
+        description="Quand les personnes peuvent réserver avec vous. Les types d’événement utilisent votre planning par défaut, sauf si vous en choisissez un autre."
         actions={
           <form action={createScheduleAction}>
             <Button type="submit" variant="outline" className={cn(HEADER_BUTTON_CLASS, "h-11 bg-card md:h-10")}>
               <Plus aria-hidden />
-              New schedule
+              Nouveau planning
             </Button>
           </form>
         }

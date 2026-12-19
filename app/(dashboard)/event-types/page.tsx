@@ -26,7 +26,7 @@ import { requireUser } from "@/lib/auth/session";
 import { requestTime } from "@/lib/clock";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Event types" };
+export const metadata: Metadata = { title: "Types d’événements" };
 
 function toRow(
   et: EventTypeView,
@@ -72,19 +72,19 @@ export default async function EventTypesPage({ searchParams }: PageProps<"/event
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Event types"
-        description="Meetings people can book from your page."
+        title="Types d’événements"
+        description="Réunions que vos participants peuvent réserver depuis votre page."
         actions={
           <>
             {pageUrl && (
               <CopyButton value={pageUrl} variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
-                Copy page link
+                Copier le lien de la page
               </CopyButton>
             )}
             <Button asChild className={HEADER_BUTTON_CLASS}>
               <Link href="/event-types/new">
                 <Plus aria-hidden />
-                New event type
+                Nouveau type d’événement
               </Link>
             </Button>
           </>
@@ -97,7 +97,7 @@ export default async function EventTypesPage({ searchParams }: PageProps<"/event
       )}
       {!user.emailVerified && (
         <Alert variant="destructive">
-          <AlertDescription>Verify your email address to publish your booking page.</AlertDescription>
+          <AlertDescription>Vérifiez votre adresse e-mail pour publier votre page de réservation.</AlertDescription>
         </Alert>
       )}
       <BookingPageStrip
@@ -112,10 +112,10 @@ export default async function EventTypesPage({ searchParams }: PageProps<"/event
       {rows.length === 0 ? (
         <Card className="items-start gap-3 px-5 py-6">
           <p className="text-sm text-muted-foreground">
-            No event types yet. Create your first one to start taking bookings.
+            Aucun type d’événement pour le moment. Créez le premier pour commencer à recevoir des réservations.
           </p>
           <Button asChild variant="outline" className="h-10 rounded-md bg-transparent px-3.5 text-sm">
-            <Link href="/event-types/new">Create an event type</Link>
+            <Link href="/event-types/new">Créer un type d’événement</Link>
           </Button>
         </Card>
       ) : (

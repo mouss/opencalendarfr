@@ -23,21 +23,21 @@ async function defaultResolve(host: string): Promise<string[]> {
 
 export async function checkWebhookUrl(raw: string, options: UrlCheckOptions): Promise<UrlCheck> {
   const trimmed = raw.trim();
-  if (trimmed.length === 0 || trimmed.length > MAX_WEBHOOK_URL_LENGTH) return { ok: false, message: "Enter the endpoint URL" };
+  if (trimmed.length === 0 || trimmed.length > MAX_WEBHOOK_URL_LENGTH) return { ok: false, message: "Saisissez l’URL du point de terminaison" };
   let url: URL;
   try {
     url = new URL(trimmed);
   } catch {
-    return { ok: false, message: "Enter a valid URL" };
+    return { ok: false, message: "Saisissez une URL valide" };
   }
   const httpAllowed = options.allowPrivate && url.protocol === "http:";
-  if (url.protocol !== "https:" && !httpAllowed) return { ok: false, message: "Use an https:// address" };
-  if (url.username || url.password) return { ok: false, message: "Credentials in URLs are not allowed" };
+  if (url.protocol !== "https:" && !httpAllowed) return { ok: false, message: "Utilisez une adresse https://" };
+  if (url.username || url.password) return { ok: false, message: "Les identifiants dans l’URL ne sont pas autorisés" };
   if (options.allowPrivate) return { ok: true, url: url.toString() };
 
   const host = url.hostname.replace(/^\[|\]$/g, "");
   const addresses = isIP(host) ? [host] : await (options.resolve ?? defaultResolve)(host).catch(() => [] as string[]);
-  if (addresses.length === 0) return { ok: false, message: "This host could not be resolved" };
-  if (addresses.some(isBlockedAddress)) return { ok: false, message: "Private, loopback and link-local addresses are not allowed" };
+  if (addresses.length === 0) return { ok: false, message: "Ce nom d’hôte n’a pas pu être résolu" };
+  if (addresses.some(isBlockedAddress)) return { ok: false, message: "Les adresses privées, locales (loopback) et link-local ne sont pas autorisées" };
   return { ok: true, url: url.toString() };
 }

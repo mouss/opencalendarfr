@@ -16,7 +16,7 @@ export function WeekGlance({
   return (
     <Card role="region" aria-labelledby="week-glance" className="gap-3 px-5 py-[18px]">
       <h2 id="week-glance" className="text-base font-semibold">
-        Week at a glance
+        La semaine en un coup d’œil
       </h2>
       <WeekBars rules={rules} weekStart={weekStart} />
       <p className="text-xs text-muted-foreground">

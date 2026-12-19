@@ -6,9 +6,9 @@ import type { WebhookSummary } from "../server/scoped";
 import { ActiveSwitch, type BoundAction, type BoundFormAction, SecretRow, WebhookMenu } from "./webhook-controls";
 
 const HEALTH: Record<Health, { label: string; dot: string; variant: "success" | "danger" | "muted" }> = {
-  active: { label: "Active", dot: "bg-success", variant: "success" },
-  failing: { label: "Failing", dot: "bg-destructive", variant: "danger" },
-  paused: { label: "Paused", dot: "bg-muted-foreground", variant: "muted" },
+  active: { label: "Actif", dot: "bg-success", variant: "success" },
+  failing: { label: "En échec", dot: "bg-destructive", variant: "danger" },
+  paused: { label: "En pause", dot: "bg-muted-foreground", variant: "muted" },
 };
 
 export type WebhookCardActions = {
@@ -59,7 +59,7 @@ export function WebhookCard({
             <WebhookMenu webhookId={hook.id} url={hook.url} triggers={hook.triggers} updateTriggers={actions.updateTriggers} remove={actions.remove} />
           </div>
         </div>
-        <ul aria-label={`Triggers of ${hook.url}`} className="flex flex-wrap gap-1.5 md:pl-5">
+        <ul aria-label={`Déclencheurs de ${hook.url}`} className="flex flex-wrap gap-1.5 md:pl-5">
           {hook.triggers.map((trigger) => (
             <li key={trigger} className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs text-foreground">
               {trigger}

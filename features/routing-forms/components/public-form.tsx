@@ -80,7 +80,7 @@ export function PublicRoutingForm({ formId, name, description, fields, prefill, 
   }, [target, embed]);
 
   if (target?.kind === "message") return <RoutingMessage message={target.message} />;
-  if (target?.kind === "redirect") return <p role="status" className="text-sm text-muted-foreground">Redirecting…</p>;
+  if (target?.kind === "redirect") return <p role="status" className="text-sm text-muted-foreground">Redirection…</p>;
 
   return (
     <form action={action} className="flex flex-col gap-4" data-form-id={formId}>
@@ -141,10 +141,10 @@ export function PublicRoutingForm({ formId, name, description, fields, prefill, 
             {f.type === "select" ? (
               <Select value={text} required={f.required} onValueChange={(v) => set(f.key, v === NONE ? "" : v)}>
                 <SelectTrigger id={id} className="w-full" aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined}>
-                  <SelectValue placeholder="Choose…" />
+                  <SelectValue placeholder="Choisir…" />
                 </SelectTrigger>
                 <SelectContent>
-                  {!f.required && <SelectItem value={NONE}>Choose…</SelectItem>}
+                  {!f.required && <SelectItem value={NONE}>Choisir…</SelectItem>}
                   {f.options.map((o) => (
                     <SelectItem key={o} value={o}>
                       {o}
@@ -171,7 +171,7 @@ export function PublicRoutingForm({ formId, name, description, fields, prefill, 
       <div>
         <Button type="submit" disabled={pending}>
           {pending && <Spinner />}
-          {pending ? "Sending…" : "Continue"}
+          {pending ? "Envoi…" : "Continuer"}
         </Button>
       </div>
     </form>

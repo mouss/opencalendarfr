@@ -34,7 +34,7 @@ export { generateWebhookSecret, openSecret, RECENT_DELIVERIES, sealSecret, trigg
 export const MAX_WEBHOOKS_PER_USER = 25;
 
 export const webhookInputSchema = z.object({
-  url: z.string().trim().url("Enter a valid URL").max(2048),
+  url: z.string().trim().url("Saisissez une URL valide").max(2048),
   eventTypeId: z.string().min(1).max(64).nullable(),
   triggers: triggersSchema,
 });

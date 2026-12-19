@@ -62,23 +62,23 @@ for (const [name, device, trigger] of [
     const phone = await context.newPage();
     await phone.goto(`${hostOrigin}/`);
     await phone.locator(trigger).tap();
-    const dialog = phone.getByRole("dialog", { name: "Book a meeting" });
+    const dialog = phone.getByRole("dialog", { name: "Réserver une réunion" });
     await expect(dialog).toBeVisible();
 
     const frame = phone.frameLocator('[role="dialog"] iframe');
-    const calendar = frame.locator('section[aria-label="Choose a date"]');
+    const calendar = frame.locator('section[aria-label="Choisir une date"]');
     await expect(calendar).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
-    const days = calendar.getByRole("group", { name: "Days" }).locator("button:not([disabled])");
-    if ((await days.count()) === 0) await frame.getByRole("button", { name: "Next month" }).tap();
+    const days = calendar.getByRole("group", { name: "Jours" }).locator("button:not([disabled])");
+    if ((await days.count()) === 0) await frame.getByRole("button", { name: "Mois suivant" }).tap();
     await days.first().tap({ timeout: 5_000 });
-    const slot = frame.locator('section[aria-label="Choose a time"] li button').first();
+    const slot = frame.locator('section[aria-label="Choisir une heure"] li button').first();
     await expect(slot).toBeVisible();
     await slot.tap({ timeout: 5_000 });
-    await expect(frame.getByLabel("Your name")).toBeVisible();
-    await frame.getByLabel("Your name").tap({ timeout: 5_000 });
+    await expect(frame.getByLabel("Votre nom")).toBeVisible();
+    await frame.getByLabel("Votre nom").tap({ timeout: 5_000 });
 
     // The close button is reachable and closes the popup.
-    await phone.getByRole("button", { name: "Close" }).tap({ timeout: 5_000 });
+    await phone.getByRole("button", { name: "Fermer" }).tap({ timeout: 5_000 });
     await expect(dialog).toHaveCount(0);
     await context.close();
   });

@@ -75,12 +75,12 @@ async function signUp(page: Page) {
   await resetRateLimits();
   await page.goto("/signup");
   await waitForHydration(page);
-  await page.getByLabel("Name").fill("Alex Rivera");
-  await page.getByLabel("Email").fill(EMAIL);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByLabel("Nom").fill("Alex Rivera");
+  await page.getByLabel("E-mail").fill(EMAIL);
+  await page.getByLabel("Mot de passe").fill(PASSWORD);
+  await page.getByRole("button", { name: "Créer un compte" }).click();
   await expect(page).toHaveURL(/\/check-email/);
-  await page.goto(await waitForEmailLink(EMAIL, /verify/i));
+  await page.goto(await waitForEmailLink(EMAIL, /Vérifiez/i));
   await expect(page).toHaveURL(/\/dashboard/);
 }
 
@@ -98,8 +98,8 @@ test("README screenshots", async ({ page, browser }) => {
   // A routing form through the real UI (its editor payload is easiest to build there).
   await page.goto("/routing-forms/new");
   await waitForHydration(page);
-  await page.getByLabel("Name", { exact: true }).fill("Lead intake");
-  await page.getByRole("button", { name: "Save routing form" }).click();
+  await page.getByLabel("Nom", { exact: true }).fill("Lead intake");
+  await page.getByRole("button", { name: "Enregistrer le formulaire de routage" }).click();
   await expect(page).toHaveURL(/\/routing-forms\/(?!new$)[^/]+$/);
 
   // Dashboard, light and dark.
@@ -113,7 +113,7 @@ test("README screenshots", async ({ page, browser }) => {
   await page.emulateMedia({ colorScheme: "light" });
 
   await page.goto("/bookings");
-  await expect(page.getByRole("heading", { name: "Bookings" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Réservations" })).toBeVisible();
   await shot(page, "bookings");
 
   await page.goto("/event-types");
@@ -121,25 +121,25 @@ test("README screenshots", async ({ page, browser }) => {
   await shot(page, "event-types");
 
   await page.goto("/availability");
-  await page.getByRole("link", { name: "Edit" }).first().click();
-  await expect(page.getByRole("button", { name: "Save schedule" })).toBeVisible();
+  await page.getByRole("link", { name: "Modifier" }).first().click();
+  await expect(page.getByRole("button", { name: "Enregistrer le planning" })).toBeVisible();
   await shot(page, "availability");
 
   // Embed builder: inline with the live preview, then the email embed.
   await page.goto("/event-types");
-  await page.getByRole("button", { name: "More actions for Product demo" }).click();
-  await page.getByRole("menuitem", { name: "Embed" }).click();
-  const dialog = page.getByRole("dialog", { name: "Embed Product demo" });
+  await page.getByRole("button", { name: "Plus d’actions pour Product demo" }).click();
+  await page.getByRole("menuitem", { name: "Intégrer" }).click();
+  const dialog = page.getByRole("dialog", { name: "Intégrer Product demo" });
   await expect(
-    dialog.frameLocator('iframe[title="Preview of the Product demo embed"]').frameLocator("iframe").first().getByRole("heading", { name: "Product demo" }),
+    dialog.frameLocator('iframe[title="Aperçu de l’intégration Product demo"]').frameLocator("iframe").first().getByRole("heading", { name: "Product demo" }),
   ).toBeVisible({ timeout: 30_000 });
   await shot(page, "embed-builder");
-  await dialog.getByRole("tab", { name: "Email" }).click();
-  await dialog.getByRole("group", { name: "Days" }).locator("button[data-day]:not([disabled])").first().click();
+  await dialog.getByRole("tab", { name: "E-mail" }).click();
+  await dialog.getByRole("group", { name: "Jours" }).locator("button[data-day]:not([disabled])").first().click();
   const chips = dialog.locator("[data-slot-start]");
   await expect(chips.first()).toBeVisible();
   for (const i of [0, 2, 4]) await chips.nth(i).click();
-  await dialog.getByLabel("Message (optional)").fill("Here are a few times that work for me. Pick whichever suits you!");
+  await dialog.getByLabel("Message (facultatif)").fill("Here are a few times that work for me. Pick whichever suits you!");
   await shot(page, "email-embed");
 
   // What invitees see: the booking page (month with a day open) and the week layout.
@@ -148,21 +148,21 @@ test("README screenshots", async ({ page, browser }) => {
   const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(Date.now()).split("-").map(Number);
   const nextMonth = `${month === 12 ? year + 1 : year}-${String((month % 12) + 1).padStart(2, "0")}`;
   await guest.page.goto(`/${USERNAME}/demo${day > 20 ? `?month=${nextMonth}` : ""}`);
-  const calendar = guest.page.locator('section[aria-label="Choose a date"]');
+  const calendar = guest.page.locator('section[aria-label="Choisir une date"]');
   await expect(calendar).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
-  await calendar.getByRole("group", { name: "Days" }).locator("button:not([disabled])").first().click();
-  await expect(guest.page.locator('section[aria-label="Choose a time"] li button').first()).toBeVisible();
+  await calendar.getByRole("group", { name: "Jours" }).locator("button:not([disabled])").first().click();
+  await expect(guest.page.locator('section[aria-label="Choisir une heure"] li button').first()).toBeVisible();
   await shot(guest.page, "booking-page", guest.page.locator("main [data-slot=card]").first());
   await guest.page.goto(`/${USERNAME}/demo?layout=week`);
-  await expect(guest.page.getByRole("group", { name: "Week" })).toBeVisible();
-  await expect(guest.page.locator('section[aria-label="Choose a date and time"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+  await expect(guest.page.getByRole("group", { name: "Semaine" })).toBeVisible();
+  await expect(guest.page.locator('section[aria-label="Choisir une date et une heure"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
   await shot(guest.page, "booking-week", guest.page.locator("main [data-slot=card]").first());
   await guest.context.close();
 
   // Phones.
   const phone = await guestPage(browser, { width: 390, height: 844 }, 3);
   await phone.page.goto(`/${USERNAME}/demo`);
-  await expect(phone.page.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+  await expect(phone.page.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
   await shot(phone.page, "mobile-booking");
   await phone.context.close();
   await page.setViewportSize({ width: 390, height: 844 });

@@ -32,7 +32,7 @@ function readEnv(appUrl: string | undefined): Env {
   } catch {
     // keep UTC
   }
-  const locale = navigator.language || "en";
+  const locale = "fr-FR";
   return { appUrl: appUrl ?? window.location.origin, timeZone, locale, hour12: prefers12Hour(locale), now: Date.now() };
 }
 
@@ -51,8 +51,8 @@ export function EmailEmbedPanel({
   if (!target.booking || target.booking.durations.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        The email embed lists free times of a single event type. Open it from an event type to pick times to paste into
-        an email.
+        L’intégration e-mail liste les horaires libres d’un seul type d’événement. Ouvrez-la depuis un type
+        d’événement pour choisir les horaires à coller dans un e-mail.
       </p>
     );
   }
@@ -106,7 +106,7 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
       : (dayKeys.find((d) => slotsByDay.has(d)) ?? dayKeys[0] ?? null);
 
   const prefs = useMemo(
-    () => ({ locale: env?.locale ?? "en", timeZone: timeZone ?? "UTC", hour12 }),
+    () => ({ locale: env?.locale ?? "fr-FR", timeZone: timeZone ?? "UTC", hour12 }),
     [env, timeZone, hour12],
   );
 
@@ -171,7 +171,7 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
         <div className="grid gap-4 sm:grid-cols-2">
           {booking.durations.length > 1 && (
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="email-embed-duration">Duration</Label>
+              <Label htmlFor="email-embed-duration">Durée</Label>
               <Select value={String(duration)} onValueChange={changeDuration}>
                 <SelectTrigger id="email-embed-duration" className="w-full rounded-md">
                   <SelectValue />
@@ -187,19 +187,19 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
             </div>
           )}
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="email-embed-tz">Time zone</Label>
+            <Label htmlFor="email-embed-tz">Fuseau horaire</Label>
             <Combobox
               id="email-embed-tz"
               options={timeZoneOptions(timeZones.length ? timeZones : [timeZone])}
               value={timeZone}
               onValueChange={changeTimeZone}
-              searchPlaceholder="Search time zones…"
+              searchPlaceholder="Rechercher un fuseau horaire…"
               className="rounded-md"
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <span id="email-embed-clock" className="text-sm font-medium">
-              Clock
+              Horloge
             </span>
             <ToggleGroup
               type="single"
@@ -230,7 +230,7 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
 
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground" aria-live="polite" data-testid="email-embed-count">
-            {selected.length} of {MAX_EMAIL_SLOTS} times selected
+            {selected.length} horaire{selected.length > 1 ? "s" : ""} sélectionné{selected.length > 1 ? "s" : ""} sur {MAX_EMAIL_SLOTS}
           </span>
           <Button
             type="button"
@@ -240,18 +240,18 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
             disabled={selected.length === 0}
             onClick={() => setSelected([])}
           >
-            Clear
+            Effacer
           </Button>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="email-embed-note">Message (optional)</Label>
+          <Label htmlFor="email-embed-note">Message (facultatif)</Label>
           <Textarea
             id="email-embed-note"
             value={note}
             maxLength={NOTE_MAX}
             onChange={(e) => setNote(e.target.value.slice(0, NOTE_MAX))}
-            placeholder="Here are a few times that work for me."
+            placeholder="Voici quelques créneaux qui me conviennent."
             className="rounded-md"
           />
         </div>
@@ -259,15 +259,15 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
 
       <div className="flex min-w-0 flex-col gap-3">
         <span id="email-embed-preview-label" className="text-sm font-medium">
-          Preview
+          Aperçu
         </span>
         {email && "error" in email ? (
           <Alert variant="destructive">
-            <AlertDescription>This event type can&apos;t be embedded in an email ({email.error}).</AlertDescription>
+            <AlertDescription>Ce type d’événement ne peut pas être intégré dans un e-mail ({email.error}).</AlertDescription>
           </Alert>
         ) : (
           <iframe
-            title="Email preview"
+            title="Aperçu de l’e-mail"
             sandbox=""
             srcDoc={emailPreviewDocument(html)}
             className="h-96 w-full rounded-md border border-border bg-white"
@@ -277,10 +277,10 @@ function EmailEmbedEditor({ target, booking, appUrl }: { target: EmbedTarget; bo
         {/* Manual fallback when the browser refuses clipboard access (and a way to inspect the source). */}
         {html && selected.length > 0 && (
           <details className="rounded-md border border-border text-sm">
-            <summary className="cursor-pointer px-3 py-2 font-medium">Show HTML</summary>
+            <summary className="cursor-pointer px-3 py-2 font-medium">Afficher le HTML</summary>
             <Textarea
               readOnly
-              aria-label="Email HTML"
+              aria-label="HTML de l’e-mail"
               value={html}
               onFocus={(e) => e.currentTarget.select()}
               className="min-h-40 rounded-none border-0 border-t border-border font-mono text-xs"

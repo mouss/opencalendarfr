@@ -180,13 +180,13 @@ describe("webhook delivery (API-002, API-003)", () => {
     const { ids, enqueue } = collector();
     await emitWebhooks({ db, enqueue }, { trigger: "BOOKING_CREATED", bookingId: "b1" });
     const handler = createWebhookDeliverHandler({ db, cipher, allowPrivate: true });
-    await expect(handler([job(ids[0])])).rejects.toThrow(/Request failed/);
+    await expect(handler([job(ids[0])])).rejects.toThrow(/Échec de la requête \(TypeError\)/);
     expect(await delivery(ids[0])).toMatchObject({ status: "pending", attempts: 1, responseStatus: null });
 
     await db.update(webhook).set({ url: `${base}/redirect` });
     respondWith = 302;
     await handler([job(ids[0])]);
-    expect(await delivery(ids[0])).toMatchObject({ status: "failed", error: "Too many redirects" });
+    expect(await delivery(ids[0])).toMatchObject({ status: "failed", error: "Trop de redirections" });
     expect(received).toHaveLength(1);
   });
 });
@@ -199,7 +199,7 @@ describe("SSRF protection (API-004)", () => {
     await createWebhookDeliverHandler({ db, cipher, allowPrivate: false })([job(ids[0])]);
     expect(received).toHaveLength(0);
     expect(await delivery(ids[0])).toMatchObject({ status: "failed", attempts: 1 });
-    expect((await delivery(ids[0])).error).toMatch(/not allowed/);
+    expect((await delivery(ids[0])).error).toMatch(/pas autorisée/);
   });
 
   it("validates URLs on save", async () => {
@@ -208,7 +208,7 @@ describe("SSRF protection (API-004)", () => {
     expect(await checkWebhookUrl("https://internal.example.com/x", { allowPrivate: false, resolve })).toMatchObject({ ok: false });
     expect(await checkWebhookUrl("https://127.0.0.1/x", { allowPrivate: false, resolve })).toMatchObject({ ok: false });
     expect(await checkWebhookUrl("https://[::1]/x", { allowPrivate: false, resolve })).toMatchObject({ ok: false });
-    expect(await checkWebhookUrl("http://hooks.example.com/x", { allowPrivate: false, resolve })).toEqual({ ok: false, message: "Use an https:// address" });
+    expect(await checkWebhookUrl("http://hooks.example.com/x", { allowPrivate: false, resolve })).toEqual({ ok: false, message: "Utilisez une adresse https://" });
     expect(await checkWebhookUrl("https://u:p@hooks.example.com/", { allowPrivate: false, resolve })).toMatchObject({ ok: false });
     expect(await checkWebhookUrl("http://192.168.1.10:5678/hook", { allowPrivate: true })).toMatchObject({ ok: true });
     expect(await checkWebhookUrl("ftp://hooks.example.com", { allowPrivate: true })).toMatchObject({ ok: false });

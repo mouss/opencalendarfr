@@ -28,7 +28,7 @@ describe("createSafeFetch (SSRF)", () => {
     await expect(f("http://169.254.169.254/latest/meta-data")).rejects.toThrow(IntegrationError);
     await expect(f("http://[::1]:8080/")).rejects.toThrow(IntegrationError);
     await expect(f("file:///etc/passwd")).rejects.toThrow(/http/);
-    await expect(f("https://user:pw@example.com/")).rejects.toThrow(/Credentials/);
+    await expect(f("https://user:pw@example.com/")).rejects.toThrow(/identifiants/);
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
@@ -46,13 +46,13 @@ describe("createSafeFetch (SSRF)", () => {
     let n = 0;
     const fetchImpl = vi.fn(async () => (n++ < 5 ? new Response(null, { status: 302, headers: { location: `/r${n}` } }) : ok()));
     const f = createSafeFetch({ allowPrivate: false, resolve: publicResolve, fetchImpl: fetchImpl as unknown as typeof fetch, maxRedirects: 2 });
-    await expect(f("https://example.com/")).rejects.toThrow(/redirects/);
+    await expect(f("https://example.com/")).rejects.toThrow(/redirections/);
   });
 
   it("caps the response size", async () => {
     const fetchImpl = vi.fn(async () => ok("x".repeat(2000)));
     const f = createSafeFetch({ allowPrivate: false, resolve: publicResolve, fetchImpl: fetchImpl as unknown as typeof fetch, maxBytes: 1000 });
-    await expect(f("https://example.com/big.ics")).rejects.toThrow(/too large/);
+    await expect(f("https://example.com/big.ics")).rejects.toThrow(/trop volumineuse/);
   });
 
   it("allows private networks when explicitly enabled (LAN Nextcloud)", async () => {

@@ -10,7 +10,7 @@ import { getProfile } from "@/features/settings/server/service";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Settings" };
+export const metadata: Metadata = { title: "Paramètres" };
 
 export default async function ProfileSettingsPage() {
   const user = await requireUser();
@@ -21,7 +21,7 @@ export default async function ProfileSettingsPage() {
   return (
     <div className={PAGE_CLASS}>
       <ProfileForm profile={profile} timeZones={listTimeZones()} host={host} isAdmin={user.role === "admin"} />
-      <SettingsSection id="danger" title="Danger zone" description="This can't be undone." danger>
+      <SettingsSection id="danger" title="Zone de danger" description="Cette action est irréversible." danger>
         <DeleteAccount email={profile.email} />
       </SettingsSection>
     </div>

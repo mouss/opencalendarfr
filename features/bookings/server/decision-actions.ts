@@ -27,10 +27,10 @@ const decisionSchema = z.object({
 });
 
 const MESSAGES: Partial<Record<BookingFailure["code"], string>> = {
-  NOT_PENDING: "This booking was already accepted, rejected or cancelled.",
-  NOT_FOUND: "This booking no longer exists.",
-  NOT_ALLOWED: "No-shows can only be marked once the meeting has started.",
-  IN_PAST: "This request's time has already passed. Reject it or ask the invitee to book again.",
+  NOT_PENDING: "Cette réservation a déjà été acceptée, refusée ou annulée.",
+  NOT_FOUND: "Cette réservation n’existe plus.",
+  NOT_ALLOWED: "Les absences ne peuvent être marquées qu’une fois la réunion commencée.",
+  IN_PAST: "L’horaire de cette demande est déjà passé. Refusez-la ou demandez à l’invité de réserver à nouveau.",
 };
 
 function onDecided(decision: "accept" | "reject", rebookUrl?: string) {
@@ -78,16 +78,16 @@ async function applyDecision(input: { bookingId: string; hostId: string; hostUse
 export async function decideBookingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const me = await requireUser();
   const parsed = decisionSchema.safeParse({ bookingId: formData.get("bookingId"), decision: formData.get("decision"), reason: formData.get("reason") || undefined });
-  if (!parsed.success) return { status: "error", message: "Invalid request." };
+  if (!parsed.success) return { status: "error", message: "Requête invalide." };
   try {
     await applyDecision({ ...parsed.data, hostId: me.id, hostUsername: me.username });
   } catch (error) {
-    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "That didn't work." };
+    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "Cela n’a pas fonctionné." };
     throw error;
   }
   revalidatePath("/bookings");
   revalidatePath("/dashboard");
-  return { status: "success", message: parsed.data.decision === "accept" ? "Booking accepted. The invitee has been notified." : "Booking rejected. The invitee has been notified." };
+  return { status: "success", message: parsed.data.decision === "accept" ? "Réservation acceptée. L’invité a été prévenu." : "Réservation refusée. L’invité a été prévenu." };
 }
 
 const signedSchema = z.object({
@@ -111,19 +111,19 @@ export async function decideBySignatureAction(_prev: ActionState, formData: Form
     sig: formData.get("sig"),
     reason: formData.get("reason") || undefined,
   });
-  if (!parsed.success) return { status: "error", message: "This link is invalid." };
+  if (!parsed.success) return { status: "error", message: "Ce lien est invalide." };
   const db = getDb();
   const [row] = await db.select({ id: booking.id, organizerId: booking.organizerId }).from(booking).where(eq(booking.uid, parsed.data.uid));
   const valid = row && verifyAction(getEnv().AUTH_SECRET, { subject: row.id, action: parsed.data.decision, expiresAt: parsed.data.exp }, parsed.data.sig, Date.now());
-  if (!row || !valid) return { status: "error", message: "This link is invalid or has expired. Open your bookings dashboard instead." };
+  if (!row || !valid) return { status: "error", message: "Ce lien est invalide ou a expiré. Ouvrez plutôt votre tableau de bord de réservations." };
   const [host] = await db.select({ username: user.username }).from(user).where(eq(user.id, row.organizerId));
   try {
     await applyDecision({ bookingId: row.id, hostId: row.organizerId, hostUsername: host?.username, decision: parsed.data.decision, reason: parsed.data.reason });
   } catch (error) {
-    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "That didn't work." };
+    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "Cela n’a pas fonctionné." };
     throw error;
   }
-  return { status: "success", message: parsed.data.decision === "accept" ? "Accepted. The invitee has been notified." : "Rejected. The invitee has been notified." };
+  return { status: "success", message: parsed.data.decision === "accept" ? "Acceptée. L’invité a été prévenu." : "Refusée. L’invité a été prévenu." };
 }
 
 const noShowSchema = z.object({
@@ -136,12 +136,12 @@ const noShowSchema = z.object({
 export async function noShowAction(raw: unknown): Promise<ActionState> {
   const me = await requireUser();
   const parsed = noShowSchema.safeParse(raw);
-  if (!parsed.success) return { status: "error", message: "Invalid request." };
+  if (!parsed.success) return { status: "error", message: "Requête invalide." };
   const { bookingId, target, noShow } = parsed.data;
   try {
     await setNoShow(getDb(), { bookingId, hostId: me.id, target: target === "host" ? "host" : { attendeeId: target }, noShow, now: Date.now() });
   } catch (error) {
-    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "That didn't work." };
+    if (error instanceof BookingFailure) return { status: "error", message: MESSAGES[error.code] ?? "Cela n’a pas fonctionné." };
     throw error;
   }
   await emitWebhooks(
@@ -149,5 +149,5 @@ export async function noShowAction(raw: unknown): Promise<ActionState> {
     { trigger: "BOOKING_NO_SHOW_UPDATED", bookingId },
   ).catch((error) => logger.error("webhooks.no_show_emit_failed", { bookingId, message: error instanceof Error ? error.message : "error" }));
   revalidatePath("/bookings");
-  return { status: "success", message: "Saved." };
+  return { status: "success", message: "Enregistré." };
 }

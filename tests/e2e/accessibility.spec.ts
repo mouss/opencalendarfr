@@ -36,20 +36,20 @@ test("a booking can be made with the keyboard only; embed mode is accessible (NF
   const context = await browser.newContext({ timezoneId: "UTC", reducedMotion: "reduce" });
   const guest = await context.newPage();
   await guest.goto(`/${username}/intro-call`);
-  await expect(guest.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
+  await expect(guest.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
   // Reduced motion: transitions are switched off.
   const duration = await guest.locator("button").first().evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(Number.parseFloat(duration)).toBeLessThan(0.01);
 
   // Advance months with the keyboard until a bookable day exists, then pick it.
-  for (let i = 0; i < 3 && (await guest.getByRole("group", { name: "Days" }).locator("button:not([disabled])").count()) === 0; i++) {
-    await tabTo(guest, (el) => el.label === "Next month");
+  for (let i = 0; i < 3 && (await guest.getByRole("group", { name: "Jours" }).locator("button:not([disabled])").count()) === 0; i++) {
+    await tabTo(guest, (el) => el.label === "Mois suivant");
     await guest.keyboard.press("Enter");
-    await expect(guest.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
+    await expect(guest.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
   }
-  await tabTo(guest, (el) => el.tag === "button" && !el.disabled && /^\w+, /.test(el.label) && !el.label.includes("no times"));
+  await tabTo(guest, (el) => el.tag === "button" && !el.disabled && /^\p{L}+ \d{1,2} \p{L}+ \d{4}/u.test(el.label) && !el.label.includes("aucun horaire disponible"));
   await guest.keyboard.press("Enter");
-  await expect(guest.getByRole("group", { name: "Days" }).locator('button[aria-pressed="true"]')).toHaveCount(1);
+  await expect(guest.getByRole("group", { name: "Jours" }).locator('button[aria-pressed="true"]')).toHaveCount(1);
   await tabTo(guest, (el) => el.tag === "button" && /^\d{1,2}:\d{2}/.test(el.label));
   await guest.keyboard.press("Enter");
 
@@ -57,16 +57,16 @@ test("a booking can be made with the keyboard only; embed mode is accessible (NF
   await guest.keyboard.type("Kim Keyboard");
   await tabTo(guest, (el) => el.tag === "input" && /email/i.test(el.name));
   await guest.keyboard.type(uniqueEmail("keyboard"));
-  await tabTo(guest, (el) => el.tag === "button" && el.label === "Confirm booking");
+  await tabTo(guest, (el) => el.tag === "button" && el.label === "Confirmer la réservation");
   await guest.keyboard.press("Enter");
-  await expect(guest.getByRole("heading", { name: "You are scheduled" })).toBeVisible();
+  await expect(guest.getByRole("heading", { name: "Votre réservation est confirmée" })).toBeVisible();
 
   // The compact embed variant passes axe as well.
   await guest.goto(`/${username}/intro-call?embed=1`);
-  await expect(guest.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
+  await expect(guest.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
   // Bookable days are fully drawn (not mid-way from the dimmed loading state) before axe checks contrast.
   await expect
-    .poll(() => guest.getByRole("group", { name: "Days" }).locator("button:not([disabled])").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "1")))
+    .poll(() => guest.getByRole("group", { name: "Jours" }).locator("button:not([disabled])").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "1")))
     .toBe(true);
   await expectAccessible(guest);
   await context.close();

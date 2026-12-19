@@ -33,7 +33,7 @@ import { listTeamWorkflows } from "@/features/workflows/server/service";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Team" };
+export const metadata: Metadata = { title: "Équipe" };
 
 /** Team home (TEAM-001…008, NTF-007). What's shown follows the role; the server re-checks everything. */
 export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
@@ -70,7 +70,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
           className="flex min-h-11 w-fit items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground md:min-h-0"
         >
           <ArrowLeft aria-hidden className="size-3.5" />
-          Teams
+          Équipes
         </Link>
         <PageHeader
           title={
@@ -83,7 +83,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
             <span className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs">/team/{team.slug}</span>
               <span aria-hidden>·</span>
-              <span>Your role:</span>
+              <span>Votre rôle :</span>
               <RolePill role={team.role} />
             </span>
           }
@@ -92,21 +92,21 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
               <Button asChild variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
                 <Link href={`/teams/${id}/availability`}>
                   <CalendarRange aria-hidden />
-                  Team availability
+                  Disponibilités de l’équipe
                 </Link>
               </Button>
               {teamEmbed && (
                 <EmbedButton
                   target={teamEmbed}
                   appUrl={appUrl}
-                  aria-label="Embed team page"
+                  aria-label="Intégrer la page de l’équipe"
                   className={`${HEADER_BUTTON_CLASS} bg-card`}
                 />
               )}
               <Button asChild variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
                 <a href={`${appUrl}/team/${team.slug}`}>
                   <ExternalLink aria-hidden />
-                  Public page
+                  Page publique
                 </a>
               </Button>
             </>
@@ -114,8 +114,8 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
         />
       </div>
 
-      <SectionCard title="Event types" description="Round-robin, collective and managed event types this team shares.">
-        {eventTypes.length === 0 && <p className="text-sm text-muted-foreground">No team event types yet.</p>}
+      <SectionCard title="Types d’événements" description="Types d’événement round robin, collectifs et gérés partagés par cette équipe.">
+        {eventTypes.length === 0 && <p className="text-sm text-muted-foreground">Aucun type d’événement d’équipe pour le moment.</p>}
         {eventTypes.length > 0 && (
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {eventTypes.map((et) => (
@@ -132,14 +132,14 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
                       <span className="font-medium">{et.title}</span>
                     )}
                     <Badge variant="muted">{SCHEDULING_LABELS[et.schedulingType!].split(" —")[0]}</Badge>
-                    {!et.enabled && <Badge variant="outline">Off</Badge>}
+                    {!et.enabled && <Badge variant="outline">Désactivé</Badge>}
                     {et.schedulingType !== "managed" && et.hosts.length === 0 && (
                       // Without hosts the booking page shows no times at all.
-                      <Badge variant="danger">No hosts · no times offered</Badge>
+                      <Badge variant="danger">Aucun hôte · aucun créneau proposé</Badge>
                     )}
                   </span>
                   <span className="text-[13px] text-muted-foreground">
-                    {et.assignAllTeamMembers ? "All team members" : `${et.hosts.length} host${et.hosts.length === 1 ? "" : "s"}`}
+                    {et.assignAllTeamMembers ? "Tous les membres de l’équipe" : `${et.hosts.length} hôte${et.hosts.length > 1 ? "s" : ""}`}
                     {et.schedulingType !== "managed" && (
                       <>
                         {" · "}
@@ -155,14 +155,14 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
                     <EmbedButton
                       target={embeds.get(et.id)!}
                       appUrl={appUrl}
-                      aria-label={`Embed ${et.title}`}
+                      aria-label={`Intégrer ${et.title}`}
                       className={`${SMALL_BUTTON_CLASS} bg-card`}
                     />
                   )}
                   {admin && (
                     <form action={toggleTeamEventTypeAction.bind(null, id, et.id, !et.enabled)}>
                       <Button variant="outline" className={`${SMALL_BUTTON_CLASS} bg-card`}>
-                        {et.enabled ? "Turn off" : "Turn on"}
+                        {et.enabled ? "Désactiver" : "Activer"}
                       </Button>
                     </form>
                   )}
@@ -176,7 +176,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
             {SCHEDULING_TYPES.map((t) => (
               <Button key={t} asChild variant="outline" className={`${SMALL_BUTTON_CLASS} bg-card`}>
                 <Link href={`/teams/${id}/event-types/new?type=${t}`}>
-                  New {SCHEDULING_LABELS[t].split(" —")[0].toLowerCase()}
+                  Nouveau {SCHEDULING_LABELS[t].split(" —")[0].toLowerCase()}
                 </Link>
               </Button>
             ))}
@@ -233,7 +233,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
       )}
 
       {admin && (
-        <SectionCard title="Settings" description="Name, public URL, logo and brand color.">
+        <SectionCard title="Paramètres" description="Nom, URL publique, logo et couleur de marque.">
           <TeamForm
             initial={{
               name: team.name,
@@ -243,26 +243,26 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
             }}
             action={updateTeamAction.bind(null, id)}
             appUrl={appUrl}
-            submitLabel="Save team"
+            submitLabel="Enregistrer l’équipe"
           />
         </SectionCard>
       )}
 
       {team.role === "owner" && (
         <SectionCard
-          title="Delete team"
-          description="Deletes the team, its event types and routing forms. Not possible while there are upcoming bookings."
+          title="Supprimer l’équipe"
+          description="Supprime l’équipe, ses types d’événement et ses formulaires de routage. Impossible tant qu’il reste des réservations à venir."
           className="border-destructive-border"
         >
           <PayloadForm
             action={deleteTeamAction.bind(null, id)}
             payload={{}}
-            submitLabel="Delete team"
+            submitLabel="Supprimer l’équipe"
             variant="destructive"
             confirm={{
-              title: `Delete ${team.name}?`,
-              description: "The team, its event types and routing forms are removed. This can't be undone.",
-              action: "Delete team",
+              title: `Supprimer ${team.name} ?`,
+              description: "L’équipe, ses types d’événement et ses formulaires de routage sont supprimés. Cette action est irréversible.",
+              action: "Supprimer l’équipe",
             }}
           />
         </SectionCard>

@@ -40,13 +40,13 @@ export function CreateWebhookForm({ eventTypes, allowPrivate, action: override }
   return (
     <form action={action} className="flex flex-col gap-3">
       <FormField
-        label="Endpoint URL"
+        label="URL du point de terminaison"
         htmlFor="webhook-url"
         error={errors.url}
         hint={
           allowPrivate
-            ? "http:// and private network addresses are allowed on this instance."
-            : "Must be a public https:// address."
+            ? "Les adresses http:// et les réseaux privés sont autorisés sur cette instance."
+            : "Doit être une adresse https:// publique."
         }
       >
         <Input
@@ -61,7 +61,7 @@ export function CreateWebhookForm({ eventTypes, allowPrivate, action: override }
         />
       </FormField>
       {eventTypes && (
-        <FormField label="Event types" htmlFor="webhook-event-type" error={errors.eventTypeId}>
+        <FormField label="Types d’événement" htmlFor="webhook-event-type" error={errors.eventTypeId}>
           <input type="hidden" name="eventTypeId" value={eventTypeId === ALL_EVENT_TYPES ? "" : eventTypeId} />
           <Select value={eventTypeId} onValueChange={setEventTypeId}>
             <SelectTrigger
@@ -72,7 +72,7 @@ export function CreateWebhookForm({ eventTypes, allowPrivate, action: override }
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL_EVENT_TYPES}>All my event types</SelectItem>
+              <SelectItem value={ALL_EVENT_TYPES}>Tous mes types d’événement</SelectItem>
               {eventTypes.map((et) => (
                 <SelectItem key={et.id} value={et.id}>
                   {et.title}
@@ -95,7 +95,7 @@ export function CreateWebhookForm({ eventTypes, allowPrivate, action: override }
       {state.secret && <SecretNotice secret={state.secret} />}
       <Button type="submit" disabled={pending} className="self-start">
         {pending && <Spinner />}
-        {pending ? "Creating…" : "Create webhook"}
+        {pending ? "Création…" : "Créer le webhook"}
       </Button>
     </form>
   );

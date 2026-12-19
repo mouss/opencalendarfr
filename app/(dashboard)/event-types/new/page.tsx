@@ -11,7 +11,7 @@ import { ensureDefaultSchedule, listSchedules } from "@/features/schedules/serve
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "New event type" };
+export const metadata: Metadata = { title: "Nouveau type d’événement" };
 
 async function calendarProps(userId: string) {
   const connections = await listConnections(getDb(), userId);
@@ -32,16 +32,16 @@ export default async function NewEventTypePage() {
     <div className={PAGE_CLASS}>
       <div className="flex flex-col gap-2">
         <Link href="/event-types" className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
-          ← Event types
+          ← Types d’événements
         </Link>
-        <PageHeader title="New event type" description="A meeting people can book, like a 30-minute intro call." />
+        <PageHeader title="Nouveau type d’événement" description="Une réunion que l’on peut réserver, par exemple un appel découverte de 30 minutes." />
       </div>
       <Card className="max-w-3xl">
         <CardContent>
           <EventTypeFormView
             initial={DEFAULT_EVENT_TYPE}
             schedules={schedules}
-            profileUrl={`${getEnv().APP_URL}/${user.username ?? "username"}`}
+            profileUrl={`${getEnv().APP_URL}/${user.username ?? "votre-nom"}`}
             isNew
             {...calendars}
             calendarSettings={{ conflictCalendarIds: [], destinationCalendarId: null }}

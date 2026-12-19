@@ -17,10 +17,10 @@ type Props = {
 
 type Limits = NonNullable<EventTypeFormInput["bookingLimits"]>;
 const PERIODS = [
-  ["day", "per day"],
-  ["week", "per week"],
-  ["month", "per month"],
-  ["year", "per year"],
+  ["day", "par jour"],
+  ["week", "par semaine"],
+  ["month", "par mois"],
+  ["year", "par an"],
 ] as const;
 
 const numOrNull = (value: string) => (value === "" ? null : Number(value));
@@ -106,21 +106,21 @@ function LimitsFields({
 export function AdvancedSettings({ form, set, errors, timeZones, team }: Props & { team?: boolean }) {
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="font-medium">Advanced</h2>
+      <h2 className="font-medium">Paramètres avancés</h2>
 
       <div className="flex flex-col gap-2">
         <Check
           id="requiresConfirmation"
-          label="Requires confirmation"
-          hint="New bookings wait until you accept them."
+          label="Confirmation requise"
+          hint="Les nouvelles réservations attendent votre acceptation."
           checked={Boolean(form.requiresConfirmation)}
           onChange={(v) => set({ requiresConfirmation: v })}
         />
         {form.requiresConfirmation && (
           <FormField
-            label="Only when the booking starts within (hours)"
+            label="Uniquement si la réservation commence dans (heures)"
             htmlFor="confirmationThreshold"
-            hint="Leave empty to always require confirmation."
+            hint="Laissez vide pour toujours demander confirmation."
             error={errors.confirmationThresholdMinutes}
           >
             <Input
@@ -143,9 +143,9 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
         <>
           <div className="grid gap-3 sm:grid-cols-2">
             <FormField
-              label="Seats per time slot"
+              label="Places par créneau"
               htmlFor="seatsPerSlot"
-              hint="For group events: several people book the same time. Leave empty for 1:1."
+              hint="Pour les événements de groupe : plusieurs personnes réservent le même horaire. Laissez vide pour un rendez-vous individuel."
               error={errors.seatsPerSlot}
             >
               <Input
@@ -161,7 +161,7 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
               <div className="flex items-end pb-2">
                 <Check
                   id="seatsShowAttendees"
-                  label="Attendees can see each other"
+                  label="Les participants peuvent se voir"
                   checked={Boolean(form.seatsShowAttendees)}
                   onChange={(v) => set({ seatsShowAttendees: v })}
                 />
@@ -170,7 +170,7 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Recurring bookings" htmlFor="recurringFrequency" error={errors.recurringFrequency}>
+            <FormField label="Réservations récurrentes" htmlFor="recurringFrequency" error={errors.recurringFrequency}>
               <Select
                 value={form.recurringFrequency ?? OFF}
                 onValueChange={(value) => {
@@ -182,14 +182,14 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={OFF}>Off</SelectItem>
-                  <SelectItem value="weekly">Invitees can book weekly repeats</SelectItem>
-                  <SelectItem value="monthly">Invitees can book monthly repeats</SelectItem>
+                  <SelectItem value={OFF}>Désactivé</SelectItem>
+                  <SelectItem value="weekly">Les invités peuvent réserver des répétitions hebdomadaires</SelectItem>
+                  <SelectItem value="monthly">Les invités peuvent réserver des répétitions mensuelles</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
             {form.recurringFrequency && (
-              <FormField label="Maximum occurrences" htmlFor="recurringMaxCount" error={errors.recurringMaxCount}>
+              <FormField label="Nombre maximal d’occurrences" htmlFor="recurringMaxCount" error={errors.recurringMaxCount}>
                 <Input
                   id="recurringMaxCount"
                   type="number"
@@ -206,36 +206,36 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
 
       <LimitsFields
         idPrefix="limit-bookings"
-        legend="Limit booking frequency"
-        unit="Bookings"
+        legend="Limiter la fréquence de réservation"
+        unit="Réservations"
         value={form.bookingLimits ?? {}}
         onChange={(v) => set({ bookingLimits: v })}
       />
       <LimitsFields
         idPrefix="limit-minutes"
-        legend="Limit total booked time"
+        legend="Limiter le temps total réservé"
         unit="Minutes"
         value={form.durationLimits ?? {}}
         onChange={(v) => set({ durationLimits: v })}
       />
 
       <div className="flex flex-col gap-3">
-        <h3 className="text-sm font-medium">Booking policies</h3>
+        <h3 className="text-sm font-medium">Politiques de réservation</h3>
         <Check
           id="disableCancelling"
-          label="Invitees can't cancel online"
+          label="Les invités ne peuvent pas annuler en ligne"
           checked={Boolean(form.disableCancelling)}
           onChange={(v) => set({ disableCancelling: v })}
         />
         <Check
           id="disableRescheduling"
-          label="Invitees can't reschedule online"
+          label="Les invités ne peuvent pas reprogrammer en ligne"
           checked={Boolean(form.disableRescheduling)}
           onChange={(v) => set({ disableRescheduling: v })}
         />
         <div className="grid gap-3 sm:grid-cols-2">
           <FormField
-            label="No self-service changes within (hours of the start)"
+            label="Aucune modification autonome dans les (heures avant le début)"
             htmlFor="cancelCutoff"
             error={errors.cancelCutoffMinutes}
           >
@@ -250,25 +250,25 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
             />
           </FormField>
           <FormField
-            label="Always show times in"
+            label="Toujours afficher les horaires en"
             htmlFor="lockTimeZone"
-            hint="Leave empty to use the invitee's time zone."
+            hint="Laissez vide pour utiliser le fuseau horaire de l’invité."
             error={errors.lockTimeZone}
           >
             <Combobox
               id="lockTimeZone"
-              options={[{ value: "", label: "The invitee's time zone" }, ...timeZoneOptions(timeZones)]}
+              options={[{ value: "", label: "Fuseau horaire de l’invité" }, ...timeZoneOptions(timeZones)]}
               value={form.lockTimeZone ?? ""}
               onValueChange={(value) => set({ lockTimeZone: value || null })}
-              searchPlaceholder="Search time zones…"
+              searchPlaceholder="Rechercher des fuseaux horaires…"
               aria-invalid={errors.lockTimeZone ? true : undefined}
             />
           </FormField>
         </div>
         <FormField
-          label="Event name in calendars"
+          label="Nom de l’événement dans les calendriers"
           htmlFor="eventNameTemplate"
-          hint={`Variables: ${EVENT_NAME_VARIABLES.join(" ")}. Leave empty for "{event} between {host} and {attendee}".`}
+          hint={`Variables : ${EVENT_NAME_VARIABLES.join(" ")}. Laissez vide pour « {event} entre {host} et {attendee} ».`}
           error={errors.eventNameTemplate}
         >
           <Input
@@ -282,9 +282,9 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
 
       <div className="flex flex-col gap-3">
         <FormField
-          label="After booking, redirect to"
+          label="Après la réservation, rediriger vers"
           htmlFor="redirectUrl"
-          hint="An https:// page of yours instead of the confirmation page."
+          hint="Une page https:// de votre choix à la place de la page de confirmation."
           error={errors.redirectUrl}
         >
           <Input
@@ -297,8 +297,8 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
         {form.redirectUrl && (
           <Check
             id="redirectForwardParams"
-            label="Add booking details to the redirect URL"
-            hint="uid, title, start, end, status, type, name and email as query parameters."
+            label="Ajouter les détails de la réservation à l’URL de redirection"
+            hint="uid, title, start, end, status, type, name et email comme paramètres de requête."
             checked={Boolean(form.redirectForwardParams)}
             onChange={(v) => set({ redirectForwardParams: v })}
           />
@@ -308,8 +308,8 @@ export function AdvancedSettings({ form, set, errors, timeZones, team }: Props &
       {!team && (
         <Check
           id="linkOnly"
-          label="Only bookable with a single-use link"
-          hint="Create links below after saving. Each link books once."
+          label="Réservable uniquement avec un lien à usage unique"
+          hint="Créez les liens ci-dessous après l’enregistrement. Chaque lien ne peut servir qu’une fois."
           checked={Boolean(form.linkOnly)}
           onChange={(v) => set({ linkOnly: v })}
         />

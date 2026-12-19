@@ -47,7 +47,7 @@ export function ActiveSwitch({ url, active, action }: { url: string; active: boo
       <Switch
         checked={optimistic}
         disabled={pending}
-        aria-label={`Send to ${url}`}
+        aria-label={`Envoyer vers ${url}`}
         onCheckedChange={(next) =>
           startTransition(async () => {
             setOptimistic(next);
@@ -67,7 +67,7 @@ export function TriggerEditor({ webhookId, triggers, action }: { webhookId: stri
       <Message state={state} />
       <Button type="submit" className="h-11 self-start rounded-md px-3.5 md:h-9" disabled={pending}>
         {pending && <Spinner />}
-        {pending ? "Saving…" : "Save triggers"}
+        {pending ? "Enregistrement…" : "Enregistrer les déclencheurs"}
       </Button>
     </form>
   );
@@ -97,22 +97,22 @@ export function WebhookMenu({
       {/* Non-modal: the menu hands focus over to the dialog it opens. */}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="size-11 shrink-0 rounded-md text-muted-foreground md:size-9" aria-label={`More actions for ${url}`}>
+          <Button variant="ghost" size="icon" className="size-11 shrink-0 rounded-md text-muted-foreground md:size-9" aria-label={`Plus d’actions pour ${url}`}>
             {pending ? <Spinner /> : <Ellipsis aria-hidden />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setDialog("triggers")}>Edit triggers…</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setDialog("triggers")}>Modifier les déclencheurs…</DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setDialog("delete")}>
-            Delete webhook…
+            Supprimer le webhook…
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <Dialog open={dialog === "triggers"} onOpenChange={close}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Triggers</DialogTitle>
-            <DialogDescription className="break-all">Events sent to {url}</DialogDescription>
+            <DialogTitle>Déclencheurs</DialogTitle>
+            <DialogDescription className="break-all">Événements envoyés à {url}</DialogDescription>
           </DialogHeader>
           <TriggerEditor webhookId={webhookId} triggers={triggers} action={updateTriggers} />
         </DialogContent>
@@ -120,15 +120,15 @@ export function WebhookMenu({
       <AlertDialog open={dialog === "delete"} onOpenChange={close}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this webhook?</AlertDialogTitle>
+            <AlertDialogTitle>Supprimer ce webhook ?</AlertDialogTitle>
             <AlertDialogDescription className="break-all">
-              {url} stops receiving events and its delivery log is deleted.
+              {url} ne recevra plus d’événements et son journal d’envois sera supprimé.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={() => startTransition(() => remove())} aria-label={`Delete webhook ${url}`}>
-              Delete
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={() => startTransition(() => remove())} aria-label={`Supprimer le webhook ${url}`}>
+              Supprimer
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -151,10 +151,10 @@ export function SecretRow({ url, scopeLabel, roll, ping }: { url: string; scopeL
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-2 rounded-md bg-background px-3 py-2.5 text-[13px] md:flex-row md:items-center md:gap-4 md:pl-5">
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="text-muted-foreground">Signing secret</span>
+          <span className="text-muted-foreground">Secret de signature</span>
           <span className="font-mono text-xs">
             <span aria-hidden>whsec_••••••••••••</span>
-            <span className="sr-only">hidden</span>
+            <span className="sr-only">masqué</span>
           </span>
           <span className="text-muted-foreground">{scopeLabel}</span>
         </div>
@@ -165,17 +165,17 @@ export function SecretRow({ url, scopeLabel, roll, ping }: { url: string; scopeL
               variant="ghost"
               className={`${small} text-muted-foreground`}
               disabled={rolling}
-              aria-label={`Roll the signing secret of ${url}`}
+              aria-label={`Régénérer le secret de signature de ${url}`}
               onClick={() => setConfirming(true)}
             >
               {rolling && <Spinner />}
-              {rolling ? "Rolling…" : "Roll secret…"}
+              {rolling ? "Régénération…" : "Régénérer le secret…"}
             </Button>
           </form>
           <form action={pingAction}>
-            <Button type="submit" variant="outline" className={`${small} bg-card`} disabled={pinging} aria-label={`Send a test event to ${url}`}>
+            <Button type="submit" variant="outline" className={`${small} bg-card`} disabled={pinging} aria-label={`Envoyer un événement de test à ${url}`}>
               {pinging && <Spinner />}
-              {pinging ? "Sending…" : "Send test event"}
+              {pinging ? "Envoi…" : "Envoyer un événement test"}
             </Button>
           </form>
         </div>
@@ -183,13 +183,13 @@ export function SecretRow({ url, scopeLabel, roll, ping }: { url: string; scopeL
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Create a new signing secret?</AlertDialogTitle>
-            <AlertDialogDescription>The current secret stops working immediately.</AlertDialogDescription>
+            <AlertDialogTitle>Créer un nouveau secret de signature ?</AlertDialogTitle>
+            <AlertDialogDescription>Le secret actuel cessera de fonctionner immédiatement.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => rollForm.current?.requestSubmit()}>
-              Roll secret
+              Régénérer le secret
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

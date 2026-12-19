@@ -31,7 +31,7 @@ export function TeamForm({
     <PayloadForm action={action} payload={values} submitLabel={submitLabel}>
       {(errors) => (
         <div className={stacked ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
-          <FormField label="Team name" htmlFor="team-name" error={errors.name}>
+          <FormField label="Nom de l’équipe" htmlFor="team-name" error={errors.name}>
             <Input
               id="team-name"
               value={values.name}
@@ -41,7 +41,7 @@ export function TeamForm({
             />
           </FormField>
           <FormField
-            label="Team URL"
+            label="URL de l’équipe"
             htmlFor="team-slug"
             error={errors.slug}
             hint={`${appUrl}/team/${values.slug || "…"}`}
@@ -59,7 +59,7 @@ export function TeamForm({
           </FormField>
           {initial && (
             <>
-              <FormField label="Logo URL" htmlFor="team-logo" error={errors.logoUrl} hint="Optional, https:// only.">
+              <FormField label="URL du logo" htmlFor="team-logo" error={errors.logoUrl} hint="Facultatif, https:// uniquement.">
                 <Input
                   id="team-logo"
                   value={values.logoUrl}
@@ -68,10 +68,10 @@ export function TeamForm({
                 />
               </FormField>
               <FormField
-                label="Brand color"
+                label="Couleur de marque"
                 htmlFor="team-color"
                 error={errors.brandColor}
-                hint="Optional, e.g. #2563eb."
+                hint="Facultatif, par ex. #2563eb."
               >
                 <Input
                   id="team-color"

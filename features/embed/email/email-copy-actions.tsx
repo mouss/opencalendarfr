@@ -43,13 +43,13 @@ export function EmailCopyActions({ html, text, disabled }: EmailCopyActionsProps
     try {
       if (kind === "html") {
         await navigator.clipboard.writeText(html);
-        setFeedback({ kind, ok: true, message: "HTML copied to clipboard" });
+        setFeedback({ kind, ok: true, message: "HTML copié dans le presse-papiers" });
       } else {
         const how = await copyRich(html, text);
-        setFeedback({ kind, ok: true, message: how === "rich" ? "Copied. Paste it into your email." : "Copied as plain text." });
+        setFeedback({ kind, ok: true, message: how === "rich" ? "Copié. Collez-le dans votre e-mail." : "Copié en texte brut." });
       }
     } catch {
-      setFeedback({ kind, ok: false, message: "Couldn't access the clipboard. Check the browser's clipboard permission." });
+      setFeedback({ kind, ok: false, message: "Impossible d’accéder au presse-papiers. Vérifiez l’autorisation du navigateur." });
     }
   };
 
@@ -60,11 +60,11 @@ export function EmailCopyActions({ html, text, disabled }: EmailCopyActionsProps
       <div className="flex flex-wrap gap-2">
         <Button type="button" className="h-10 rounded-md px-4" disabled={disabled} onClick={() => void run("email")}>
           {copied("email") ? <Check aria-hidden /> : <Mail aria-hidden />}
-          {copied("email") ? "Copied" : "Copy for email"}
+          {copied("email") ? "Copié" : "Copier pour l’e-mail"}
         </Button>
         <Button type="button" variant="outline" className="h-10 rounded-md px-4" disabled={disabled} onClick={() => void run("html")}>
           {copied("html") ? <Check aria-hidden /> : <Code aria-hidden />}
-          {copied("html") ? "Copied" : "Copy HTML"}
+          {copied("html") ? "Copié" : "Copier le HTML"}
         </Button>
       </div>
       <p aria-live="polite" className={feedback && !feedback.ok ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>

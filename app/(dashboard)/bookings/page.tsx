@@ -24,23 +24,30 @@ import { cn } from "@/lib/cn";
 import { requestTime } from "@/lib/clock";
 import { type FormatPrefs, formatDateLong, formatWeekdayDate, timeZoneLabel } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Bookings" };
+export const metadata: Metadata = { title: "Réservations" };
 
 const NOTICES: Record<string, string> = {
-  cancelled: "Booking cancelled. The invitee has been notified.",
+  cancelled: "Réservation annulée. Le participant a été prévenu.",
+};
+
+const EMPTY_LABELS: Record<BookingTab, string> = {
+  upcoming: "Aucune réservation à venir.",
+  unconfirmed: "Aucune réservation non confirmée.",
+  past: "Aucune réservation passée.",
+  cancelled: "Aucune réservation annulée.",
 };
 
 /** Radix Select items need a non-empty value; this one submits "all event types". */
 const ALL_EVENT_TYPES = "__all";
 
 const TAB_LABELS: Record<BookingTab, string> = {
-  upcoming: "Upcoming",
-  unconfirmed: "Unconfirmed",
-  past: "Past",
-  cancelled: "Cancelled",
+  upcoming: "À venir",
+  unconfirmed: "Non confirmées",
+  past: "Passées",
+  cancelled: "Annulées",
 };
 
-const RELATIVE_WORDS = { today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday" } as const;
+const RELATIVE_WORDS = { today: "Aujourd’hui", tomorrow: "Demain", yesterday: "Hier" } as const;
 
 const countPill = "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold";
 
@@ -71,7 +78,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
   const params = await searchParams;
   const tab: BookingTab = BOOKING_TABS.includes(params.tab as BookingTab) ? (params.tab as BookingTab) : "upcoming";
   const tz = user.timeZone ?? "UTC";
-  const prefs = { locale: user.locale ?? "en", timeZone: tz, hour12: user.timeFormat === 12 };
+  const prefs = { locale: user.locale ?? "fr", timeZone: tz, hour12: user.timeFormat === 12 };
   const db = getDb();
   const now = requestTime();
   const eventTypeId =
@@ -111,13 +118,13 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
   return (
     <div className={PAGE_CLASS}>
       <PageHeader
-        title="Bookings"
-        description={`Times shown in ${timeZoneLabel(tz, now, prefs.locale)}.`}
+        title="Réservations"
+        description={`Heures affichées dans le fuseau ${timeZoneLabel(tz, now, prefs.locale)}.`}
         actions={
           <Button asChild variant="outline" className={cn(HEADER_BUTTON_CLASS, "bg-card")}>
             <Link href="/availability/troubleshoot">
               <CalendarDays aria-hidden />
-              Troubleshoot availability
+              Diagnostic des disponibilités
             </Link>
           </Button>
         }
@@ -128,7 +135,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
         </Alert>
       )}
       <nav
-        aria-label="Booking status"
+        aria-label="Statut des réservations"
         className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4 md:mx-0 md:px-0"
       >
         {BOOKING_TABS.map((t) => {
@@ -149,7 +156,7 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
               {count && count.n > 0 && (
                 <span className={cn(countPill, count.className)}>
                   {count.n}
-                  <span className="sr-only">{t === "unconfirmed" ? " awaiting confirmation" : " bookings"}</span>
+                  <span className="sr-only">{t === "unconfirmed" ? " en attente de confirmation" : " réservations"}</span>
                 </span>
               )}
             </Link>
@@ -172,21 +179,21 @@ export default async function BookingsPage({ searchParams }: PageProps<"/booking
         >
           <Clock className="size-[18px] shrink-0" aria-hidden />
           <span className="grow text-sm font-medium">
-            {counts.unconfirmed === 1 ? "1 request is" : `${counts.unconfirmed} requests are`} waiting for your
-            decision. Invitees hear back as soon as you answer.
+            {counts.unconfirmed === 1 ? "1 demande est" : `${counts.unconfirmed} demandes sont`} en attente de votre
+            décision. Les participants sont prévenus dès que vous répondez.
           </span>
           <span className="shrink-0 text-sm font-semibold">
-            Review<span aria-hidden> →</span>
+            Examiner<span aria-hidden> →</span>
           </span>
         </Link>
       )}
       {bookings.length === 0 ? (
         <Card className="gap-0 px-5 py-8 text-sm text-muted-foreground">
-          No {TAB_LABELS[tab].toLowerCase()} bookings.
+          {EMPTY_LABELS[tab]}
         </Card>
       ) : (
         <section
-          aria-label={`${TAB_LABELS[tab]} bookings`}
+          aria-label={`Réservations ${TAB_LABELS[tab].toLowerCase()}`}
           className="overflow-hidden rounded-[12px] border border-border bg-card"
         >
           {groups.map((group, i) => (

@@ -13,7 +13,7 @@ import { getTeam } from "@/features/teams/server/service";
 import { requireUser } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "New team event type" };
+export const metadata: Metadata = { title: "Nouveau type d’événement d’équipe" };
 
 export default async function NewTeamEventTypePage({ params, searchParams }: PageProps<"/teams/[id]/event-types/new">) {
   const { id } = await params;
@@ -28,8 +28,8 @@ export default async function NewTeamEventTypePage({ params, searchParams }: Pag
         <Link href={`/teams/${id}`} className="text-sm text-muted-foreground underline-offset-4 hover:underline">
           ← {team.name}
         </Link>
-        <h1 className="text-2xl font-semibold">New team event type</h1>
-        <p className="text-sm text-muted-foreground">{SCHEDULING_LABELS[kind]}. You choose the hosts after saving.</p>
+        <h1 className="text-2xl font-semibold">Nouveau type d’événement d’équipe</h1>
+        <p className="text-sm text-muted-foreground">{SCHEDULING_LABELS[kind]}. Vous choisissez les hôtes après l’enregistrement.</p>
       </div>
       <Card>
         <CardContent>

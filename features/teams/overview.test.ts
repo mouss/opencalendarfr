@@ -28,7 +28,7 @@ describe("avatarStack", () => {
 
 describe("plural", () => {
   it("pluralises except for one", () => {
-    expect(plural(0, "member")).toBe("0 members");
+    expect(plural(0, "member")).toBe("0 member");
     expect(plural(1, "member")).toBe("1 member");
     expect(plural(4, "meeting")).toBe("4 meetings");
   });

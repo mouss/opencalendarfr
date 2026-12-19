@@ -14,7 +14,7 @@ export function RangeRow(props: { range: Range; label: string; onChange: (r: Ran
   return (
     <div className="flex items-center gap-2">
       <TimePicker
-        aria-label={`${props.label} start`}
+        aria-label={`${props.label} : début`}
         value={props.range.start}
         onValueChange={(start) => props.onChange({ ...props.range, start })}
         className={TIME_CLASS}
@@ -23,7 +23,7 @@ export function RangeRow(props: { range: Range; label: string; onChange: (r: Ran
         –
       </span>
       <TimePicker
-        aria-label={`${props.label} end`}
+        aria-label={`${props.label} : fin`}
         value={props.range.end}
         onValueChange={(end) => props.onChange({ ...props.range, end })}
         className={TIME_CLASS}
@@ -32,7 +32,7 @@ export function RangeRow(props: { range: Range; label: string; onChange: (r: Ran
         type="button"
         variant="ghost"
         size="icon"
-        aria-label={`Remove ${props.label}`}
+        aria-label={`Supprimer ${props.label}`}
         onClick={props.onRemove}
         className={ICON_BUTTON_CLASS}
       >

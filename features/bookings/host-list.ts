@@ -45,7 +45,7 @@ export function initials(name: string): string {
 /** "7 bookings · 5 h 15 min" (booked time across the listed rows). */
 export function listSummary(rows: readonly { startAt: number; endAt: number }[]): string {
   const minutes = rows.reduce((sum, r) => sum + Math.max(0, Math.round((r.endAt - r.startAt) / MINUTE)), 0);
-  return `${rows.length} booking${rows.length === 1 ? "" : "s"} · ${bookedMinutes(minutes)}`;
+  return `${rows.length} réservation${rows.length > 1 ? "s" : ""} · ${bookedMinutes(minutes)}`;
 }
 
 /** The next meeting worth a countdown: the first accepted one not over yet, starting within a day. */
@@ -60,15 +60,15 @@ export function nextBookingId(
 /** An answer to a booking question as text. */
 export function formatAnswer(value: string | string[] | boolean | number): string {
   if (Array.isArray(value)) return value.join(", ");
-  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "boolean") return value ? "Oui" : "Non";
   return String(value);
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  web: "Booking page",
-  embed: "Embed",
+  web: "Page de réservation",
+  embed: "Intégration",
   api: "API",
-  reschedule: "Rescheduled booking",
+  reschedule: "Réservation reprogrammée",
 };
 
 /** "Embed · utm_campaign=autumn"; null for a plain booking-page booking without utm parameters. */
@@ -79,4 +79,4 @@ export function sourceLabel(source: string, utm: Record<string, string> | null |
 }
 
 /** "+1 guest", "+3 guests". */
-export const guestsLabel = (n: number): string => `+${n} guest${n === 1 ? "" : "s"}`;
+export const guestsLabel = (n: number): string => `+${n} invité${n > 1 ? "s" : ""}`;

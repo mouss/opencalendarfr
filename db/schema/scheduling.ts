@@ -402,7 +402,7 @@ export const attendee = pgTable(
     name: text("name").notNull(),
     email: text("email").notNull(),
     timeZone: text("time_zone").notNull(),
-    locale: text("locale").notNull().default("en"),
+    locale: text("locale").notNull().default("fr"),
     /** Collected when the host calls the attendee (INT-011). */
     phone: text("phone"),
     isGuest: boolean("is_guest").notNull().default(false),

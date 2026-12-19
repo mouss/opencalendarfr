@@ -38,16 +38,16 @@ export function BookingPageCard({
   return (
     <Card className={cn(cardClass, "gap-3 p-4 md:gap-3.5 md:px-5 md:py-[18px]")}>
       <div className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold">Your booking page</h2>
+        <h2 className="text-base font-semibold">Votre page de réservation</h2>
         <p className="hidden text-[13px] text-muted-foreground md:block">{subtitle}</p>
       </div>
       {live && url ? (
         <>
           <div className="hidden h-10 items-center gap-2 rounded-md border border-border bg-background pr-1.5 pl-3 md:flex">
             <span className="flex-1 truncate font-mono text-[13px]">{display}</span>
-            <CopyButton value={url} variant="ghost" size="icon-sm" aria-label="Copy link" className="size-[30px] rounded-md text-muted-foreground" />
+            <CopyButton value={url} variant="ghost" size="icon-sm" aria-label="Copier le lien" className="size-[30px] rounded-md text-muted-foreground" />
             <Button asChild variant="ghost" size="icon-sm" className="size-[30px] rounded-md text-muted-foreground">
-              <a href={url} target="_blank" rel="noreferrer" aria-label="Open booking page">
+              <a href={url} target="_blank" rel="noreferrer" aria-label="Ouvrir la page de réservation">
                 <ExternalLink aria-hidden />
               </a>
             </Button>
@@ -55,12 +55,12 @@ export function BookingPageCard({
           <p className="truncate font-mono text-[13px] text-muted-foreground md:hidden">{display}</p>
           <div className="grid grid-cols-2 gap-2 md:hidden">
             <CopyButton value={url} variant="outline" className="h-11 rounded-md bg-transparent text-sm">
-              Copy link
+              Copier le lien
             </CopyButton>
             <Button asChild variant="outline" className="h-11 rounded-md bg-transparent text-sm">
               <a href={url} target="_blank" rel="noreferrer">
                 <ExternalLink aria-hidden />
-                Open
+                Ouvrir
               </a>
             </Button>
           </div>
@@ -79,12 +79,12 @@ export function EventTypesCard({ eventTypes, weekCounts }: { eventTypes: EventTy
   return (
     <Card className={cn(cardClass, "hidden md:flex")}>
       <div className="flex items-center justify-between px-5 pt-[18px] pb-2.5">
-        <h2 className="text-base font-semibold">Event types</h2>
-        <CardLink href="/event-types">Manage →</CardLink>
+        <h2 className="text-base font-semibold">Types d’événements</h2>
+        <CardLink href="/event-types">Gérer →</CardLink>
       </div>
       {eventTypes.length === 0 ? (
         <p className="px-5 pb-[18px] text-[13px] text-muted-foreground">
-          No event types yet. <CardLink href="/event-types/new">Create one</CardLink>
+          Aucun type d’événement pour le moment. <CardLink href="/event-types/new">En créer un</CardLink>
         </p>
       ) : (
         <ul className="flex flex-col px-2 pb-2">
@@ -96,15 +96,15 @@ export function EventTypesCard({ eventTypes, weekCounts }: { eventTypes: EventTy
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className={cn("truncate text-sm font-medium", off && "text-muted-foreground")}>{et.title}</span>
                     <span className="truncate text-xs text-muted-foreground">
-                      {et.durationMinutes} min · {et.requiresConfirmation ? "requires confirmation" : `/${et.slug}`}
+                      {et.durationMinutes} min · {et.requiresConfirmation ? "nécessite une confirmation" : `/${et.slug}`}
                     </span>
                   </span>
                   {off ? (
                     <Badge variant="outline" className="h-auto rounded-full border-border px-2 py-0.5 font-normal text-muted-foreground">
-                      {et.enabled ? "Hidden" : "Off"}
+                      {et.enabled ? "Masqué" : "Désactivé"}
                     </Badge>
                   ) : (
-                    <span className="text-xs text-muted-foreground tabular-nums">{weekCounts[et.id] ?? 0} this week</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">{weekCounts[et.id] ?? 0} cette semaine</span>
                   )}
                 </Link>
               </li>
@@ -125,18 +125,18 @@ export function AvailabilityCard({ schedule, weekStart, today, prefs }: { schedu
   return (
     <Card className={cn(cardClass, "gap-3 p-4 md:gap-3.5 md:px-5 md:py-[18px]")}>
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold">Availability</h2>
+        <h2 className="text-base font-semibold">Disponibilités</h2>
         <CardLink href={schedule ? `/availability/${schedule.id}` : "/availability"}>
-          Edit<span className="hidden md:inline">&nbsp;→</span>
+          Modifier<span className="hidden md:inline">&nbsp;→</span>
         </CardLink>
       </div>
       {schedule ? (
         <>
-          <ul className="hidden grid-cols-7 gap-1.5 md:grid" aria-label="Working days">
+          <ul className="hidden grid-cols-7 gap-1.5 md:grid" aria-label="Jours travaillés">
             {weekdayChips(schedule.rules, weekStart).map((d) => (
               <li
                 key={d.weekday}
-                aria-label={`${d.name}: ${d.on ? "working" : "off"}`}
+                aria-label={`${d.name} : ${d.on ? "travaillé" : "repos"}`}
                 className={cn(
                   "flex h-8 items-center justify-center rounded-sm text-xs font-medium",
                   d.on ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
@@ -147,17 +147,17 @@ export function AvailabilityCard({ schedule, weekStart, today, prefs }: { schedu
             ))}
           </ul>
           <div className="flex flex-col gap-1.5 text-[13px]">
-            <span className="hidden md:inline">{hours ? `Working hours · ${hours}` : "No working hours set"}</span>
-            <span className="md:hidden">{hours ? `${workingDaysLabel(schedule.rules, weekStart)} · ${hours}` : "No working hours set"}</span>
+            <span className="hidden md:inline">{hours ? `Heures de travail · ${hours}` : "Aucune heure de travail définie"}</span>
+            <span className="md:hidden">{hours ? `${workingDaysLabel(schedule.rules, weekStart)} · ${hours}` : "Aucune heure de travail définie"}</span>
             {override && (
               <span className="text-muted-foreground">
-                Next override: {dateLabel(override.date, prefs)}, {override.unavailable ? "unavailable all day" : "custom hours"}
+                Prochaine exception : {dateLabel(override.date, prefs)}, {override.unavailable ? "indisponible toute la journée" : "horaires personnalisés"}
               </span>
             )}
           </div>
         </>
       ) : (
-        <p className="text-[13px] text-muted-foreground">No schedule yet.</p>
+        <p className="text-[13px] text-muted-foreground">Aucun planning pour le moment.</p>
       )}
     </Card>
   );
@@ -172,13 +172,13 @@ export function ConnectCalendarCard() {
           <Calendar className="size-[18px]" strokeWidth={1.8} aria-hidden />
         </span>
         <div className="flex flex-col gap-0.5">
-          <h2 className="text-[15px] font-semibold">Connect a calendar</h2>
-          <span className="text-xs text-muted-foreground">Optional · CalDAV or ICS feed</span>
+          <h2 className="text-[15px] font-semibold">Connecter un calendrier</h2>
+          <span className="text-xs text-muted-foreground">Facultatif · CalDAV ou flux ICS</span>
         </div>
       </div>
-      <p className="text-[13px] leading-normal text-muted-foreground">Busy times in your calendar are blocked automatically, so nobody books over them.</p>
+      <p className="text-[13px] leading-normal text-muted-foreground">Les plages occupées de votre calendrier sont bloquées automatiquement, afin que personne ne réserve dessus.</p>
       <Button asChild variant="outline" className="h-10 rounded-md bg-transparent text-sm">
-        <Link href="/settings/calendars">Connect calendar</Link>
+        <Link href="/settings/calendars">Connecter un calendrier</Link>
       </Button>
     </Card>
   );

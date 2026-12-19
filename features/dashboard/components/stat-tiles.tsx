@@ -21,7 +21,7 @@ function Tile({ label, value, children, desktopOnly }: { label: string; value: n
   );
 }
 
-const meetings = (n: number) => `${n} meeting${n === 1 ? "" : "s"}`;
+const meetings = (n: number) => `${n} réunion${n > 1 ? "s" : ""}`;
 
 /** The four numbers across the top (two on phones, plus a pending banner). */
 export function StatTiles({ today, data }: { today: OverviewBooking[]; data: DashboardData }) {
@@ -29,26 +29,26 @@ export function StatTiles({ today, data }: { today: OverviewBooking[]; data: Das
   const delta = weekDelta(data.week.count, data.week.previous);
   return (
     <>
-      <section aria-label="At a glance" className="grid grid-cols-2 gap-2.5 md:gap-4 xl:grid-cols-4">
-        <Tile label="Today" value={today.length}>
+      <section aria-label="En un coup d’œil" className="grid grid-cols-2 gap-2.5 md:gap-4 xl:grid-cols-4">
+        <Tile label="Aujourd’hui" value={today.length}>
           <span className="text-muted-foreground">
-            {meetings(today.length)} · {bookedMinutes(minutes)} booked
+            {meetings(today.length)} · {bookedMinutes(minutes)} réservées
           </span>
         </Tile>
-        <Tile label="This week" value={data.week.count}>
+        <Tile label="Cette semaine" value={data.week.count}>
           <span className={delta.tone === "up" ? "text-success" : "text-muted-foreground"}>{delta.text}</span>
         </Tile>
-        <Tile label="Needs confirmation" value={data.pendingCount} desktopOnly>
+        <Tile label="À confirmer" value={data.pendingCount} desktopOnly>
           {data.pendingCount > 0 ? (
             <Link href="/bookings?tab=unconfirmed" className="font-medium text-highlight-text hover:underline">
-              Review requests →
+              Examiner les demandes →
             </Link>
           ) : (
-            <span className="text-muted-foreground">All caught up</span>
+            <span className="text-muted-foreground">Tout est à jour</span>
           )}
         </Tile>
-        <Tile label="No-shows · 30 days" value={data.noShows.count} desktopOnly>
-          <span className="text-muted-foreground">{data.noShows.of > 0 ? `of ${meetings(data.noShows.of)}` : "No past meetings yet"}</span>
+        <Tile label="Absents · 30 jours" value={data.noShows.count} desktopOnly>
+          <span className="text-muted-foreground">{data.noShows.of > 0 ? `sur ${meetings(data.noShows.of)}` : "Aucune réunion passée"}</span>
         </Tile>
       </section>
       {data.pendingCount > 0 && (
@@ -58,7 +58,7 @@ export function StatTiles({ today, data }: { today: OverviewBooking[]; data: Das
         >
           <Clock className="size-[18px] shrink-0" aria-hidden />
           <span className="flex-1 text-sm font-medium">
-            {data.pendingCount} booking{data.pendingCount === 1 ? "" : "s"} need{data.pendingCount === 1 ? "s" : ""} confirmation
+            {data.pendingCount} réservation{data.pendingCount > 1 ? "s" : ""} à confirmer
           </span>
           <span aria-hidden>→</span>
         </Link>

@@ -60,7 +60,7 @@ export function PayloadForm({
             <AlertDialogTrigger asChild>
               <Button type="button" variant={variant} disabled={pending} aria-label={submitAriaLabel}>
                 {pending && <Spinner />}
-                {pending ? "Saving…" : submitLabel}
+                {pending ? "Enregistrement…" : submitLabel}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
@@ -69,7 +69,7 @@ export function PayloadForm({
                 <AlertDialogDescription>{confirm.description}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Annuler</AlertDialogCancel>
                 <AlertDialogAction variant="destructive" onClick={() => formRef.current?.requestSubmit()}>
                   {confirm.action}
                 </AlertDialogAction>
@@ -79,7 +79,7 @@ export function PayloadForm({
         ) : (
           <Button type="submit" variant={variant} disabled={pending} aria-label={submitAriaLabel}>
             {pending && <Spinner />}
-            {pending ? "Saving…" : submitLabel}
+            {pending ? "Enregistrement…" : submitLabel}
           </Button>
         )}
         {state.message && (

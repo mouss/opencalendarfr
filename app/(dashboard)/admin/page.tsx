@@ -11,7 +11,7 @@ import { getEnv, UPSTREAM_SOURCE_URL } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Administration" };
 
-const MODE_LABELS = { open: "Open to everyone", invite_only: "Invite only", disabled: "Closed" } as const;
+const MODE_LABELS = { open: "Ouvert à tous", invite_only: "Sur invitation", disabled: "Fermé" } as const;
 
 function Stat({ label, value, href }: { label: string; value: string | number; href: string }) {
   return (
@@ -28,20 +28,20 @@ export default async function AdminOverviewPage() {
   const [counts, settings, mode] = await Promise.all([userCounts(db), loadInstanceSettings(db), effectiveSignupMode(db, env)]);
   return (
     <>
-      <PageHeader title="Administration" description={`Instance settings for ${settings.appName}.`} />
+      <PageHeader title="Administration" description={`Paramètres de l’instance pour ${settings.appName}.`} />
       {settings.hideSourceLink && env.SOURCE_URL === UPSTREAM_SOURCE_URL && (
         <Alert>
           <AlertDescription>
-            The footer source link is hidden and SOURCE_URL points to the upstream repository. If you run a modified version,
-            point SOURCE_URL to your fork so /about offers the right code (AGPL-3.0 §13).
+            Le lien source du pied de page est masqué et SOURCE_URL pointe vers le dépôt amont. Si vous exploitez une version modifiée,
+            faites pointer SOURCE_URL vers votre fork afin que /about propose le bon code (AGPL-3.0 §13).
           </AlertDescription>
         </Alert>
       )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Accounts" value={counts.total} href="/admin/users" />
-        <Stat label="Active administrators" value={counts.admins} href="/admin/users?role=admin&status=active" />
-        <Stat label="Disabled accounts" value={counts.disabled} href="/admin/users?status=disabled" />
-        <Stat label="Sign-ups" value={MODE_LABELS[mode]} href="/admin/platform" />
+        <Stat label="Comptes" value={counts.total} href="/admin/users" />
+        <Stat label="Administrateurs actifs" value={counts.admins} href="/admin/users?role=admin&status=active" />
+        <Stat label="Comptes désactivés" value={counts.disabled} href="/admin/users?status=disabled" />
+        <Stat label="Inscriptions" value={MODE_LABELS[mode]} href="/admin/platform" />
       </div>
     </>
   );

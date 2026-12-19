@@ -27,7 +27,7 @@ export const zoomConferencing: ConferencingAdapter<Cred> = {
       "Zoom create meeting",
     );
     const json = (await res.json()) as { id?: number | string; join_url?: string };
-    if (!json.id || !json.join_url) throw new IntegrationError("invalid", "Zoom returned no meeting link");
+    if (!json.id || !json.join_url) throw new IntegrationError("invalid", "Zoom n’a pas renvoyé de lien de réunion");
     return { meetingId: String(json.id), url: json.join_url };
   },
 
@@ -61,11 +61,11 @@ export const zoom: ProviderDefinition<Cred> = {
     async accountLabel(fetch, accessToken) {
       const res = await ensureOk(await fetch(`${API}/users/me`, { headers: { authorization: `Bearer ${accessToken}` } }), "Zoom users/me");
       const json = (await res.json()) as { email?: string };
-      return json.email ?? "Zoom account";
+      return json.email ?? "Compte Zoom";
     },
   },
   client: (env) => env.oauth.zoom,
-  configureHint: "Set ZOOM_CLIENT_ID and ZOOM_CLIENT_SECRET (a user-managed OAuth app).",
+  configureHint: "Définissez ZOOM_CLIENT_ID et ZOOM_CLIENT_SECRET (une application OAuth gérée par l’utilisateur).",
   credentialSchema: oauthCredentialSchema,
   conferencing: zoomConferencing,
 };

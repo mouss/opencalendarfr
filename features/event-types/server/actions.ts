@@ -20,12 +20,12 @@ import {
 } from "./service";
 
 const MESSAGES: Record<EventTypeError["code"], ActionState> = {
-  SLUG_TAKEN: { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { slug: "You already use this URL" } },
-  SCHEDULE_NOT_FOUND: { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { scheduleId: "Schedule not found" } },
-  NOT_FOUND: { status: "error", message: "This event type no longer exists." },
+  SLUG_TAKEN: { status: "error", message: "Veuillez corriger les champs en surbrillance.", fieldErrors: { slug: "Vous utilisez déjà cette URL" } },
+  SCHEDULE_NOT_FOUND: { status: "error", message: "Veuillez corriger les champs en surbrillance.", fieldErrors: { scheduleId: "Planning introuvable" } },
+  NOT_FOUND: { status: "error", message: "Ce type d’événement n’existe plus." },
   HAS_UPCOMING_BOOKINGS: {
     status: "error",
-    message: "This event type has upcoming bookings. Turn it off instead, or cancel those bookings first.",
+    message: "Ce type d’événement a des réservations à venir. Désactivez-le plutôt, ou annulez d’abord ces réservations.",
   },
 };
 
@@ -45,7 +45,7 @@ async function saveCalendars(userId: string, eventTypeId: string, formData: Form
     return null;
   } catch (error) {
     if (error instanceof ConnectionError) {
-      return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: { destinationCalendarId: "Pick a writable calendar you own" } };
+      return { status: "error", message: "Veuillez corriger les champs en surbrillance.", fieldErrors: { destinationCalendarId: "Choisissez un calendrier modifiable qui vous appartient" } };
     }
     throw error;
   }
@@ -85,7 +85,7 @@ export async function saveEventTypeAction(id: string, _prev: ActionState, formDa
   if (failed) return failed;
   invalidatePublicContext();
   revalidatePath("/event-types");
-  return { status: "success", message: "Event type saved." };
+  return { status: "success", message: "Type d’événement enregistré." };
 }
 
 export async function toggleEventTypeAction(id: string, enabled: boolean): Promise<void> {

@@ -61,30 +61,30 @@ export function HostsPanel({
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-medium">Hosts</h2>
+      <h2 className="font-medium">Hôtes</h2>
       <p className="text-sm text-muted-foreground">
         {roundRobin
-          ? "Each booking goes to one free host, balanced by weight over recent bookings; priority breaks ties. Fixed hosts attend every booking."
-          : "Every host attends; a time is offered only when all of them are free."}
+          ? "Chaque réservation est attribuée à un hôte disponible, réparti selon le poids sur les réservations récentes ; la priorité départage les égalités. Les hôtes fixes participent à chaque réservation."
+          : "Tous les hôtes participent ; un créneau n’est proposé que lorsqu’ils sont tous disponibles."}
       </p>
       {hosts.length === 0 && (
         <Alert variant="destructive">
           <AlertDescription>
-            No hosts yet, so the booking page shows no times. Pick hosts below, or assign all team members, and save.
+            Aucun hôte pour le moment, la page de réservation n’affiche donc aucun créneau. Choisissez des hôtes ci-dessous, ou assignez tous les membres de l’équipe, puis enregistrez.
           </AlertDescription>
         </Alert>
       )}
-      <PayloadForm action={action} payload={{ hosts, roundRobinWindowDays: rrWindow, assignAll }} submitLabel="Save hosts">
+      <PayloadForm action={action} payload={{ hosts, roundRobinWindowDays: rrWindow, assignAll }} submitLabel="Enregistrer les hôtes">
         {(errors) => (
           <>
             <div className="flex items-start gap-3 rounded-md border border-border p-3">
               <Switch id="assign-all" checked={assignAll} onCheckedChange={switchAssignAll} aria-describedby="assign-all-hint" />
               <div className="flex flex-col gap-0.5">
-                <Label htmlFor="assign-all">Assign all team members</Label>
+                <Label htmlFor="assign-all">Assigner tous les membres de l’équipe</Label>
                 <span id="assign-all-hint" className="text-[13px] text-muted-foreground">
                   {roundRobin
-                    ? "Everyone in the team is in the pool, including people who join later."
-                    : "Everyone in the team hosts, including people who join later. A time is offered only when all of them are free, so it gets harder to find one as the team grows."}
+                    ? "Toute l’équipe fait partie du groupe d’hôtes, y compris les personnes qui rejoignent plus tard."
+                    : "Toute l’équipe accueille les réservations, y compris les personnes qui rejoignent plus tard. Un créneau n’est proposé que lorsque tout le monde est disponible, ce qui le rend plus rare à mesure que l’équipe grandit."}
                 </span>
               </div>
             </div>
@@ -116,28 +116,28 @@ export function HostsPanel({
                             onCheckedChange={(v) => patch(m.userId, { isFixed: v === true })}
                           />
                           <FieldLabel htmlFor={`host-fixed-${m.userId}`} className="font-normal">
-                            Fixed
+                            Fixe
                           </FieldLabel>
                         </Field>
                         <Label className="font-normal">
-                          Weight
+                          Poids
                           <Input
                             type="number"
                             min={1}
                             max={1000}
                             className="w-20"
                             value={host.weight}
-                            aria-label={`Weight for ${m.name}`}
+                            aria-label={`Poids de ${m.name}`}
                             onChange={(e) => patch(m.userId, { weight: Number(e.target.value) || 1 })}
                           />
                         </Label>
                         <div className="flex items-center gap-2">
-                          <span>Priority</span>
+                          <span>Priorité</span>
                           <Select
                             value={String(host.priority)}
                             onValueChange={(v) => patch(m.userId, { priority: Number(v) })}
                           >
-                            <SelectTrigger className="w-28" aria-label={`Priority for ${m.name}`}>
+                            <SelectTrigger className="w-28" aria-label={`Priorité de ${m.name}`}>
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -157,7 +157,7 @@ export function HostsPanel({
             </ul>
             {errors.hosts && <p className="text-xs text-destructive">{errors.hosts}</p>}
             {roundRobin && (
-              <FormField label="Balance over the last (days)" htmlFor="rr-window" error={errors.roundRobinWindowDays}>
+              <FormField label="Équilibrer sur les derniers (jours)" htmlFor="rr-window" error={errors.roundRobinWindowDays}>
                 <Input
                   id="rr-window"
                   type="number"

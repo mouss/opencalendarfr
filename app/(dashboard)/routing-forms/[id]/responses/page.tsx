@@ -11,7 +11,7 @@ import { describeAction } from "@/features/routing-forms/server/csv";
 import { listResponses, RoutingError } from "@/features/routing-forms/server/service";
 import { requireUser } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "Routing form responses" };
+export const metadata: Metadata = { title: "Réponses du formulaire de routage" };
 
 const answerText = (value: string | string[] | number | undefined): string =>
   Array.isArray(value) ? value.join(", ") : value === undefined ? "" : String(value);
@@ -34,13 +34,13 @@ export default async function RoutingResponsesPage({ params }: PageProps<"/routi
           ← {form.name}
         </Link>
         <PageHeader
-          title="Responses"
-          description={`${rows.length} most recent response${rows.length === 1 ? "" : "s"} to ${form.name}.`}
+          title="Réponses"
+          description={`Réponses récentes de ${form.name} : ${rows.length}.`}
           actions={
             <Button asChild variant="outline" className={`${HEADER_BUTTON_CLASS} bg-card`}>
               <a href={`/api/routing-forms/${form.id}/responses`} download>
                 <Download aria-hidden />
-                Download CSV
+                Télécharger le CSV
               </a>
             </Button>
           }
@@ -48,16 +48,16 @@ export default async function RoutingResponsesPage({ params }: PageProps<"/routi
       </div>
       {rows.length === 0 ? (
         <Card className="gap-0 px-4 py-4 md:px-5 md:py-[18px]">
-          <p className="text-sm text-muted-foreground">No responses yet.</p>
+          <p className="text-sm text-muted-foreground">Aucune réponse pour le moment.</p>
         </Card>
       ) : (
         <Card className="gap-0 py-0">
           <Table>
-            <TableCaption className="sr-only">Responses to {form.name}</TableCaption>
+            <TableCaption className="sr-only">Réponses à {form.name}</TableCaption>
             <TableHeader className="bg-background">
               <TableRow>
                 <TableHead scope="col" className="px-4 text-xs font-medium text-muted-foreground">
-                  Time
+                  Date
                 </TableHead>
                 {form.fields.map((f) => (
                   <TableHead key={f.key} scope="col" className="px-4 text-xs font-medium text-muted-foreground">
@@ -65,10 +65,10 @@ export default async function RoutingResponsesPage({ params }: PageProps<"/routi
                   </TableHead>
                 ))}
                 <TableHead scope="col" className="px-4 text-xs font-medium text-muted-foreground">
-                  Matched
+                  Correspondance
                 </TableHead>
                 <TableHead scope="col" className="px-4 text-xs font-medium text-muted-foreground">
-                  Target
+                  Cible
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -87,11 +87,11 @@ export default async function RoutingResponsesPage({ params }: PageProps<"/routi
                   ))}
                   <TableCell className="px-4 text-xs font-medium text-muted-foreground">
                     {r.matchedRuleId === null
-                      ? "Fallback"
+                      ? "Par défaut"
                       : ruleNumber(r.matchedRuleId) > 0
-                        ? `Rule ${ruleNumber(r.matchedRuleId)}`
-                        : "Deleted rule"}
-                    <span className="block text-xs text-muted-foreground">{r.trace.length} evaluated</span>
+                        ? `Règle ${ruleNumber(r.matchedRuleId)}`
+                        : "Règle supprimée"}
+                    <span className="block text-xs text-muted-foreground">{r.trace.length} {r.trace.length > 1 ? "évaluées" : "évaluée"}</span>
                   </TableCell>
                   <TableCell className="px-4 break-all whitespace-normal">{describeAction(r.action)}</TableCell>
                 </TableRow>

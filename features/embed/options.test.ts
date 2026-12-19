@@ -99,7 +99,7 @@ describe("sanitizeEmbedOptions", () => {
   });
 
   it("uses the default button text when the text is blank", () => {
-    expect(sanitizeEmbedOptions({ buttonText: "   " }).buttonText).toBe("Book a meeting");
+    expect(sanitizeEmbedOptions({ buttonText: "   " }).buttonText).toBe("Réserver une réunion");
   });
 });
 

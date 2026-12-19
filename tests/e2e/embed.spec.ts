@@ -67,15 +67,15 @@ async function waitForEvent(page: Page, type: string, timeout = 20_000) {
 
 /** pickFirstAvailableDay/firstSlotButton from helpers.ts, but inside a frame. */
 async function pickFirstSlot(frame: FrameLocator) {
-  const calendar = frame.locator('section[aria-label="Choose a date"]');
-  const available = calendar.getByRole("group", { name: "Days" }).locator("button:not([disabled])");
+  const calendar = frame.locator('section[aria-label="Choisir une date"]');
+  const available = calendar.getByRole("group", { name: "Jours" }).locator("button:not([disabled])");
   for (let i = 0; i < 3; i++) {
     await expect(calendar).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
     if ((await available.count()) > 0) break;
-    await frame.getByRole("button", { name: "Next month" }).click();
+    await frame.getByRole("button", { name: "Mois suivant" }).click();
   }
   await available.first().click();
-  const slot = frame.locator('section[aria-label="Choose a time"] li button').first();
+  const slot = frame.locator('section[aria-label="Choisir une heure"] li button').first();
   await expect(slot).toBeVisible();
   await slot.click();
 }
@@ -134,11 +134,11 @@ test("embed loader: inline, popup, floating button, events and framing headers (
   // EMB-002: data-attribute popup is an accessible modal; Escape closes it and restores focus.
   const trigger = host.getByRole("button", { name: "Book via popup" });
   await trigger.click();
-  const dialog = host.getByRole("dialog", { name: "Book a meeting" });
+  const dialog = host.getByRole("dialog", { name: "Réserver une réunion" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   await expect(dialog.locator("iframe")).toHaveAttribute("src", /embed=1.*theme=dark|theme=dark.*embed=1/);
-  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Fermer" })).toBeFocused();
   expect(await host.evaluate(() => document.body.style.overflow)).toBe("hidden");
   await host.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
@@ -154,9 +154,9 @@ test("embed loader: inline, popup, floating button, events and framing headers (
   // start/end: epoch milliseconds today; an ISO string would also satisfy the protocol docs.
   expect(Number.isNaN(new Date(slotSelected.data.start as string | number).getTime())).toBe(false);
   expect(Number.isNaN(new Date(slotSelected.data.end as string | number).getTime())).toBe(false);
-  await expect(frame.getByLabel("Your name")).toHaveValue("Eve Embed");
-  await expect(frame.getByLabel("Email")).toHaveValue(bookerEmail);
-  await frame.getByRole("button", { name: "Confirm booking" }).click();
+  await expect(frame.getByLabel("Votre nom")).toHaveValue("Eve Embed");
+  await expect(frame.getByLabel("E-mail")).toHaveValue(bookerEmail);
+  await frame.getByRole("button", { name: "Confirmer la réservation" }).click();
   const success = await waitForEvent(host, "bookingSuccessful", 30_000);
   expect(success.data).toMatchObject({ uid: expect.any(String), start: slotSelected.data.start, end: slotSelected.data.end });
   expect(await events(host, "bookingFailed")).toEqual([]);
@@ -169,14 +169,14 @@ test("embed loader: a routing form embeds via forms/<id>, posts ready and auto-r
   const appOrigin = new URL(baseURL!).origin;
   await signUpVerified(page, "Rita Embed", "embedform");
   await page.goto("/routing-forms/new");
-  await page.getByLabel("Name", { exact: true }).fill("Embedded qualify");
-  await pickOption(page, page.locator("#newFieldType"), "Text");
-  await page.getByRole("button", { name: "Add question" }).click();
+  await page.getByLabel("Nom", { exact: true }).fill("Embedded qualify");
+  await pickOption(page, page.locator("#newFieldType"), "Texte");
+  await page.getByRole("button", { name: "Ajouter la question" }).click();
   await page.locator("#f-label-0").fill("Company");
   await page.locator("#f-key-0").fill("company");
-  await pickOption(page, page.locator("#fallback-kind"), "A custom message");
+  await pickOption(page, page.locator("#fallback-kind"), "Un message personnalisé");
   await page.locator("#fallback-message").fill("Thanks!");
-  await page.getByRole("button", { name: "Save routing form" }).click();
+  await page.getByRole("button", { name: "Enregistrer le formulaire de routage" }).click();
   await expect(page).toHaveURL(/\/routing-forms\/(?!new$)[^/]+$/);
   const formId = new URL(page.url()).pathname.split("/").at(-1)!;
 

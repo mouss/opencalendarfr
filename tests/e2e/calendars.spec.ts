@@ -44,7 +44,7 @@ async function calendarObjects(path: string): Promise<string[]> {
   return [...list.matchAll(/<(?:\w+:)?href>([^<]+\.ics)<\/(?:\w+:)?href>/g)].map((m) => m[1]);
 }
 
-/** A weekday at least 3 days ahead (host's zone), as { iso: "YYYY-MM-DD", label: "Monday, October 5, 2026" }. */
+/** A weekday at least 3 days ahead (host's zone), as { iso: "YYYY-MM-DD", label: "lundi 5 octobre 2026" }. */
 function targetDay() {
   const d = new Date(Date.now() + 3 * 86_400_000);
   while ([0, 6].includes(new Date(d.toLocaleString("en-US", { timeZone: HOST_TZ })).getDay()))
@@ -55,7 +55,7 @@ function targetDay() {
     month: "2-digit",
     day: "2-digit",
   }).format(d);
-  const label = new Intl.DateTimeFormat("en-US", {
+  const label = new Intl.DateTimeFormat("fr-FR", {
     timeZone: "UTC",
     weekday: "long",
     year: "numeric",
@@ -66,7 +66,7 @@ function targetDay() {
 }
 
 async function openDay(page: Page, label: string) {
-  const calendar = page.locator('section[aria-label="Choose a date"]');
+  const calendar = page.locator('section[aria-label="Choisir une date"]');
   for (let i = 0; i < 3; i++) {
     await expect(calendar).toHaveAttribute("aria-busy", "false", { timeout: 15_000 });
     const day = page.getByRole("button", { name: new RegExp(`^${label}`) });
@@ -74,13 +74,13 @@ async function openDay(page: Page, label: string) {
       await day.click();
       return;
     }
-    await page.getByRole("button", { name: "Next month" }).click();
+    await page.getByRole("button", { name: "Mois suivant" }).click();
   }
   throw new Error(`day ${label} not found`);
 }
 
 async function slotTimes(page: Page): Promise<string[]> {
-  const buttons = page.locator('section[aria-label="Choose a time"] li button');
+  const buttons = page.locator('section[aria-label="Choisir une heure"] li button');
   await expect(buttons.first()).toBeVisible();
   return (await buttons.allTextContents()).map((t) => t.trim());
 }
@@ -93,14 +93,14 @@ async function hostWithCaldav(page: Page, calendarName: string) {
   await createEventType(page, "Intro call", { minNotice: "0" });
 
   await page.goto("/settings/calendars");
-  await page.getByRole("button", { name: /^Other CalDAV/ }).click();
-  await pickOption(page, page.getByLabel("Provider"), "Other CalDAV server");
-  await page.getByLabel("Server URL").fill(`${CALDAV_FROM_APP}/`);
-  await page.getByLabel("Username").fill("host");
-  await page.getByLabel("Password", { exact: true }).fill("hostpass");
-  await page.getByRole("button", { name: "Connect CalDAV" }).click();
-  await expect(page.getByText("Calendar connected.")).toBeVisible();
-  await expect(page.getByRole("switch", { name: `Check ${calendarName} for conflicts` })).toBeChecked();
+  await page.getByRole("button", { name: /^Autre CalDAV/ }).click();
+  await pickOption(page, page.getByLabel("Fournisseur"), "Autre serveur CalDAV");
+  await page.getByLabel("URL du serveur").fill(`${CALDAV_FROM_APP}/`);
+  await page.getByLabel("Nom d’utilisateur").fill("host");
+  await page.getByLabel("Mot de passe", { exact: true }).fill("hostpass");
+  await page.getByRole("button", { name: "Connecter CalDAV" }).click();
+  await expect(page.getByText("Calendrier connecté.")).toBeVisible();
+  await expect(page.getByRole("switch", { name: `Vérifier les conflits de ${calendarName}` })).toBeChecked();
   return { username, calPath };
 }
 
@@ -115,17 +115,17 @@ async function guestPage(browser: Browser, url: string) {
 test("OAuth providers stay hidden when not configured (INT-013)", async ({ page }) => {
   await signUpVerified(page, "Plain User", "plain");
   await page.goto("/settings/calendars");
-  await expect(page.getByRole("button", { name: /^Other CalDAV/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Connect Google Calendar/ })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /Connect Zoom/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Autre CalDAV/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Connecter Google Calendar/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Connecter Zoom/ })).toHaveCount(0);
 });
 
 test("header 'Connect a calendar' opens a provider menu that leads to the connect dialog", async ({ page }) => {
   await signUpVerified(page, "Menu User", "menu");
   await page.goto("/settings/calendars");
-  await page.getByRole("button", { name: "Connect a calendar" }).click();
-  await page.getByRole("menuitem", { name: "Calendar feed" }).click();
-  await expect(page.getByRole("dialog", { name: "Add a calendar feed" })).toBeVisible();
+  await page.getByRole("button", { name: "Connecter un calendrier" }).click();
+  await page.getByRole("menuitem", { name: "Flux de calendrier" }).click();
+  await expect(page.getByRole("dialog", { name: "Ajouter un flux de calendrier" })).toBeVisible();
 });
 
 test("CalDAV: busy events block slots; bookings are written, and deleted on cancel (INT-004, AVL-006, INT-007)", async ({
@@ -166,16 +166,16 @@ test("CalDAV: busy events block slots; bookings are written, and deleted on canc
   // Book 10:00 → the event appears in the CalDAV calendar.
   const email = uniqueEmail("caldav-booker");
   await guest.page.getByRole("button", { name: "10:00", exact: true }).click();
-  await guest.page.getByLabel("Your name").fill("Carla Booker");
-  await guest.page.getByLabel("Email").fill(email);
-  await guest.page.getByRole("button", { name: "Confirm booking" }).click();
-  await expect(guest.page.getByRole("heading", { name: "You are scheduled" })).toBeVisible();
+  await guest.page.getByLabel("Votre nom").fill("Carla Booker");
+  await guest.page.getByLabel("E-mail").fill(email);
+  await guest.page.getByRole("button", { name: "Confirmer la réservation" }).click();
+  await expect(guest.page.getByRole("heading", { name: "Votre réservation est confirmée" })).toBeVisible();
   await expect.poll(async () => (await calendarObjects(calPath)).length, { timeout: 30_000 }).toBe(2);
 
   // Cancel → the event is removed from the calendar.
-  await guest.page.getByRole("button", { name: "Cancel booking" }).click();
-  await guest.page.getByRole("button", { name: "Confirm cancellation" }).click();
-  await expect(guest.page.getByRole("heading", { name: "This booking is cancelled" })).toBeVisible();
+  await guest.page.getByRole("button", { name: "Annuler la réservation" }).click();
+  await guest.page.getByRole("button", { name: "Confirmer l’annulation" }).click();
+  await expect(guest.page.getByRole("heading", { name: "Cette réservation est annulée" })).toBeVisible();
   await expect.poll(async () => (await calendarObjects(calPath)).length, { timeout: 30_000 }).toBe(1);
   await guest.context.close();
 });
@@ -206,11 +206,11 @@ test("ICS feed blocks availability (INT-005)", async ({ page, browser }) => {
     await configureProfile(page, username, HOST_TZ);
     await createEventType(page, "Intro call", { minNotice: "0" });
     await page.goto("/settings/calendars");
-    await page.getByRole("button", { name: /^Calendar feed/ }).click();
-    await page.getByLabel("Calendar feed URL (.ics)").fill(`http://${HOST_FROM_APP}:5299/feed.ics`);
-    await page.getByRole("button", { name: "Add feed" }).click();
-    await expect(page.getByText("Feed added.")).toBeVisible();
-    await expect(page.getByText(`${HOST_FROM_APP} (read-only feed)`)).toBeVisible();
+    await page.getByRole("button", { name: /^Flux de calendrier/ }).click();
+    await page.getByLabel("URL du flux de calendrier (.ics)").fill(`http://${HOST_FROM_APP}:5299/feed.ics`);
+    await page.getByRole("button", { name: "Ajouter le flux" }).click();
+    await expect(page.getByText("Flux ajouté.")).toBeVisible();
+    await expect(page.getByText(`${HOST_FROM_APP} (flux en lecture seule)`)).toBeVisible();
 
     const guest = await guestPage(browser, `/${username}/intro-call`);
     await openDay(guest.page, day.label);
@@ -235,25 +235,25 @@ test("locations: invitee picks phone or Jitsi; details show on the confirmation 
   await configureProfile(page, username, HOST_TZ);
   await createEventType(page, "Intro call", { minNotice: "0" });
   await page.getByRole("link", { name: "Intro call", exact: true }).click();
-  for (const kind of ["Jitsi Meet", "Phone call (you call the invitee)"]) {
-    await pickOption(page, page.getByLabel("Add a location"), kind);
-    await page.getByRole("button", { name: "Add", exact: true }).click();
+  for (const kind of ["Jitsi Meet", "Appel téléphonique (vous appelez l’invité)"]) {
+    await pickOption(page, page.getByLabel("Ajouter un lieu"), kind);
+    await page.getByRole("button", { name: "Ajouter", exact: true }).click();
   }
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByText("Event type saved.")).toBeVisible();
+  await page.getByRole("button", { name: "Enregistrer les modifications" }).click();
+  await expect(page.getByText("Type d’événement enregistré.")).toBeVisible();
 
   const day = targetDay();
   // Phone: the invitee enters their number.
   let guest = await guestPage(browser, `/${username}/intro-call`);
   await expect(guest.page.getByText("Jitsi Meet", { exact: true })).toBeVisible();
   await openDay(guest.page, day.label);
-  await guest.page.getByRole("button", { name: "09:00", exact: true }).click();
-  await guest.page.getByLabel("Your name").fill("Pat Phone");
-  await guest.page.getByLabel("Email").fill(uniqueEmail("phone"));
-  await guest.page.getByRole("radio", { name: "Phone call (you call the invitee)" }).check();
-  await guest.page.getByLabel("Your phone number").fill("+1 415 555 0100");
-  await guest.page.getByRole("button", { name: "Confirm booking" }).click();
-  await expect(guest.page.getByText("The host will call you at +14155550100")).toBeVisible();
+  await guest.page.getByRole("button", { name: "9:00", exact: true }).click();
+  await guest.page.getByLabel("Votre nom").fill("Pat Phone");
+  await guest.page.getByLabel("E-mail").fill(uniqueEmail("phone"));
+  await guest.page.getByRole("radio", { name: "Appel téléphonique (vous appelez l’invité)" }).check();
+  await guest.page.getByLabel("Votre numéro de téléphone").fill("+1 415 555 0100");
+  await guest.page.getByRole("button", { name: "Confirmer la réservation" }).click();
+  await expect(guest.page.getByText("L’hôte vous appellera au +14155550100")).toBeVisible();
   await guest.context.close();
 
   // Jitsi (the default location): a unique room per booking, also in the email.
@@ -261,13 +261,13 @@ test("locations: invitee picks phone or Jitsi; details show on the confirmation 
   await openDay(guest.page, day.label);
   await guest.page.getByRole("button", { name: "10:00", exact: true }).click();
   const email = uniqueEmail("jitsi");
-  await guest.page.getByLabel("Your name").fill("Jo Jitsi");
-  await guest.page.getByLabel("Email").fill(email);
-  await guest.page.getByRole("button", { name: "Confirm booking" }).click();
+  await guest.page.getByLabel("Votre nom").fill("Jo Jitsi");
+  await guest.page.getByLabel("E-mail").fill(email);
+  await guest.page.getByRole("button", { name: "Confirmer la réservation" }).click();
   const room = guest.page.getByRole("link", { name: /^https:\/\/meet\.jit\.si\/intro-call-/ });
   await expect(room).toBeVisible();
   const roomUrl = (await room.getAttribute("href"))!;
-  const mail = await waitForEmail(email, /^Confirmed: Intro call/);
+  const mail = await waitForEmail(email, /^Réservation confirmée : Intro call/);
   expect(mail.text).toContain(roomUrl);
   expect(mail.raw).toContain("LOCATION:https://meet.jit.si/intro-call-");
   await guest.context.close();

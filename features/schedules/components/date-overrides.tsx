@@ -34,7 +34,7 @@ function OverrideRow({ override, onChange }: { override: Override; onChange: (ra
               onCheckedChange={(v) => onChange(v === true ? [] : [{ start: "09:00", end: "17:00" }])}
             />
             <Label htmlFor={offId} className="text-xs font-normal text-muted-foreground">
-              Unavailable all day
+              Indisponible toute la journée
             </Label>
           </div>
         </div>
@@ -42,7 +42,7 @@ function OverrideRow({ override, onChange }: { override: Override; onChange: (ra
           type="button"
           variant="ghost"
           size="icon"
-          aria-label={`Remove override for ${day.label}`}
+          aria-label={`Supprimer l’exception du ${day.label}`}
           onClick={() => onChange(null)}
           className={ICON_BUTTON_CLASS}
         >
@@ -55,7 +55,7 @@ function OverrideRow({ override, onChange }: { override: Override; onChange: (ra
             <RangeRow
               key={i}
               range={range}
-              label={`${date} range ${i + 1}`}
+              label={`${date} : plage ${i + 1}`}
               onChange={(r) => onChange(ranges.map((x, j) => (j === i ? r : x)))}
               onRemove={() => onChange(ranges.filter((_, j) => j !== i))}
             />
@@ -68,7 +68,7 @@ function OverrideRow({ override, onChange }: { override: Override; onChange: (ra
               onClick={() => onChange([...ranges, next])}
             >
               <Plus aria-hidden />
-              Add hours
+              Ajouter des heures
             </Button>
           )}
         </div>
@@ -98,13 +98,13 @@ export function DateOverrides({
     <Card role="region" aria-labelledby="date-overrides" className="gap-0 py-0">
       <div className="flex items-center justify-between gap-3 px-5 pt-[18px] pb-2.5">
         <h2 id="date-overrides" className="text-base font-semibold">
-          Date overrides
+          Exceptions de date
         </h2>
-        <span className="text-xs text-muted-foreground">{upcoming > 0 ? `${upcoming} upcoming` : "None upcoming"}</span>
+        <span className="text-xs text-muted-foreground">{upcoming > 0 ? `${upcoming} à venir` : "Aucune à venir"}</span>
       </div>
       {overrides.length === 0 ? (
         <p className="px-5 py-2.5 text-[13px] text-muted-foreground">
-          Change your hours for specific dates, or mark a date as unavailable.
+          Modifiez vos horaires pour des dates précises, ou marquez une date comme indisponible.
         </p>
       ) : (
         <ul className="flex flex-col">
@@ -117,8 +117,8 @@ export function DateOverrides({
         <div className="flex gap-2">
           <DatePicker
             id="newOverride"
-            aria-label="Add an override for"
-            placeholder="Add an override"
+            aria-label="Ajouter une exception pour le"
+            placeholder="Ajouter une exception"
             value={newDate}
             onValueChange={setNewDate}
             weekStartsOn={weekStart}
@@ -134,11 +134,11 @@ export function DateOverrides({
                 setNewDate("");
               }}
             >
-              Add override
+              Ajouter l’exception
             </Button>
           )}
         </div>
-        {taken && <p className="text-xs text-muted-foreground">That date already has an override.</p>}
+        {taken && <p className="text-xs text-muted-foreground">Cette date a déjà une exception.</p>}
       </div>
     </Card>
   );

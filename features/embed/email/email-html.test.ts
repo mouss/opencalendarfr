@@ -119,8 +119,8 @@ describe("renderEmailEmbed", () => {
     expect(text).toContain("Saatler Europe/Istanbul");
   });
 
-  it("falls back to English for an invalid locale", () => {
-    expect(renderEmailEmbed({ ...base, locale: "not a locale!!" }).html).toContain("See all available times");
+  it("falls back to French for an invalid locale", () => {
+    expect(renderEmailEmbed({ ...base, locale: "not a locale!!" }).html).toContain("Voir tous les horaires disponibles");
   });
 
   it("escapes every piece of text: labels, titles and notes", () => {

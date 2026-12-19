@@ -47,7 +47,7 @@ export function useWeekSlots({ booking, duration, timeZone, weekStart }: Query):
       const slots = (data.slots ?? []).filter((s) => Number.isFinite(s.start)).map((s) => new Date(s.start).toISOString());
       setState({ status: "ready", slots });
     } catch {
-      if (id === seq.current) setState({ status: "error", slots: EMPTY, message: "Couldn't load available times. Please try again." });
+      if (id === seq.current) setState({ status: "error", slots: EMPTY, message: "Impossible de charger les horaires disponibles. Veuillez réessayer." });
     }
   }, [username, team, slug, duration, timeZone, weekStart]);
 

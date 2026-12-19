@@ -41,7 +41,7 @@ export function formatDuration(minutes: number, locale: string): string {
 }
 
 /** Readable zone label such as "Europe/Istanbul (GMT+3)". */
-export function timeZoneLabel(timeZone: string, at: number, locale = "en"): string {
+export function timeZoneLabel(timeZone: string, at: number, locale = "fr"): string {
   const name = new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: "shortOffset" })
     .formatToParts(at)
     .find((p) => p.type === "timeZoneName")?.value;

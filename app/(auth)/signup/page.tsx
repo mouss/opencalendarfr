@@ -9,7 +9,7 @@ import { effectiveSignupMode, isSignupOpen, visibleSocialProviders } from "@/fea
 import { getSession } from "@/lib/auth/session";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Sign up" };
+export const metadata: Metadata = { title: "Créer un compte" };
 
 export default async function SignupPage() {
   if (await getSession()) redirect("/dashboard");
@@ -21,17 +21,17 @@ export default async function SignupPage() {
       <Card>
         <CardHeader>
           <CardTitle>
-            <h1 className="text-xl font-semibold">Sign-ups are closed</h1>
+            <h1 className="text-xl font-semibold">Les inscriptions sont fermées</h1>
           </CardTitle>
           <CardDescription>
             {mode === "invite_only"
-              ? "This instance is invite-only. Ask an administrator for an invitation."
-              : "New accounts can't be created on this instance."}
+              ? "Cette instance fonctionne sur invitation. Demandez une invitation à un administrateur."
+              : "Il n’est pas possible de créer de nouveaux comptes sur cette instance."}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button asChild variant="link" className="px-0">
-            <Link href="/login">Go to sign in</Link>
+            <Link href="/login">Se connecter</Link>
           </Button>
         </CardContent>
       </Card>

@@ -41,12 +41,12 @@ const partner = (appOrigin: string, call: string) => `<!doctype html>
 <body style="margin:0"><header style="height:60px">Partner site</header><div id="cal"></div>
 <script src="${appOrigin}/embed.js"></script><script>${call}</script></body></html>`;
 
-const DAYS = 'section[aria-label="Choose a date"] [role=group] button:not([disabled])';
-const TIMES = 'section[aria-label="Choose a time"] li button';
+const DAYS = 'section[aria-label="Choisir une date"] [role=group] button:not([disabled])';
+const TIMES = 'section[aria-label="Choisir une heure"] li button';
 
 async function bookingFrame(page: Page): Promise<Frame> {
   const frame = await (await page.waitForSelector("iframe")).contentFrame();
-  await frame!.waitForSelector('section[aria-label="Choose a date"][aria-busy="false"]', { timeout: 20_000 });
+  await frame!.waitForSelector('section[aria-label="Choisir une date"][aria-busy="false"]', { timeout: 20_000 });
   return frame!;
 }
 
@@ -57,7 +57,7 @@ test("on a small phone the calendar fits and picking a day brings its times into
   const context = await browser.newContext({ ...devices["iPhone SE"], timezoneId: "UTC" });
   const phone = await context.newPage();
   await phone.goto(`/${calLink}`);
-  await expect(phone.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+  await expect(phone.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
   expect(await fits(phone)).toBe(true);
   // Time zone and clock format fold into one line on a phone.
   await expect(phone.getByRole("button", { name: /UTC · (12h|24h)/ })).toBeVisible();
@@ -98,7 +98,7 @@ test("an inline embed shrinks back when its content gets shorter", async ({ brow
   const withTimes = await height();
 
   // Another month clears the day: the times go away and the iframe shrinks back, leaving no gap.
-  await frame.getByRole("button", { name: "Next month" }).tap();
+  await frame.getByRole("button", { name: "Mois suivant" }).tap();
   await expect(frame.locator(TIMES)).toHaveCount(0);
   await expect.poll(height).toBeLessThan(withTimes);
   await expect.poll(async () => (await height()) - (await contentBottom())).toBeLessThanOrEqual(2);
@@ -112,9 +112,9 @@ test("on a phone the popup opens full screen with a reachable close button", asy
   await page.goto(hostOrigin);
   await bookingFrame(page);
   const viewport = page.viewportSize()!;
-  const box = (await page.getByRole("dialog", { name: "Book a meeting" }).boundingBox())!;
+  const box = (await page.getByRole("dialog", { name: "Réserver une réunion" }).boundingBox())!;
   expect([box.x, box.y, box.width, box.height].map(Math.round)).toEqual([0, 0, viewport.width, viewport.height]);
-  const close = page.getByRole("button", { name: "Close" });
+  const close = page.getByRole("button", { name: "Fermer" });
   await expect(close).toBeInViewport({ ratio: 1 });
   await close.tap();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -127,7 +127,7 @@ test("a desktop popup fits its content instead of leaving empty space below it",
   const page = await context.newPage();
   await page.goto(hostOrigin);
   const frame = await bookingFrame(page);
-  const dialog = page.getByRole("dialog", { name: "Book a meeting" });
+  const dialog = page.getByRole("dialog", { name: "Réserver une réunion" });
   const contentBottom = () => frame.evaluate(() => Math.ceil(document.querySelector("main")!.firstElementChild!.getBoundingClientRect().bottom));
   await expect.poll(async () => Math.round((await dialog.boundingBox())!.height) - (await contentBottom())).toBeLessThanOrEqual(2);
   expect(await fits(frame)).toBe(true);
@@ -138,19 +138,19 @@ test("on a phone the booking form is short and its button stays on screen", asyn
   const context = await browser.newContext({ ...devices["iPhone SE"], timezoneId: "UTC" });
   const phone = await context.newPage();
   await phone.goto(`/${calLink}`);
-  await expect(phone.locator('section[aria-label="Choose a date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+  await expect(phone.locator('section[aria-label="Choisir une date"]')).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
   await phone.locator(DAYS).first().tap();
   await phone.locator(TIMES).first().tap();
-  await expect(phone.getByLabel("Your name")).toBeVisible();
+  await expect(phone.getByLabel("Votre nom")).toBeVisible();
 
   // Optional fields are folded until asked for.
-  await expect(phone.getByLabel("Notes (optional)")).toHaveCount(0);
-  await expect(phone.getByLabel("Guests (optional)")).toHaveCount(0);
-  await phone.getByRole("button", { name: "Add a note" }).tap();
-  await expect(phone.getByLabel("Notes (optional)")).toBeVisible();
+  await expect(phone.getByLabel("Notes (facultatif)")).toHaveCount(0);
+  await expect(phone.getByLabel("Invités (facultatif)")).toHaveCount(0);
+  await phone.getByRole("button", { name: "Ajouter une note" }).tap();
+  await expect(phone.getByLabel("Notes (facultatif)")).toBeVisible();
 
   // The confirm button is on screen without scrolling, wherever the form is scrolled to.
   await phone.evaluate(() => window.scrollTo(0, 0));
-  await expect(phone.getByRole("button", { name: "Confirm booking" })).toBeInViewport({ ratio: 1 });
+  await expect(phone.getByRole("button", { name: "Confirmer la réservation" })).toBeInViewport({ ratio: 1 });
   await context.close();
 });

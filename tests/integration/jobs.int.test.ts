@@ -76,7 +76,7 @@ describe("email queue (NTF-001)", () => {
   it("delivers an enqueued email through the worker", async () => {
     await enqueueWith(boss, "emailSend", email({ to: "ada@example.com", template: "magic-link", props: { url: "https://x.test/m?token=1" } }));
     const delivered = await waitFor(() => sent.find((m) => m.to === "ada@example.com"));
-    expect(delivered.subject).toMatch(/sign in/i);
+    expect(delivered.subject).toMatch(/connexion/i);
     expect(delivered.from).toBe("OpenCalendar <no-reply@test.local>");
   });
 

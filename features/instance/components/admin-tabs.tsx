@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 
 const TABS = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/users", label: "Users" },
-  { href: "/admin/branding", label: "Branding" },
-  { href: "/admin/theme", label: "Theme" },
-  { href: "/admin/emails", label: "Emails" },
-  { href: "/admin/platform", label: "Platform" },
+  { href: "/admin", label: "Vue d’ensemble" },
+  { href: "/admin/users", label: "Utilisateurs" },
+  { href: "/admin/branding", label: "Image de marque" },
+  { href: "/admin/theme", label: "Thème" },
+  { href: "/admin/emails", label: "E-mails" },
+  { href: "/admin/platform", label: "Plateforme" },
 ] as const;
 
 /** Section navigation for the instance admin area. */

@@ -119,7 +119,7 @@ describe("round robin (TEAM-005/006/007)", () => {
 
     const first = await bookTeam(MON("10:00"));
     expect(first.booking.organizerId).toBe("dee"); // tie on load → higher priority
-    expect(first.booking.assignmentReason).toMatch(/higher priority/);
+    expect(first.booking.assignmentReason).toMatch(/priorité plus élevée/);
     const second = await bookTeam(MON("10:00"), 2);
     expect(second.booking.organizerId).toBe("cy"); // dee is busy now
     const third = await bookTeam(MON("11:00"), 3);
@@ -182,7 +182,7 @@ describe("collective (TEAM-004)", () => {
     expect(slots.some((s) => s.start === MON("11:00"))).toBe(true);
 
     const created = await bookTeam(MON("11:00"));
-    expect(created.booking.title).toBe("Intro between Acme and Booker 1");
+    expect(created.booking.title).toBe("Intro entre Acme et Booker 1");
     const hostRows = await db.select().from(bookingHost).where(eq(bookingHost.bookingId, created.booking.id));
     expect(hostRows.map((r) => r.userId).toSorted()).toEqual(["cy", "dee"]);
     const coHost = created.booking.organizerId === "cy" ? "dee" : "cy";
@@ -289,7 +289,7 @@ describe("removing a member (TEAM-002)", () => {
     expect(cancelled).toEqual([a.booking.id]);
     expect(reassigned).toEqual([c.booking.id]);
     const [moved] = await db.select().from(booking).where(eq(booking.id, c.booking.id));
-    expect(moved).toMatchObject({ organizerId: "dee", assignmentReason: expect.stringMatching(/^Reassigned after the previous host left/) });
+    expect(moved).toMatchObject({ organizerId: "dee", assignmentReason: expect.stringMatching(/^Réattribuée après le départ de l’hôte précédent de l’équipe/) });
     expect((await db.select().from(bookingHost).where(eq(bookingHost.bookingId, c.booking.id))).map((h) => h.userId)).toEqual(["dee"]);
     expect(await db.select().from(membership).where(eq(membership.userId, "cy"))).toEqual([]);
   });

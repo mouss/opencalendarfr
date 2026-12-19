@@ -32,38 +32,38 @@ describe("webhookHealth", () => {
 
 describe("timeAgo", () => {
   it("rounds down to minutes, hours and days", () => {
-    expect(timeAgo(now - 20_000, now)).toBe("just now");
-    expect(timeAgo(now + 5000, now)).toBe("just now");
-    expect(timeAgo(at(4).getTime(), now)).toBe("4 min ago");
-    expect(timeAgo(at(185).getTime(), now)).toBe("3 h ago");
-    expect(timeAgo(at(3 * 24 * 60).getTime(), now)).toBe("3 d ago");
+    expect(timeAgo(now - 20_000, now)).toBe("à l’instant");
+    expect(timeAgo(now + 5000, now)).toBe("à l’instant");
+    expect(timeAgo(at(4).getTime(), now)).toBe("il y a 4 min");
+    expect(timeAgo(at(185).getTime(), now)).toBe("il y a 3 h");
+    expect(timeAgo(at(3 * 24 * 60).getTime(), now)).toBe("il y a 3 j");
   });
 });
 
 describe("lastDeliveryText", () => {
   it("describes the latest delivery with its status code", () => {
-    expect(lastDeliveryText([ok(4)], now)).toBe("Last delivery 4 min ago · 200");
-    expect(lastDeliveryText([failed(10), ok(60)], now)).toBe("Last delivery failed 10 min ago · 500");
-    expect(lastDeliveryText([failed(1, null), ok(60)], now)).toBe("Last delivery failed 1 min ago");
+    expect(lastDeliveryText([ok(4)], now)).toBe("Dernier envoi il y a 4 min · 200");
+    expect(lastDeliveryText([failed(10), ok(60)], now)).toBe("Dernier envoi échoué il y a 10 min · 500");
+    expect(lastDeliveryText([failed(1, null), ok(60)], now)).toBe("Dernier envoi échoué il y a 1 min");
   });
 
   it("counts the failure streak", () => {
-    expect(lastDeliveryText([queued(0), retrying(1), failed(2), failed(3), ok(4)], now)).toBe("Last 3 deliveries failed · 502");
-    expect(lastDeliveryText([failed(1), failed(2)], now)).toBe("Last 2 deliveries failed · 500");
+    expect(lastDeliveryText([queued(0), retrying(1), failed(2), failed(3), ok(4)], now)).toBe("Les 3 derniers envois ont échoué · 502");
+    expect(lastDeliveryText([failed(1), failed(2)], now)).toBe("Les 2 derniers envois ont échoué · 500");
   });
 
   it("says when nothing was delivered yet", () => {
-    expect(lastDeliveryText([], now)).toBe("No deliveries yet");
-    expect(lastDeliveryText([queued(0)], now)).toBe("Delivery queued");
+    expect(lastDeliveryText([], now)).toBe("Aucun envoi pour le moment");
+    expect(lastDeliveryText([queued(0)], now)).toBe("Envoi en file d’attente");
   });
 });
 
 describe("responsePill", () => {
   it("labels status codes and missing responses", () => {
     expect(responsePill(ok(1))).toEqual({ label: "200 OK", tone: "success" });
-    expect(responsePill(failed(1))).toEqual({ label: "500 Error", tone: "danger" });
-    expect(responsePill(failed(1, null))).toEqual({ label: "No response", tone: "danger" });
-    expect(responsePill(queued(0))).toEqual({ label: "Pending", tone: "muted" });
+    expect(responsePill(failed(1))).toEqual({ label: "500 Erreur", tone: "danger" });
+    expect(responsePill(failed(1, null))).toEqual({ label: "Aucune réponse", tone: "danger" });
+    expect(responsePill(queued(0))).toEqual({ label: "En attente", tone: "muted" });
     expect(responsePill({ status: "success", attempts: 1, responseStatus: null })).toEqual({ label: "OK", tone: "success" });
   });
 });
@@ -71,10 +71,10 @@ describe("responsePill", () => {
 describe("attemptText", () => {
   it("shows attempts and the retry state", () => {
     expect(attemptText(ok(1), 11)).toBe("1");
-    expect(attemptText(retrying(1), 11)).toBe("2 of 11 · retrying");
-    expect(attemptText(failed(1), 11)).toBe("11 of 11 · gave up");
-    expect(attemptText({ status: "failed", attempts: 1, error: "blocked" }, 11)).toBe("1 · not retried");
-    expect(attemptText(queued(0), 11)).toBe("Queued");
+    expect(attemptText(retrying(1), 11)).toBe("2 sur 11 · nouvel essai en cours");
+    expect(attemptText(failed(1), 11)).toBe("11 sur 11 · abandonné");
+    expect(attemptText({ status: "failed", attempts: 1, error: "blocked" }, 11)).toBe("1 · non réessayé");
+    expect(attemptText(queued(0), 11)).toBe("En file d’attente");
   });
 });
 
@@ -96,7 +96,7 @@ describe("deliveryWhen / deliveryRow", () => {
 
   it("shows the time today, 'Yesterday' and a short date before", () => {
     expect(deliveryWhen(Date.parse("2026-09-30T08:05:00Z"), now, prefs)).toBe("10:05");
-    expect(deliveryWhen(Date.parse("2026-09-29T08:05:00Z"), now, prefs)).toBe("Yesterday 10:05");
+    expect(deliveryWhen(Date.parse("2026-09-29T08:05:00Z"), now, prefs)).toBe("Hier 10:05");
     expect(deliveryWhen(Date.parse("2026-09-27T14:15:00Z"), now, prefs)).toBe("27 Sept 16:15");
   });
 
@@ -108,9 +108,9 @@ describe("deliveryWhen / deliveryRow", () => {
       whenIso: "2026-09-30T12:00:00.000Z",
       trigger: "BOOKING_CREATED",
       endpoint: "crm.acme.dev",
-      response: { label: "500 Error", tone: "danger" },
+      response: { label: "500 Erreur", tone: "danger" },
       duration: "1,204 ms",
-      attempt: "11 of 11 · gave up",
+      attempt: "11 sur 11 · abandonné",
       failed: true,
       retryable: true,
     });
@@ -118,6 +118,6 @@ describe("deliveryWhen / deliveryRow", () => {
 
   it("marks retrying deliveries failed but not retryable, and shows missing latency", () => {
     const row = deliveryRow({ ...retrying(1), id: "d2", url: "https://x.dev", trigger: "PING", latencyMs: null }, { now, prefs, maxAttempts: 11 });
-    expect(row).toMatchObject({ failed: true, retryable: false, duration: "—", attempt: "2 of 11 · retrying" });
+    expect(row).toMatchObject({ failed: true, retryable: false, duration: "—", attempt: "2 sur 11 · nouvel essai en cours" });
   });
 });

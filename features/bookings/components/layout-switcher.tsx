@@ -7,9 +7,9 @@ import { BOOKING_LAYOUTS, type BookingLayout } from "@/features/embed/target";
 import { parseLayout } from "@/lib/embed/booking-link";
 
 const OPTIONS: Record<BookingLayout, { label: string; Icon: typeof CalendarDays }> = {
-  month: { label: "Month", Icon: CalendarDays },
-  week: { label: "Week", Icon: CalendarRange },
-  column: { label: "Column", Icon: Rows3 },
+  month: { label: "Mois", Icon: CalendarDays },
+  week: { label: "Semaine", Icon: CalendarRange },
+  column: { label: "Colonne", Icon: Rows3 },
 };
 
 /** Month / Week / Column switcher in the booking widget (hidden on phones, which get Column). */
@@ -20,7 +20,7 @@ export function LayoutSwitcher({ value, onChange }: { value: BookingLayout; onCh
       variant="outline"
       size="sm"
       spacing={0}
-      aria-label="Layout"
+      aria-label="Disposition"
       value={value}
       onValueChange={(v) => {
         const layout = parseLayout(v);

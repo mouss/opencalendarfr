@@ -11,7 +11,7 @@ async function load(params: PageProps<"/team/[team]/[slug]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/team/[team]/[slug]">): Promise<Metadata> {
   const target = await load(params);
-  return { title: target ? `${target.eventType.title} · ${target.displayName}` : "Not found", referrer: "no-referrer" };
+  return { title: target ? `${target.eventType.title} · ${target.displayName}` : "Introuvable", referrer: "no-referrer" };
 }
 
 /** A team's collective or round-robin booking page (TEAM-001/004/005). */

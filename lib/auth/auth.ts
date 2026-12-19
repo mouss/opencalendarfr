@@ -40,8 +40,8 @@ const forwardedFor = (headers?: Headers): string | null =>
   headers?.get("x-forwarded-for")?.split(",").at(-1)?.trim() || null;
 
 const SIGNUP_MESSAGES = {
-  SIGNUP_DISABLED: "Sign-ups are disabled on this instance.",
-  INVITE_REQUIRED: "This instance is invite-only.",
+  SIGNUP_DISABLED: "Les inscriptions sont désactivées sur cette instance.",
+  INVITE_REQUIRED: "Cette instance fonctionne sur invitation.",
 } as const;
 
 const signupRejected = (reason: keyof typeof SIGNUP_MESSAGES) =>
@@ -109,7 +109,7 @@ export function createAuth({ db, env, sendEmail }: AuthDeps) {
       additionalFields: {
         username: { type: "string", required: false, input: false },
         timeZone: { type: "string", required: false, defaultValue: "UTC", input: false },
-        locale: { type: "string", required: false, defaultValue: "en", input: false },
+        locale: { type: "string", required: false, defaultValue: "fr", input: false },
         weekStart: { type: "number", required: false, defaultValue: 1, input: false },
         timeFormat: { type: "number", required: false, defaultValue: 24, input: false },
         role: { type: "string", required: false, defaultValue: "user", input: false },
@@ -173,7 +173,7 @@ export function createAuth({ db, env, sendEmail }: AuthDeps) {
               .from(schema.user)
               .where(eq(schema.user.id, session.userId));
             if (row?.disabledAt) {
-              throw new APIError("FORBIDDEN", { message: "This account has been disabled.", code: "ACCOUNT_DISABLED" });
+              throw new APIError("FORBIDDEN", { message: "Ce compte a été désactivé.", code: "ACCOUNT_DISABLED" });
             }
           },
         },
@@ -193,14 +193,14 @@ export function createAuth({ db, env, sendEmail }: AuthDeps) {
           const lock = await reserveSignInAttempt(db, email, forwardedFor(ctx.request?.headers));
           if (lock.locked) {
             throw new APIError("TOO_MANY_REQUESTS", {
-              message: "Too many failed sign-in attempts. Try again later or use a sign-in link.",
+              message: "Trop de tentatives de connexion échouées. Réessayez plus tard ou utilisez un lien de connexion.",
               code: "ACCOUNT_LOCKED",
             });
           }
         }
         const limit = ACCOUNT_LIMITED[ctx.path];
         if (limit && (await hitAccountLimit(db, { key: `acct:${ctx.path}:${email}`, ...limit }))) {
-          throw new APIError("TOO_MANY_REQUESTS", { message: "Too many requests for this account. Try again later." });
+          throw new APIError("TOO_MANY_REQUESTS", { message: "Trop de demandes pour ce compte. Réessayez plus tard." });
         }
       }),
       after: createAuthMiddleware(async (ctx) => {

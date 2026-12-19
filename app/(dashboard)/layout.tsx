@@ -90,11 +90,11 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           {brokenCalendars && (
             <Alert variant="destructive" className="max-w-3xl border-destructive/40 bg-destructive/10">
               <AlertDescription>
-                A calendar connection needs attention.{" "}
+                Une connexion de calendrier nécessite votre attention.{" "}
                 <Link href="/settings/calendars" className="font-medium">
-                  Reconnect it
+                  Reconnectez-la
                 </Link>{" "}
-                so your availability stays accurate.
+                pour que vos disponibilités restent exactes.
               </AlertDescription>
             </Alert>
           )}

@@ -53,7 +53,7 @@ function AvatarStack({ names }: { names: string[] }) {
           </span>
         ))}
       </div>
-      <span className="text-[13px] text-muted-foreground">{plural(names.length, "member")}</span>
+      <span className="text-[13px] text-muted-foreground">{plural(names.length, "membre")}</span>
     </div>
   );
 }
@@ -72,22 +72,22 @@ export function TeamCardView({ team }: { team: TeamCard }) {
       </div>
       <AvatarStack names={team.memberNames} />
       <dl className="grid grid-cols-3 gap-2">
-        <Stat label="Event types" value={team.eventTypes} />
-        <Stat label="This week" value={team.weekBookings} />
+        <Stat label="Types d’événements" value={team.eventTypes} />
+        <Stat label="Cette semaine" value={team.weekBookings} />
         <Stat
           label="Webhooks"
-          value={team.webhooks ?? <span aria-label="Visible to admins">–</span>}
+          value={team.webhooks ?? <span aria-label="Visible par les administrateurs">–</span>}
         />
       </dl>
       <div className="mt-auto flex gap-2">
         <Button asChild variant="outline" className={`${SMALL_BUTTON_CLASS} flex-1 bg-card`}>
-          <Link href={`/teams/${team.id}`} aria-label={`Open team ${team.name}`}>
-            Open team
+          <Link href={`/teams/${team.id}`} aria-label={`Ouvrir l’équipe ${team.name}`}>
+            Ouvrir l’équipe
           </Link>
         </Button>
         <Button asChild variant="ghost" className={`${SMALL_BUTTON_CLASS} px-3 text-muted-foreground`}>
-          <Link href={`/teams/${team.id}/availability`} aria-label={`Availability for ${team.name}`}>
-            Availability
+          <Link href={`/teams/${team.id}/availability`} aria-label={`Disponibilités de ${team.name}`}>
+            Disponibilités
           </Link>
         </Button>
       </div>

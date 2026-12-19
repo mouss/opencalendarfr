@@ -14,11 +14,11 @@ export function EventTypeList({ heading, logoUrl, basePath, eventTypes }: Props)
         {/* eslint-disable-next-line @next/next/no-img-element -- external logo URL, no optimizer config */}
         {logoUrl && <img src={logoUrl} alt="" className="h-12 w-12 rounded-full object-cover" referrerPolicy="no-referrer" />}
         <h1 className="text-2xl font-semibold">{heading}</h1>
-        <p className="text-sm text-muted-foreground">Pick a meeting type to see available times.</p>
+        <p className="text-sm text-muted-foreground">Choisissez un type de réunion pour voir les horaires disponibles.</p>
       </header>
       {eventTypes.length === 0 ? (
         <Card>
-          <CardContent className="text-center text-muted-foreground">No meetings are available to book right now.</CardContent>
+          <CardContent className="text-center text-muted-foreground">Aucune réunion n’est disponible à la réservation pour le moment.</CardContent>
         </Card>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -30,7 +30,7 @@ export function EventTypeList({ heading, logoUrl, basePath, eventTypes }: Props)
                     <CardTitle>
                       <h2>{et.title}</h2>
                     </CardTitle>
-                    <CardDescription>{durationsOf(et).map((d) => formatDuration(d, "en")).join(" / ")}</CardDescription>
+                    <CardDescription>{durationsOf(et).map((d) => formatDuration(d, "fr")).join(" / ")}</CardDescription>
                   </CardHeader>
                   {et.description && (
                     <CardContent>

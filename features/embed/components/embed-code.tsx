@@ -4,12 +4,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CopyButton } from "@/features/dashboard/components/copy-button";
 import { SNIPPET_FORMATS, type SnippetFormat } from "../snippets";
 
-const FORMAT_LABELS: Record<SnippetFormat, string> = { html: "HTML", iframe: "iframe", link: "Link" };
+const FORMAT_LABELS: Record<SnippetFormat, string> = { html: "HTML", iframe: "iframe", link: "Lien" };
 
 const FORMAT_HINTS: Record<SnippetFormat, string> = {
-  html: "Paste this where the booking page should appear. It loads the OpenCalendar script.",
-  iframe: "A plain iframe for sites that don't allow scripts. Its height doesn't follow the page.",
-  link: "A direct link for platforms that allow neither scripts nor iframes.",
+  html: "Collez ce code à l’endroit où la page de réservation doit apparaître. Il charge le script OpenCalendar.",
+  iframe: "Une iframe simple pour les sites qui n’autorisent pas les scripts. Sa hauteur ne s’adapte pas à la page.",
+  link: "Un lien direct pour les plateformes qui n’autorisent ni scripts ni iframes.",
 };
 
 /** The generated code, a format switch (HTML · iframe · Link) when `onFormat` is given, and "Copy code". */
@@ -34,7 +34,7 @@ export function EmbedCode({
             variant="outline"
             size="sm"
             spacing={0}
-            aria-label="Code format"
+            aria-label="Format du code"
             value={format}
             onValueChange={(v) => v && onFormat(v as SnippetFormat)}
           >
@@ -49,11 +49,11 @@ export function EmbedCode({
         )}
         <CopyButton
           value={code}
-          copiedMessage="Embed code copied to clipboard"
+          copiedMessage="Code d’intégration copié dans le presse-papiers"
           disabled={!code}
           className="h-10 rounded-md px-3.5 text-sm md:h-9"
         >
-          Copy code
+          Copier le code
         </CopyButton>
       </div>
       {onFormat && <p className="text-xs text-muted-foreground">{FORMAT_HINTS[format]}</p>}
@@ -64,7 +64,7 @@ export function EmbedCode({
       ) : (
         <pre
           tabIndex={0}
-          aria-label="Embed code"
+          aria-label="Code d’intégration"
           className="max-h-52 overflow-auto rounded-md bg-muted p-3 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap text-foreground"
         >
           <code>{code}</code>

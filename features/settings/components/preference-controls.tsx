@@ -37,7 +37,7 @@ export function TimeFormatField({ defaultValue, onValueChange, invalid }: TimeFo
   return (
     <div className="flex flex-col gap-1.5">
       <span id="timeFormat-label" className="text-[13px] font-medium">
-        Time format
+        Format de l’heure
       </span>
       <RadioGroupPrimitive.Root
         // Keyed on the saved value: see SelectField in profile-form.tsx.
@@ -50,10 +50,10 @@ export function TimeFormatField({ defaultValue, onValueChange, invalid }: TimeFo
         className="grid grid-cols-2 gap-1 rounded-[10px] bg-muted p-[3px]"
       >
         <RadioGroupPrimitive.Item value="12" className={segmentClass}>
-          12-hour <span className="text-muted-foreground">2:30 PM</span>
+          12 heures <span className="text-muted-foreground">2:30</span>
         </RadioGroupPrimitive.Item>
         <RadioGroupPrimitive.Item value="24" className={segmentClass}>
-          24-hour <span className="text-muted-foreground">14:30</span>
+          24 heures <span className="text-muted-foreground">14:30</span>
         </RadioGroupPrimitive.Item>
       </RadioGroupPrimitive.Root>
     </div>
@@ -97,9 +97,9 @@ function PlainPreview({ dark }: { dark?: boolean }) {
 }
 
 const THEME_TILES = [
-  { value: "system", label: "System", preview: <SystemPreview /> },
-  { value: "light", label: "Light", preview: <PlainPreview /> },
-  { value: "dark", label: "Dark", preview: <PlainPreview dark /> },
+  { value: "system", label: "Système", preview: <SystemPreview /> },
+  { value: "light", label: "Clair", preview: <PlainPreview /> },
+  { value: "dark", label: "Sombre", preview: <PlainPreview dark /> },
 ] as const;
 
 /** System / Light / Dark tiles with mini previews (a radio group submitting `theme`). */
@@ -110,7 +110,7 @@ export function ThemeTiles({ defaultValue, onValueChange }: { defaultValue: stri
       name="theme"
       defaultValue={defaultValue}
       onValueChange={onValueChange}
-      aria-label="Theme"
+      aria-label="Thème"
       className="grid grid-cols-3 gap-2 px-3 py-3 sm:gap-4 md:px-6 md:py-5"
     >
       {THEME_TILES.map((tile) => (

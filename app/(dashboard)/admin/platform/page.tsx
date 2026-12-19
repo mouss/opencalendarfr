@@ -6,7 +6,7 @@ import { loadInstanceSettings } from "@/features/instance/server/service";
 import { listTimeZones } from "@/features/settings/schemas";
 import { getEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Platform" };
+export const metadata: Metadata = { title: "Plateforme" };
 
 export default async function PlatformPage() {
   const env = getEnv();

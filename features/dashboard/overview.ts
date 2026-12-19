@@ -23,9 +23,9 @@ export type OverviewBooking = {
 
 export function greeting(now: number, timeZone: string): string {
   const { hour } = localParts(now, timeZone);
-  if (hour >= 5 && hour < 12) return "Good morning";
-  if (hour >= 12 && hour < 18) return "Good afternoon";
-  return "Good evening";
+  if (hour >= 5 && hour < 12) return "Bonjour";
+  if (hour >= 12 && hour < 18) return "Bon après-midi";
+  return "Bonsoir";
 }
 
 function hoursAndMinutes(minutes: number, hourUnit: string): string {
@@ -37,8 +37,8 @@ function hoursAndMinutes(minutes: number, hourUnit: string): string {
 
 /** "In 25 min", "In 1 h 35 min", or "Now" once it has started. */
 export function relativeStart(startAt: number, now: number): string {
-  if (startAt <= now) return "Now";
-  return `In ${hoursAndMinutes(Math.max(1, Math.round((startAt - now) / MINUTE)), "h")}`;
+  if (startAt <= now) return "Maintenant";
+  return `Dans ${hoursAndMinutes(Math.max(1, Math.round((startAt - now) / MINUTE)), "h")}`;
 }
 
 /** Total booked time: "2 h 15 min". */
@@ -61,19 +61,19 @@ export function dayGroups(bookings: readonly OverviewBooking[], now: number, tim
     .filter((group) => group.bookings.length > 0);
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
 /** The sentence under the greeting, e.g. "You have 3 meetings today. The next one starts in 25 minutes." */
 export function todaySummary(today: readonly OverviewBooking[], now: number): string {
-  if (today.length === 0) return "No meetings today.";
-  const intro = `You have ${plural(today.length, "meeting")} today.`;
-  const pronoun = today.length === 1 ? "It" : "The next one";
-  if (today.some((b) => b.startAt <= now && b.endAt > now)) return `${intro} ${today.length === 1 ? "It is" : "One is"} happening now.`;
+  if (today.length === 0) return "Aucune réunion aujourd’hui.";
+  const intro = `Vous avez ${plural(today.length, "réunion")} aujourd’hui.`;
+  const pronoun = today.length === 1 ? "Elle" : "La suivante";
+  if (today.some((b) => b.startAt <= now && b.endAt > now)) return `${intro} ${today.length === 1 ? "Elle est" : "L’une d’elles est"} en cours.`;
   const next = today.find((b) => b.startAt > now);
-  if (!next) return `${intro} That's all for today.`;
+  if (!next) return `${intro} C’est tout pour aujourd’hui.`;
   const minutes = Math.max(1, Math.round((next.startAt - now) / MINUTE));
-  const wait = minutes < 60 ? plural(minutes, "minute") : plural(Math.round(minutes / 60), "hour");
-  return `${intro} ${pronoun} starts in ${wait}.`;
+  const wait = minutes < 60 ? plural(minutes, "minute") : plural(Math.round(minutes / 60), "heure");
+  return `${intro} ${pronoun} commence dans ${wait}.`;
 }
 
 /** This week (from the host's first weekday, local midnight) and where last week started. */
@@ -89,9 +89,9 @@ export function weekWindow(now: number, timeZone: string, weekStart: number): { 
 
 export function weekDelta(thisWeek: number, lastWeek: number): { text: string; tone: "up" | "down" | "flat" } {
   const diff = thisWeek - lastWeek;
-  if (diff > 0) return { text: `${diff} more than last week`, tone: "up" };
-  if (diff < 0) return { text: `${-diff} fewer than last week`, tone: "down" };
-  return { text: "Same as last week", tone: "flat" };
+  if (diff > 0) return { text: `${diff} de plus que la semaine dernière`, tone: "up" };
+  if (diff < 0) return { text: `${-diff} de moins que la semaine dernière`, tone: "down" };
+  return { text: "Comme la semaine dernière", tone: "flat" };
 }
 
 export type LocationIcon = "video" | "phone" | "pin";
@@ -101,13 +101,13 @@ export function locationSummary(kind: OverviewBooking["locationKind"], value: st
     case "phone":
     case "phone_host":
     case "phone_attendee":
-      return { icon: "phone", label: value ? `Phone call · ${value}` : "Phone call" };
+      return { icon: "phone", label: value ? `Appel téléphonique · ${value}` : "Appel téléphonique" };
     case "in_person":
-      return { icon: "pin", label: value ? `In person · ${value}` : "In person" };
+      return { icon: "pin", label: value ? `En personne · ${value}` : "En personne" };
     case "link":
-      return { icon: "video", label: "Meeting link" };
+      return { icon: "video", label: "Lien de la réunion" };
     case null:
-      return { icon: "video", label: "No location" };
+      return { icon: "video", label: "Aucun lieu" };
     default:
       return { icon: "video", label: LOCATION_LABELS[kind] };
   }
@@ -126,7 +126,7 @@ export function meetingJoinUrl(value: string | null): string | null {
 
 type Rule = { weekday: number; start: string; end: string };
 
-const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEKDAY_NAMES = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
 
 export function weekdayChips(rules: readonly Rule[], weekStart: number): { weekday: number; letter: string; name: string; on: boolean }[] {
   return Array.from({ length: 7 }, (_, i) => {
@@ -141,7 +141,7 @@ export function hoursSummary(rules: readonly Rule[]): string | null {
   if (rules.length === 0) return null;
   const days = new Set(rules.map((r) => r.weekday));
   const ranges = new Set(rules.map((r) => `${r.start} – ${r.end}`));
-  return days.size === rules.length && ranges.size === 1 ? [...ranges][0] : "Hours vary by day";
+  return days.size === rules.length && ranges.size === 1 ? [...ranges][0] : "Horaires variables selon les jours";
 }
 
 export function nextOverride(
@@ -158,7 +158,7 @@ export function nextOverride(
 /** "Mon – Fri" for a run of working days (in week order), else "Mon, Wed, Fri". */
 export function workingDaysLabel(rules: readonly Rule[], weekStart: number): string {
   const on = weekdayChips(rules, weekStart).filter((d) => d.on);
-  if (on.length === 0) return "No working days";
+  if (on.length === 0) return "Aucun jour de travail";
   const short = (d: { name: string }) => d.name.slice(0, 3);
   const first = on[0];
   const last = on[on.length - 1];
@@ -167,8 +167,8 @@ export function workingDaysLabel(rules: readonly Rule[], weekStart: number): str
   return isRun ? `${short(first)} – ${short(last)}` : on.map(short).join(", ");
 }
 
-const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five"];
+const NUMBER_WORDS = ["Zéro", "Un", "Deux", "Trois", "Quatre", "Cinq"];
 
 export function stepsLeftText(left: number): string {
-  return `${NUMBER_WORDS[left] ?? left} more step${left === 1 ? "" : "s"} and your booking page is ready to share.`;
+  return `${NUMBER_WORDS[left] ?? left} étape${left > 1 ? "s" : ""} restante${left > 1 ? "s" : ""} et votre page de réservation est prête à être partagée.`;
 }

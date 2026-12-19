@@ -6,17 +6,17 @@ export const WORKFLOW_RECIPIENTS = ["host", "attendees", "address"] as const;
 export type WorkflowRecipient = (typeof WORKFLOW_RECIPIENTS)[number];
 
 export const TRIGGER_LABELS: Record<WorkflowTrigger, string> = {
-  booking_created: "When a booking is confirmed",
-  booking_cancelled: "When a booking is cancelled",
-  booking_rescheduled: "When a booking is rescheduled",
-  before_start: "Before the event starts",
-  after_end: "After the event ends",
+  booking_created: "Quand une réservation est confirmée",
+  booking_cancelled: "Quand une réservation est annulée",
+  booking_rescheduled: "Quand une réservation est reprogrammée",
+  before_start: "Avant le début de l’événement",
+  after_end: "Après la fin de l’événement",
 };
 
 export const RECIPIENT_LABELS: Record<WorkflowRecipient, string> = {
-  host: "Me (the host)",
-  attendees: "Attendees",
-  address: "A fixed email address",
+  host: "Moi (l’hôte)",
+  attendees: "Participants",
+  address: "Une adresse e-mail fixe",
 };
 
 export const isTimed = (trigger: WorkflowTrigger) => trigger === "before_start" || trigger === "after_end";
@@ -40,18 +40,18 @@ export const TEMPLATE_VARIABLES = [
 
 export const workflowFormSchema = z
   .object({
-    name: z.string().trim().min(1, "Name is required").max(100),
+    name: z.string().trim().min(1, "Le nom est obligatoire").max(100),
     trigger: z.enum(WORKFLOW_TRIGGERS),
     offsetMinutes: z.number().int().min(0).max(43_200),
     recipient: z.enum(WORKFLOW_RECIPIENTS),
-    address: z.string().trim().toLowerCase().email("Enter a valid email").nullable(),
-    subject: z.string().trim().min(1, "Subject is required").max(200),
-    body: z.string().trim().min(1, "Message is required").max(5000),
+    address: z.string().trim().toLowerCase().email("Saisissez une adresse e-mail valide").nullable(),
+    subject: z.string().trim().min(1, "L’objet est obligatoire").max(200),
+    body: z.string().trim().min(1, "Le message est obligatoire").max(5000),
     enabled: z.boolean(),
   })
   .superRefine((v, ctx) => {
-    if (v.recipient === "address" && !v.address) ctx.addIssue({ code: "custom", path: ["address"], message: "Enter the email address" });
-    if (isTimed(v.trigger) && v.offsetMinutes < 1) ctx.addIssue({ code: "custom", path: ["offsetMinutes"], message: "Enter how long before/after" });
+    if (v.recipient === "address" && !v.address) ctx.addIssue({ code: "custom", path: ["address"], message: "Saisissez l’adresse e-mail" });
+    if (isTimed(v.trigger) && v.offsetMinutes < 1) ctx.addIssue({ code: "custom", path: ["offsetMinutes"], message: "Saisissez le délai avant ou après" });
   })
   .transform((v) => ({
     ...v,
@@ -63,12 +63,12 @@ export type WorkflowForm = z.infer<typeof workflowFormSchema>;
 export type WorkflowFormInput = z.input<typeof workflowFormSchema>;
 
 export const DEFAULT_REMINDER: WorkflowForm = {
-  name: "24-hour reminder",
+  name: "Rappel 24 h",
   trigger: "before_start",
   offsetMinutes: 24 * 60,
   recipient: "attendees",
   address: null,
-  subject: "Reminder: {event_name} on {date}",
-  body: "Hi {attendee_name},\n\nThis is a reminder of {event_name} with {host_name} on {date} at {time} ({timezone}).\n\nLocation: {location}\nDetails: {booking_url}",
+  subject: "Rappel : {event_name} le {date}",
+  body: "Bonjour {attendee_name},\n\nCeci est un rappel pour {event_name} avec {host_name} le {date} à {time} ({timezone}).\n\nLieu : {location}\nDétails : {booking_url}",
   enabled: true,
 };

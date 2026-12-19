@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata: Metadata = { title: "Check your email" };
+export const metadata: Metadata = { title: "Vérifiez votre e-mail" };
 
 export default async function CheckEmailPage({ searchParams }: PageProps<"/check-email">) {
   const { email } = await searchParams;
@@ -11,16 +11,16 @@ export default async function CheckEmailPage({ searchParams }: PageProps<"/check
     <Card>
       <CardHeader>
         <CardTitle>
-          <h1 className="text-xl font-semibold">Check your email</h1>
+          <h1 className="text-xl font-semibold">Vérifiez votre e-mail</h1>
         </CardTitle>
         <CardDescription>
-          We sent a verification link{typeof email === "string" ? <> to <strong className="text-foreground">{email}</strong></> : null}.
-          Click it to activate your account. The link expires in 24 hours.
+          Nous avons envoyé un lien de vérification{typeof email === "string" ? <> à <strong className="text-foreground">{email}</strong></> : null}.
+          Cliquez dessus pour activer votre compte. Le lien expire dans 24 heures.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Button asChild variant="link" className="px-0">
-          <Link href="/login">Back to sign in</Link>
+          <Link href="/login">Retour à la connexion</Link>
         </Button>
       </CardContent>
     </Card>

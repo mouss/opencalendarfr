@@ -9,7 +9,7 @@ export type SwitcherSchedule = { id: string; name: string; isDefault: boolean; l
 export function DefaultPill() {
   return (
     <Badge variant="muted" className="h-auto rounded-full px-2 py-px text-[11px] font-medium">
-      Default
+      Par défaut
     </Badge>
   );
 }
@@ -23,7 +23,7 @@ export function ScheduleSwitcher({
   activeId: string;
 }) {
   return (
-    <nav aria-label="Schedules">
+    <nav aria-label="Plannings">
       <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {schedules.map((s) => {
           const active = s.id === activeId;
@@ -63,8 +63,8 @@ export function TroubleshooterCard() {
           <Search className="size-[18px]" aria-hidden />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-sm font-semibold">Why isn’t a time offered?</span>
-          <span className="text-xs text-muted-foreground">The troubleshooter explains every slot of a day.</span>
+          <span className="text-sm font-semibold">Pourquoi aucun créneau n’est proposé ?</span>
+          <span className="text-xs text-muted-foreground">Le diagnostic explique chaque créneau d’une journée.</span>
         </span>
         <span aria-hidden className="text-muted-foreground">
           →

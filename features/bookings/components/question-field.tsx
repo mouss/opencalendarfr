@@ -18,7 +18,7 @@ const NONE = "__none";
 /** One booking question (EVT-009), rendered by type with an accessible label. */
 export function QuestionField({ question: q, value, error, onChange }: Props) {
   const id = `q-${q.key}`;
-  const label = `${q.label}${q.required ? "" : " (optional)"}`;
+  const label = `${q.label}${q.required ? "" : " (facultatif)"}`;
   const str = typeof value === "string" || typeof value === "number" ? String(value) : "";
   const list = Array.isArray(value) ? value : [];
 
@@ -107,10 +107,10 @@ export function QuestionField({ question: q, value, error, onChange }: Props) {
       ) : q.type === "select" ? (
         <Select required={q.required} value={str} onValueChange={(v) => onChange(v === NONE ? undefined : v)}>
           <SelectTrigger id={id} className="w-full" aria-invalid={error ? true : undefined} aria-describedby={describedBy}>
-            <SelectValue placeholder={q.placeholder ?? "Choose…"} />
+            <SelectValue placeholder={q.placeholder ?? "Choisir…"} />
           </SelectTrigger>
           <SelectContent>
-            {!q.required && <SelectItem value={NONE}>{q.placeholder ?? "Choose…"}</SelectItem>}
+            {!q.required && <SelectItem value={NONE}>{q.placeholder ?? "Choisir…"}</SelectItem>}
             {q.options.map((o) => (
               <SelectItem key={o} value={o}>
                 {o}

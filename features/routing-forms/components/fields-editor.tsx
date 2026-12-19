@@ -52,9 +52,10 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
         Questions
       </h2>
       <p className="text-sm text-muted-foreground">
-        What visitors are asked. Answers can be prefilled with URL parameters named after the identifier (e.g.{" "}
-        <code>?company=ACME</code>). Answers whose identifier matches a booking question of the target event type
-        prefill the booking form.
+        Ce que les visiteurs doivent remplir. Les réponses peuvent être préremplies avec des paramètres d’URL nommés
+        d’après l’identifiant (par ex.{" "}
+        <code>?company=ACME</code>). Les réponses dont l’identifiant correspond à une question de réservation du type
+        d’événement cible préremplissent le formulaire de réservation.
       </p>
       {errors.fields && (
         <Alert variant="destructive">
@@ -71,7 +72,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Move "${f.label || "question"}" up`}
+                  aria-label={`Déplacer « ${f.label || "question"} » vers le haut`}
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
@@ -81,7 +82,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Move "${f.label || "question"}" down`}
+                  aria-label={`Déplacer « ${f.label || "question"} » vers le bas`}
                   disabled={i === fields.length - 1}
                   onClick={() => move(i, 1)}
                 >
@@ -91,7 +92,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Remove "${f.label || "question"}"`}
+                  aria-label={`Supprimer « ${f.label || "question"} »`}
                   onClick={() => onChange(fields.filter((_, j) => j !== i))}
                 >
                   <Trash2 className="size-4" aria-hidden />
@@ -108,10 +109,10 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
                 />
               </FormField>
               <FormField
-                label="Identifier"
+                label="Identifiant"
                 htmlFor={`f-key-${i}`}
                 error={errors[`fields.${i}.key`]}
-                hint="Lowercase letters, digits and underscores."
+                hint="Lettres minuscules, chiffres et tirets bas."
               >
                 <Input
                   id={`f-key-${i}`}
@@ -122,7 +123,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
               </FormField>
               {FIELD_HAS_OPTIONS.has(f.type) && (
                 <FormField
-                  label="Options (one per line)"
+                  label="Options (une par ligne)"
                   htmlFor={`f-options-${i}`}
                   error={errors[`fields.${i}.options`]}
                   className="sm:col-span-2"
@@ -150,7 +151,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
                 onCheckedChange={(v) => update(i, { required: v === true })}
               />
               <FieldLabel htmlFor={`f-required-${i}`} className="font-normal">
-                Required
+                Obligatoire
               </FieldLabel>
             </Field>
           </li>
@@ -158,7 +159,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
       </ol>
       {fields.length < MAX_FIELDS && (
         <div className="flex items-end gap-2">
-          <FormField label="Add a question" htmlFor="newFieldType" className="w-auto">
+          <FormField label="Ajouter une question" htmlFor="newFieldType" className="w-auto">
             <Select value={newType} onValueChange={(v) => setNewType(v as RoutingFieldType)}>
               <SelectTrigger id="newFieldType" className="w-64">
                 <SelectValue />
@@ -188,7 +189,7 @@ export function FieldsEditor({ fields, onChange, errors }: Props) {
               ])
             }
           >
-            Add question
+            Ajouter la question
           </Button>
         </div>
       )}

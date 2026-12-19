@@ -131,7 +131,7 @@ describe("Google Calendar adapter (INT-002, INT-008)", () => {
       [`POST ${G}/calendars/`]: () => json({ error: "duplicate" }, 409),
       [`GET ${G}/calendars/`]: () => json({ items: [] }),
     });
-    await expect(googleCalendar.createEvent!(ctx(api.fetch), "c", event)).rejects.toThrow(/already exists/);
+    await expect(googleCalendar.createEvent!(ctx(api.fetch), "c", event)).rejects.toThrow(/existe déjà/);
   });
 
   it("updates, deletes (tolerating 404/410) and maps 401 to an auth error", async () => {

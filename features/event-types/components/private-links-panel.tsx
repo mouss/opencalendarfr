@@ -12,7 +12,7 @@ import { createPrivateLinkAction, deletePrivateLinkAction } from "../server/extr
 
 export type PrivateLinkItem = { id: string; url: string; status: "active" | "used" | "expired"; expires: string | null };
 
-const STATUS_LABEL = { active: "Unused", used: "Used", expired: "Expired" } as const;
+const STATUS_LABEL = { active: "Non utilisé", used: "Utilisé", expired: "Expiré" } as const;
 
 /** Single-use links for this event type (EVT-015). */
 export function PrivateLinksPanel({ eventTypeId, links, linkOnly }: { eventTypeId: string; links: PrivateLinkItem[]; linkOnly: boolean }) {
@@ -21,10 +21,10 @@ export function PrivateLinksPanel({ eventTypeId, links, linkOnly }: { eventTypeI
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-medium">Single-use links</h2>
+      <h2 className="font-medium">Liens à usage unique</h2>
       <p className="text-sm text-muted-foreground">
-        Each link can book this event once.{" "}
-        {linkOnly ? "This event type can only be booked with such a link." : "Turn on “Only bookable with a single-use link” above to require one."}
+        Chaque lien permet de réserver cet événement une seule fois.{" "}
+        {linkOnly ? "Ce type d’événement ne peut être réservé qu’avec ce type de lien." : "Activez « Réservable uniquement avec un lien à usage unique » ci-dessus pour en exiger un."}
       </p>
       {links.length > 0 && (
         <ul className="flex flex-col gap-2">
@@ -33,28 +33,28 @@ export function PrivateLinksPanel({ eventTypeId, links, linkOnly }: { eventTypeI
               <code className="min-w-0 flex-1 break-all text-xs">{l.url}</code>
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Badge variant={l.status === "active" ? "secondary" : "outline"}>{STATUS_LABEL[l.status]}</Badge>
-                {l.expires && l.status === "active" ? `expires ${l.expires}` : ""}
+                {l.expires && l.status === "active" ? `expire le ${l.expires}` : ""}
               </span>
               {l.status === "active" && (
                 <Button type="button" variant="outline" size="sm" onClick={() => void navigator.clipboard.writeText(l.url)}>
-                  Copy
+                  Copier
                 </Button>
               )}
               <Button type="button" variant="ghost" size="sm" disabled={deleting} onClick={() => startDelete(() => deletePrivateLinkAction(eventTypeId, l.id))}>
-                Delete
+                Supprimer
               </Button>
             </li>
           ))}
         </ul>
       )}
       <form action={action} className="flex flex-wrap items-end gap-2">
-        <FormField label="Expires on (optional)" htmlFor="link-expires" className="w-56">
+        <FormField label="Expire le (facultatif)" htmlFor="link-expires" className="w-56">
           {/* Remounts once a link is added, clearing the date like the form reset cleared the native input. */}
           <DatePicker key={links.length} id="link-expires" name="expiresAt" clearable />
         </FormField>
         <Button type="submit" variant="outline" disabled={pending}>
           {pending && <Spinner />}
-          Create link
+          Créer le lien
         </Button>
       </form>
       {state.status === "error" && (

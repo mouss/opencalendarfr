@@ -31,9 +31,11 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function statusLine(b: HostBooking): string | null {
-  if (b.status === "rejected") return `Rejected${b.rejectionReason ? `: ${b.rejectionReason}` : ""}`;
-  if (b.status === "cancelled")
-    return `${b.rescheduled ? "Rescheduled" : `Cancelled by ${b.cancelledBy ?? "system"}`}${b.cancellationReason ? `: ${b.cancellationReason}` : ""}`;
+  if (b.status === "rejected") return `Refusée${b.rejectionReason ? ` : ${b.rejectionReason}` : ""}`;
+  if (b.status === "cancelled") {
+    const by = b.cancelledBy === "host" ? "l’hôte" : b.cancelledBy === "attendee" ? "le participant" : "le système";
+    return `${b.rescheduled ? "Reprogrammée" : `Annulée par ${by}`}${b.cancellationReason ? ` : ${b.cancellationReason}` : ""}`;
+  }
   return null;
 }
 
@@ -61,7 +63,7 @@ export function HostBookingRow({
   const primary = b.attendees.find((a) => !a.isGuest) ?? b.attendees[0];
   const others = b.attendees.filter((a) => !a.isGuest && a !== primary);
   const guests = b.attendees.filter((a) => a.isGuest);
-  const name = primary?.name ?? "Invitee";
+  const name = primary?.name ?? "Invité";
   const minutes = Math.round((endAt - startAt) / 60_000);
   const location = locationSummary(b.locationKind, b.locationValue);
   const joinUrl = isNext ? meetingJoinUrl(b.locationValue) : null;
@@ -93,7 +95,7 @@ export function HostBookingRow({
           <div className="flex min-w-0 flex-col gap-[3px]">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
               <h3 className="text-sm font-semibold">
-                <span className="sr-only">{b.eventTitle} with </span>
+                <span className="sr-only">{b.eventTitle} avec </span>
                 {name}
               </h3>
               {primary && <span className="min-w-0 truncate text-[13px] text-muted-foreground">{primary.email}</span>}
@@ -104,18 +106,18 @@ export function HostBookingRow({
               )}
               {pending && (
                 <Badge variant={decidable ? "warning" : "muted"} className={pill}>
-                  {decidable ? "Needs confirmation" : "Never confirmed"}
+                  {decidable ? "Confirmation requise" : "Jamais confirmée"}
                 </Badge>
               )}
               {b.teamName && <TeamBadge name={b.teamName} />}
               {b.rescheduleRequestedAt && (b.status === "accepted" || b.status === "pending") && (
                 <Badge variant="warning" className={pill}>
-                  New time requested
+                  Nouvel horaire demandé
                 </Badge>
               )}
               {b.recurringSeriesId && (
                 <Badge variant="muted" className={pill}>
-                  Recurring
+                  Récurrente
                 </Badge>
               )}
               {guests.length > 0 && (
@@ -125,7 +127,7 @@ export function HostBookingRow({
               )}
               {b.syncFailed && (
                 <Badge variant="danger" className={pill}>
-                  Calendar sync failed
+                  Échec de la synchronisation du calendrier
                 </Badge>
               )}
             </div>
@@ -139,13 +141,13 @@ export function HostBookingRow({
         <div className="flex items-center gap-2 md:justify-end md:self-start">
           {decidable && (
             <div className="flex-1 md:flex-none">
-              <QuickDecision bookingId={b.id} label={`${b.eventTitle} with ${name}`} />
+              <QuickDecision bookingId={b.id} label={`${b.eventTitle} avec ${name}`} />
             </div>
           )}
           {joinUrl && (
             <Button asChild className="h-11 flex-1 rounded-md px-3.5 text-sm md:h-9 md:flex-none md:text-[13px]">
               <a href={joinUrl} target="_blank" rel="noreferrer">
-                Join
+                Rejoindre
               </a>
             </Button>
           )}
@@ -153,7 +155,7 @@ export function HostBookingRow({
             <Button
               type="button"
               variant="ghost"
-              aria-label={`Details for ${name}`}
+              aria-label={`Détails pour ${name}`}
               className="ml-auto size-11 rounded-md text-muted-foreground md:ml-0 md:size-9 [&[data-state=open]>svg]:rotate-180"
             >
               <ChevronDown aria-hidden />
@@ -169,12 +171,12 @@ export function HostBookingRow({
               </Detail>
             ))}
             {others.length > 0 && (
-              <Detail label="Attendees">{others.map((a) => `${a.name} (${a.email})`).join(", ")}</Detail>
+              <Detail label="Participants">{others.map((a) => `${a.name} (${a.email})`).join(", ")}</Detail>
             )}
-            {guests.length > 0 && <Detail label="Guests">{guests.map((g) => g.email).join(", ")}</Detail>}
+            {guests.length > 0 && <Detail label="Invités">{guests.map((g) => g.email).join(", ")}</Detail>}
             {b.notes && <Detail label="Notes">“{b.notes}”</Detail>}
             {b.locationValue && (
-              <Detail label="Location">
+              <Detail label="Lieu">
                 {locationUrl ? (
                   <a
                     href={locationUrl}
@@ -193,9 +195,9 @@ export function HostBookingRow({
           </dl>
           {b.syncFailed && (
             <p className="text-[13px] text-destructive">
-              Calendar sync failed for this booking.{" "}
+              Échec de la synchronisation du calendrier pour cette réservation.{" "}
               <Link href="/settings/calendars" className="underline">
-                Check your calendars
+                Vérifiez vos calendriers
               </Link>
               .
             </p>

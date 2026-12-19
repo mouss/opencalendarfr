@@ -20,7 +20,7 @@ import { cn } from "@/lib/cn";
 import { requestTime } from "@/lib/clock";
 import { formatTime } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Availability troubleshooter" };
+export const metadata: Metadata = { title: "Diagnostic des disponibilités" };
 
 function validDate(value: unknown): string | null {
   if (typeof value !== "string") return null;
@@ -50,7 +50,7 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
   const personal = eventTypes.find((e) => e.id === selected);
   const teamType = personal ? undefined : (teamTypes.find((e) => e.id === selected) ?? (eventTypes.length ? undefined : teamTypes[0]));
   const eventType = personal ?? teamType ?? eventTypes[0];
-  const me = { id: user.id, name: user.name, email: user.email, username: user.username ?? "", timeZone: tz, locale: user.locale ?? "en", timeFormat: user.timeFormat ?? 24, image: null };
+  const me = { id: user.id, name: user.name, email: user.email, username: user.username ?? "", timeZone: tz, locale: user.locale ?? "fr", timeFormat: user.timeFormat ?? 24, image: null };
   // Team event types: the chosen host (default: the first), checked against the type's hosts.
   const hosts = teamType?.hosts ?? [];
   const hostRow = hosts.find((h) => h.userId === one(params.host)) ?? hosts[0];
@@ -69,24 +69,24 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
         ...(isTeam && { scheduleId: hostRow!.scheduleId, revealSources: host.id === user.id }),
       })
     : null;
-  const prefs = { locale: user.locale ?? "en", timeZone: result?.timeZone ?? tz, hour12: user.timeFormat === 12 };
+  const prefs = { locale: user.locale ?? "fr", timeZone: result?.timeZone ?? tz, hour12: user.timeFormat === 12 };
 
   return (
     <div className={PAGE_CLASS}>
       <div className="flex flex-col gap-3">
         <Link href="/availability" className="flex min-h-11 items-center self-start text-[13px] font-medium text-muted-foreground hover:text-foreground md:min-h-0">
-          ← Availability
+          ← Disponibilités
         </Link>
-        <PageHeader title="Troubleshooter" description="See every possible start time of a day and why it can or can’t be booked." />
+        <PageHeader title="Diagnostic" description="Affichez chaque heure de début possible d’une journée et pourquoi elle peut ou non être réservée." />
       </div>
       {!eventType ? (
-        <Card className="gap-0 px-5 py-[18px] text-muted-foreground">Create an event type first.</Card>
+        <Card className="gap-0 px-5 py-[18px] text-muted-foreground">Créez d’abord un type d’événement.</Card>
       ) : (
         <>
           <Card className="gap-0 px-5 py-4">
             <form className="flex flex-wrap items-end gap-3" action="/availability/troubleshoot">
               <div className="flex w-full flex-col gap-1.5 sm:w-auto">
-                <Label htmlFor="troubleshoot-event-type">Event type</Label>
+                <Label htmlFor="troubleshoot-event-type">Type d’événement</Label>
                 <Select name="eventType" defaultValue={eventType.id}>
                   <SelectTrigger id="troubleshoot-event-type" className="w-full data-[size=default]:h-11 sm:w-56 md:data-[size=default]:h-10">
                     <SelectValue />
@@ -107,7 +107,7 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
               </div>
               {isTeam && (
                 <div className="flex w-full flex-col gap-1.5 sm:w-auto">
-                  <Label htmlFor="troubleshoot-host">Host</Label>
+                  <Label htmlFor="troubleshoot-host">Hôte</Label>
                   {/* Keyed on the event type so its hosts' default is picked up after "Show". */}
                   <Select key={eventType.id} name="host" defaultValue={host.id}>
                     <SelectTrigger id="troubleshoot-host" className="w-full data-[size=default]:h-11 sm:w-44 md:data-[size=default]:h-10">
@@ -128,7 +128,7 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
                 <DatePicker id="troubleshoot-date" name="date" defaultValue={date} weekStartsOn={user.weekStart ?? 1} className="w-full sm:w-48 [&>button]:h-11 md:[&>button]:h-10" />
               </div>
               <Button type="submit" variant="outline" className="h-11 w-full rounded-md bg-card px-3.5 sm:w-auto md:h-10">
-                Show
+                Afficher
               </Button>
             </form>
           </Card>
@@ -139,9 +139,9 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
               </TableCaption>
               <TableHeader>
                 <TableRow className="border-t">
-                  <TableHead scope="col" className="px-4">Time</TableHead>
-                  <TableHead scope="col" className="px-4">Status</TableHead>
-                  <TableHead scope="col" className="px-4">Because of</TableHead>
+                  <TableHead scope="col" className="px-4">Heure</TableHead>
+                  <TableHead scope="col" className="px-4">Statut</TableHead>
+                  <TableHead scope="col" className="px-4">Raison</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -151,7 +151,7 @@ export default async function TroubleshootPage({ searchParams }: PageProps<"/ava
                       {formatTime(s.start, prefs)} – {formatTime(s.end, prefs)}
                     </TableCell>
                     <TableCell className={cn("px-4", s.status === "available" ? "text-success" : "text-muted-foreground")}>
-                      {s.status === "available" ? `Available${s.seatsRemaining !== undefined ? ` (${s.seatsRemaining} seats left)` : ""}` : REASON_LABELS[s.status]}
+                      {s.status === "available" ? `Disponible${s.seatsRemaining !== undefined ? ` (${s.seatsRemaining} ${s.seatsRemaining > 1 ? "places restantes" : "place restante"})` : ""}` : REASON_LABELS[s.status]}
                     </TableCell>
                     <TableCell className="px-4 text-muted-foreground">{s.source ?? ""}</TableCell>
                   </TableRow>

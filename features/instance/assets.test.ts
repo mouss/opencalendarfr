@@ -29,7 +29,7 @@ describe("checkAsset", () => {
 
   it("enforces per-kind types and sizes", () => {
     expect(checkAsset("apple_icon", text("<svg></svg>")).ok).toBe(false);
-    expect(checkAsset("favicon", new Uint8Array(256 * 1024 + 1))).toMatchObject({ ok: false, message: expect.stringMatching(/too large/) });
+    expect(checkAsset("favicon", new Uint8Array(256 * 1024 + 1))).toMatchObject({ ok: false, message: expect.stringMatching(/trop volumineux/) });
     expect(checkAsset("logo", bytes())).toMatchObject({ ok: false });
   });
 });

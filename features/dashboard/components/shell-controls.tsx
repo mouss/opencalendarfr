@@ -14,7 +14,7 @@ export function SignOutButton() {
     <Button
       variant="ghost"
       size="icon-lg"
-      aria-label="Sign out"
+      aria-label="Se déconnecter"
       className="shrink-0 rounded-md text-muted-foreground hover:text-foreground"
       onClick={async () => {
         await authClient.signOut();
@@ -34,7 +34,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon-lg"
-      aria-label="Toggle dark mode"
+      aria-label="Basculer le mode sombre"
       className="rounded-md text-muted-foreground hover:text-foreground"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
@@ -57,13 +57,13 @@ export function MobileNav({ children }: { children: ReactNode }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-lg" aria-label="Open menu" className="size-11 rounded-md">
+        <Button variant="ghost" size="icon-lg" aria-label="Ouvrir le menu" className="size-11 rounded-md">
           <Menu className="size-5" aria-hidden />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-72 gap-0 bg-card p-0">
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <SheetDescription className="sr-only">Main navigation</SheetDescription>
+        <SheetDescription className="sr-only">Navigation principale</SheetDescription>
         <div className="flex h-full flex-col" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
           {children}
         </div>

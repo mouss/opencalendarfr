@@ -21,20 +21,20 @@ async function setupHost(page: Page) {
 }
 
 async function save(page: Page) {
-  await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByText("Event type saved.")).toBeVisible();
+  await page.getByRole("button", { name: "Enregistrer les modifications" }).click();
+  await expect(page.getByText("Type d’événement enregistré.")).toBeVisible();
 }
 
 test("questions, prefill and confirmation through the signed email link", async ({ page, browser }) => {
   const { hostEmail, username } = await setupHost(page);
   // New event types come with the 24-hour reminder (NTF-006).
-  await expect(page.getByText("24-hour reminder")).toBeVisible();
+  await expect(page.getByText("Rappel 24 h")).toBeVisible();
 
-  await page.getByRole("button", { name: "Add question" }).click();
+  await page.getByRole("button", { name: "Ajouter une question" }).click();
   await page.getByLabel("Question", { exact: true }).fill("Company");
-  await page.getByLabel("Identifier").fill("company");
-  await page.getByLabel("Required").check();
-  await page.getByLabel("Requires confirmation").check();
+  await page.getByLabel("Identifiant").fill("company");
+  await page.getByLabel("Obligatoire").check();
+  await page.getByLabel("Confirmation requise").check();
   await save(page);
   await expectAccessible(page);
 
@@ -44,15 +44,15 @@ test("questions, prefill and confirmation through the signed email link", async 
   await guest.goto(`/${username}/intro-call?name=Pat%20Prefill&email=${encodeURIComponent(email)}&company=ACME&utm_source=newsletter`);
   await pickFirstAvailableDay(guest);
   await (await firstSlotButton(guest)).click();
-  await expect(guest.getByLabel("Your name")).toHaveValue("Pat Prefill");
-  await expect(guest.getByLabel("Email")).toHaveValue(email);
+  await expect(guest.getByLabel("Votre nom")).toHaveValue("Pat Prefill");
+  await expect(guest.getByLabel("E-mail")).toHaveValue(email);
   await expect(guest.getByLabel("Company")).toHaveValue("ACME");
-  await guest.getByRole("button", { name: "Request booking" }).click();
-  await expect(guest.getByRole("heading", { name: "Waiting for the host to confirm" })).toBeVisible();
+  await guest.getByRole("button", { name: "Demander la réservation" }).click();
+  await expect(guest.getByRole("heading", { name: "En attente de confirmation de l’hôte" })).toBeVisible();
   await expectAccessible(guest);
 
-  await waitForEmail(email, /^Booking requested: /);
-  const acceptUrl = await waitForEmailLink(hostEmail, /^New booking request: /, /https?:\/\/[^\s)\]]+\/decide\?action=accept[^\s)\]]+/);
+  await waitForEmail(email, /^Demande de réservation envoyée : /);
+  const acceptUrl = await waitForEmailLink(hostEmail, /^Nouvelle demande de réservation : /, /https?:\/\/[^\s)\]]+\/decide\?action=accept[^\s)\]]+/);
   await context.close();
   // Opening the link changes nothing; the host confirms on the page (link scanners are harmless).
   // It works without a session: open it in a fresh context. The dev server may abort the very
@@ -61,12 +61,12 @@ test("questions, prefill and confirmation through the signed email link", async 
   const decide = await inbox.newPage();
   await decide.goto(acceptUrl).catch(() => decide.goto(acceptUrl));
   await expect(decide.getByText(`Pat Prefill (${email})`)).toBeVisible();
-  await decide.getByRole("button", { name: "Accept" }).click();
-  await expect(decide.getByText("Accepted. The invitee has been notified.")).toBeVisible();
+  await decide.getByRole("button", { name: "Accepter" }).click();
+  await expect(decide.getByText("Acceptée. L’invité a été prévenu.")).toBeVisible();
   await expectAccessible(decide);
   await inbox.close();
-  const confirmed = await waitForEmail(email, /^Confirmed: /);
-  expect(confirmed.text).toMatch(/Your booking was confirmed/i);
+  const confirmed = await waitForEmail(email, /^Réservation confirmée : /);
+  expect(confirmed.text).toMatch(/Votre réservation a été confirmée/i);
 
   await page.goto("/bookings");
   await expect(page.getByText("Company: ACME")).toBeVisible();
@@ -74,7 +74,7 @@ test("questions, prefill and confirmation through the signed email link", async 
 
 test("seats: a second booker joins the same time and sees the seats left", async ({ page, browser }) => {
   const { username } = await setupHost(page);
-  await page.getByLabel("Seats per time slot").fill("2");
+  await page.getByLabel("Places par créneau").fill("2");
   await save(page);
 
   const book = async (label: string) => {
@@ -85,24 +85,24 @@ test("seats: a second booker joins the same time and sees the seats left", async
     const slot = await firstSlotButton(guest);
     const text = (await slot.textContent()) ?? "";
     await slot.click();
-    await guest.getByLabel("Your name").fill(label);
-    await guest.getByLabel("Email").fill(uniqueEmail("seat"));
-    await guest.getByRole("button", { name: "Confirm booking" }).click();
-    await expect(guest.getByRole("heading", { name: "You are scheduled" })).toBeVisible();
+    await guest.getByLabel("Votre nom").fill(label);
+    await guest.getByLabel("E-mail").fill(uniqueEmail("seat"));
+    await guest.getByRole("button", { name: "Confirmer la réservation" }).click();
+    await expect(guest.getByRole("heading", { name: "Votre réservation est confirmée" })).toBeVisible();
     await context.close();
     return text;
   };
-  expect(await book("Seat One")).toContain("2 seats left");
-  expect(await book("Seat Two")).toContain("1 seat left");
+  expect(await book("Seat One")).toContain("2 places restantes");
+  expect(await book("Seat Two")).toContain("1 place restante");
 
   await page.goto("/bookings");
-  await expect(page.getByText(/Intro call with Seat One/)).toHaveCount(1);
+  await expect(page.getByText(/Intro call avec Seat One/)).toHaveCount(1);
 });
 
 test("troubleshooter explains why times are unavailable (AVL-008)", async ({ page }) => {
   await setupHost(page);
   await page.goto("/availability/troubleshoot");
-  await expect(page.getByRole("heading", { name: "Troubleshooter" })).toBeVisible();
-  await expect(page.getByRole("cell", { name: /Outside your working hours|Too soon|Available/ }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Diagnostic" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: /En dehors de vos heures de travail|Trop tôt|Disponible/ }).first()).toBeVisible();
   await expectAccessible(page);
 });

@@ -120,7 +120,7 @@ describe("popup snippet", () => {
   });
 
   it("uses the default text", () => {
-    expect(snippet({ mode: "popup" })).toContain(">Book a meeting</button>");
+    expect(snippet({ mode: "popup" })).toContain(">Réserver une réunion</button>");
   });
 });
 
@@ -153,7 +153,7 @@ describe("floating button snippet", () => {
       position: "bottom-left",
       config: { theme: "light" },
     });
-    expect(floatingButtonArgs(eventType, { buttonPosition: "bottom-right", buttonText: "Book a meeting" })).toEqual({
+    expect(floatingButtonArgs(eventType, { buttonPosition: "bottom-right", buttonText: "Réserver une réunion" })).toEqual({
       calLink: "ada/intro",
     });
   });

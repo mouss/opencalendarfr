@@ -51,17 +51,17 @@ export const INITIAL_DRAFT: EmbedDraft = {
 
 const THEMES: readonly { value: EmbedTheme; label: string }[] = [
   { value: "auto", label: "Auto" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+  { value: "light", label: "Clair" },
+  { value: "dark", label: "Sombre" },
 ];
 const LAYOUTS: readonly { value: BookingLayout; label: string }[] = [
-  { value: "month", label: "Month" },
-  { value: "week", label: "Week" },
-  { value: "column", label: "Column" },
+  { value: "month", label: "Mois" },
+  { value: "week", label: "Semaine" },
+  { value: "column", label: "Colonne" },
 ];
 const POSITIONS: readonly { value: FloatingPosition; label: string }[] = [
-  { value: "bottom-right", label: "Bottom right" },
-  { value: "bottom-left", label: "Bottom left" },
+  { value: "bottom-right", label: "En bas à droite" },
+  { value: "bottom-left", label: "En bas à gauche" },
 ];
 
 const CONTROL = "h-10 rounded-md bg-card dark:bg-card";
@@ -159,8 +159,8 @@ function ColorInput({
     <Row
       label={label}
       htmlFor={id}
-      hint="Hex color, e.g. #0f766e. Empty uses the default."
-      error={invalid ? "Use a 6-digit hex color like #0f766e." : undefined}
+      hint="Couleur hexadécimale, par ex. #0f766e. Vide utilise la valeur par défaut."
+      error={invalid ? "Utilisez une couleur hexadécimale à 6 chiffres comme #0f766e." : undefined}
     >
       <div className="relative">
         <span
@@ -209,9 +209,9 @@ export function EmbedSettings({
   return (
     <div className="flex flex-col gap-5">
       {mode === "inline" && (
-        <Section title="Window size">
+        <Section title="Taille de la fenêtre">
           <div className="grid grid-cols-2 gap-3">
-            <Row label="Width" htmlFor={`${id}-width`} error={widthInvalid ? "100% or e.g. 600px" : undefined}>
+            <Row label="Largeur" htmlFor={`${id}-width`} error={widthInvalid ? "100% ou par ex. 600px" : undefined}>
               <Input
                 id={`${id}-width`}
                 value={draft.width}
@@ -224,7 +224,7 @@ export function EmbedSettings({
               />
             </Row>
             <Row
-              label="Height (px)"
+              label="Hauteur (px)"
               htmlFor={`${id}-height`}
               error={heightInvalid ? `${MIN_HEIGHT}–${MAX_HEIGHT}` : undefined}
             >
@@ -247,8 +247,8 @@ export function EmbedSettings({
       )}
 
       {(mode === "floating" || mode === "popup") && (
-        <Section title="Button">
-          <Row label="Button text" htmlFor={`${id}-text`}>
+        <Section title="Bouton">
+          <Row label="Texte du bouton" htmlFor={`${id}-text`}>
             <Input
               id={`${id}-text`}
               value={draft.buttonText}
@@ -261,7 +261,7 @@ export function EmbedSettings({
             <>
               <ColorInput
                 id={`${id}-button-color`}
-                label="Button color"
+                label="Couleur du bouton"
                 value={draft.buttonColor}
                 placeholder="#111827"
                 onChange={(v) => set("buttonColor", v)}
@@ -277,21 +277,21 @@ export function EmbedSettings({
         </Section>
       )}
 
-      <Section title="Appearance">
-        <Choice label="Theme" value={draft.theme} options={THEMES} onChange={(v) => set("theme", v)} />
+      <Section title="Apparence">
+        <Choice label="Thème" value={draft.theme} options={THEMES} onChange={(v) => set("theme", v)} />
         <ColorInput
           id={`${id}-brand`}
-          label="Brand color"
+          label="Couleur de marque"
           value={draft.brand}
           placeholder="#0f766e"
           onChange={(v) => set("brand", v)}
         />
         {singleEvent && (
           <>
-            <Choice label="Layout" value={draft.layout} options={LAYOUTS} onChange={(v) => set("layout", v)} />
+            <Choice label="Disposition" value={draft.layout} options={LAYOUTS} onChange={(v) => set("layout", v)} />
             <div className="flex items-center justify-between gap-3">
               <Label htmlFor={`${id}-hide`} className="text-[13px]">
-                Hide event details
+                Masquer les détails de l’événement
               </Label>
               <Switch id={`${id}-hide`} checked={draft.hideDetails} onCheckedChange={(v) => set("hideDetails", v)} />
             </div>
@@ -300,8 +300,8 @@ export function EmbedSettings({
       </Section>
 
       {singleEvent && (
-        <Section title="Prefill (optional)">
-          <Row label="Name" htmlFor={`${id}-name`}>
+        <Section title="Préremplissage (facultatif)">
+          <Row label="Nom" htmlFor={`${id}-name`}>
             <Input
               id={`${id}-name`}
               value={draft.name}
@@ -311,7 +311,7 @@ export function EmbedSettings({
               className={CONTROL}
             />
           </Row>
-          <Row label="Email" htmlFor={`${id}-email`} error={emailInvalid ? "Enter an email address." : undefined}>
+          <Row label="E-mail" htmlFor={`${id}-email`} error={emailInvalid ? "Saisissez une adresse e-mail." : undefined}>
             <Input
               id={`${id}-email`}
               type="email"
