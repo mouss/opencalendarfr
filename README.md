@@ -2,78 +2,81 @@
 
 # OpenCalendar
 
-**Open-source scheduling you can host yourself.**<br>
-Booking pages, availability, calendar sync, team scheduling and embeds, all in the open core.
-No license keys, no telemetry.
+**Une prise de rendez-vous open source que vous hébergez vous-même.**<br>
+Pages de réservation, disponibilités, synchronisation d'agendas, planification d'équipe et intégrations, tout dans le cœur open source.
+Sans clé de licence, sans télémétrie.
 
 [![CI](https://github.com/kudretyilmazz/opencalendar/actions/workflows/ci.yml/badge.svg)](https://github.com/kudretyilmazz/opencalendar/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/kudretyilmazz/opencalendar)](https://github.com/kudretyilmazz/opencalendar/releases)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](./LICENSE)
 [![Docker image](https://img.shields.io/badge/docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/kudretyilmazz/opencalendar/pkgs/container/opencalendar)
 
-[Quick start](#quick-start-self-hosting) · [Features](#features) · [User guide](./docs/06-user-guide/README.md) · [Self-hosting](./docs/03-architecture/self-hosting.md) · [Changelog](./CHANGELOG.md)
+[Démarrage rapide](#démarrage-rapide-auto-hébergement) · [Fonctionnalités](#fonctionnalités) · [Guide utilisateur](./docs/06-user-guide/README.md) · [Auto-hébergement](./docs/03-architecture/self-hosting.md) · [Journal des modifications](./CHANGELOG.md)
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
-  <img alt="The OpenCalendar dashboard: today's and tomorrow's meetings with join, accept and decline, weekly numbers, the booking link, event types and working hours" src="docs/images/dashboard.png" width="100%">
+  <img alt="Le tableau de bord d'OpenCalendar : les rendez-vous du jour et du lendemain avec rejoindre, accepter et refuser, les chiffres de la semaine, le lien de réservation, les types d'événements et les horaires de travail" src="docs/images/dashboard.png" width="100%">
 </picture>
 
 </div>
 
-## Why OpenCalendar
+> [!NOTE]
+> Ce dépôt est un fork de [kudretyilmazz/opencalendar](https://github.com/kudretyilmazz/opencalendar) dont l'interface, les e-mails et les pages publiques sont traduits en français. Les captures d'écran ci-dessous proviennent du projet d'origine et montrent l'interface en anglais.
 
-An alternative to Cal.com and Calendly that you run on your own server.
+## Pourquoi OpenCalendar
 
-- **Everything is in the open core.** Round robin, collective and managed event types, routing forms, workflows and webhooks are included. Nothing sits behind a paywall.
-- **Self-host first.** One Docker image plus PostgreSQL, with no Redis. Configuration is at runtime, migrations run automatically, and health endpoints and Prometheus metrics are built in.
-- **Your data stays yours.** AGPL-3.0, no license keys and no telemetry. Calendar credentials are encrypted at rest.
-- **Accessible.** Built to WCAG 2.2 AA and checked with axe in the end-to-end suite, with light and dark themes and layouts that work down to phone width.
+Une alternative à Cal.com et Calendly que vous faites tourner sur votre propre serveur.
 
-## A booking page people enjoy
+- **Tout est dans le cœur open source.** Round robin, types d'événements collectifs et gérés, formulaires de routage, workflows et webhooks sont inclus. Rien n'est derrière un paywall.
+- **Pensé pour l'auto-hébergement.** Une seule image Docker plus PostgreSQL, sans Redis. La configuration se fait au démarrage, les migrations s'exécutent automatiquement, et les endpoints de santé et les métriques Prometheus sont intégrés.
+- **Vos données restent les vôtres.** AGPL-3.0, sans clé de licence ni télémétrie. Les identifiants d'agenda sont chiffrés au repos.
+- **Accessible.** Conçu selon WCAG 2.2 AA et vérifié avec axe dans la suite end-to-end, avec thèmes clair et sombre et des mises en page qui fonctionnent jusqu'à la largeur d'un téléphone.
 
-Invitees see times in their own time zone, choose a duration and book in a few clicks. They can switch between **month**, **week** and **column** layouts.
+## Une page de réservation agréable
+
+Les invités voient les créneaux dans leur propre fuseau horaire, choisissent une durée et réservent en quelques clics. Ils peuvent basculer entre les vues **mois**, **semaine** et **colonnes**.
 
 <table>
   <tr>
-    <td width="50%"><img alt="Booking page in month layout with a day open and its free times" src="docs/images/booking-page.png"></td>
-    <td width="50%"><img alt="Booking page in week layout with free times per day" src="docs/images/booking-week.png"></td>
+    <td width="50%"><img alt="Page de réservation en vue mois avec un jour ouvert et ses créneaux libres" src="docs/images/booking-page.png"></td>
+    <td width="50%"><img alt="Page de réservation en vue semaine avec les créneaux libres par jour" src="docs/images/booking-week.png"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Month layout: pick a day, then a time</sub></td>
-    <td align="center"><sub>Week layout: the whole week at a glance</sub></td>
+    <td align="center"><sub>Vue mois : choisissez un jour, puis une heure</sub></td>
+    <td align="center"><sub>Vue semaine : toute la semaine d'un coup d'œil</sub></td>
   </tr>
 </table>
 
-## Run your day from one place
+## Pilotez votre journée depuis un seul endroit
 
 <table>
   <tr>
-    <td width="50%"><img alt="Bookings list with tab counts, a date range filter, rows grouped by day and expandable details" src="docs/images/bookings.png"></td>
-    <td width="50%"><img alt="Event types with filters, weekly booking counts, on/off switches and an actions menu" src="docs/images/event-types.png"></td>
+    <td width="50%"><img alt="Liste des réservations avec compteurs par onglet, filtre de période, lignes groupées par jour et détails dépliables" src="docs/images/bookings.png"></td>
+    <td width="50%"><img alt="Types d'événements avec filtres, nombre de réservations de la semaine, interrupteurs et menu d'actions" src="docs/images/event-types.png"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Bookings</b>: accept requests, reschedule, cancel, mark no-shows</sub></td>
-    <td align="center"><sub><b>Event types</b>: durations, locations, questions, limits, private links</sub></td>
+    <td align="center"><sub><b>Réservations</b> : accepter les demandes, reprogrammer, annuler, signaler les absences</sub></td>
+    <td align="center"><sub><b>Types d'événements</b> : durées, lieux, questions, limites, liens privés</sub></td>
   </tr>
 </table>
 
-<img alt="Availability editor with weekly hours, a week-at-a-glance chart and date overrides" src="docs/images/availability.png" width="100%">
-<p align="center"><sub><b>Availability</b>: weekly hours, date overrides, several schedules, and a troubleshooter that explains why a time is or isn't offered</sub></p>
+<img alt="Éditeur de disponibilités avec horaires hebdomadaires, vue d'ensemble de la semaine et exceptions par date" src="docs/images/availability.png" width="100%">
+<p align="center"><sub><b>Disponibilités</b> : horaires hebdomadaires, exceptions par date, plusieurs plannings, et un outil de diagnostic qui explique pourquoi un créneau est proposé ou non</sub></p>
 
-## Embed it anywhere, even in an email
+## Intégrez-le partout, même dans un e-mail
 
-Open **Embed** on any event type, your profile, a team or a routing form. Pick inline, a floating button or a popup, adjust the theme, brand color and layout, and watch a live preview before you copy the code.
+Ouvrez **Intégrer** sur n'importe quel type d'événement, votre profil, une équipe ou un formulaire de routage. Choisissez en ligne, bouton flottant ou popup, ajustez le thème, la couleur de marque et la mise en page, et regardez l'aperçu en direct avant de copier le code.
 
 <table>
   <tr>
-    <td width="50%"><img alt="Embed builder with settings, a live preview on a sample page and copy-ready code" src="docs/images/embed-builder.png"></td>
-    <td width="50%"><img alt="Email embed: free times picked from the week and the email preview with a button per time" src="docs/images/email-embed.png"></td>
+    <td width="50%"><img alt="Générateur d'intégration avec réglages, aperçu en direct sur une page d'exemple et code prêt à copier" src="docs/images/embed-builder.png"></td>
+    <td width="50%"><img alt="Intégration e-mail : créneaux libres choisis dans la semaine et aperçu de l'e-mail avec un bouton par créneau" src="docs/images/email-embed.png"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Embed builder</b>: inline, floating button, popup, iframe or plain link</sub></td>
-    <td align="center"><sub><b>Email embed</b>: paste free times into Gmail or Outlook; each one opens the booking form on that time</sub></td>
+    <td align="center"><sub><b>Générateur d'intégration</b> : en ligne, bouton flottant, popup, iframe ou simple lien</sub></td>
+    <td align="center"><sub><b>Intégration e-mail</b> : collez des créneaux libres dans Gmail ou Outlook ; chacun ouvre le formulaire de réservation sur ce créneau</sub></td>
   </tr>
 </table>
 
@@ -82,80 +85,90 @@ Open **Embed** on any event type, your profile, a team or a routing form. Pick i
 <script src="https://cal.example.com/embed.js" async></script>
 ```
 
-## On your phone, too
+## Sur votre téléphone aussi
 
 <table>
   <tr>
-    <td align="center" width="50%"><img alt="Dashboard on a phone" src="docs/images/mobile-dashboard.png" width="280"></td>
-    <td align="center" width="50%"><img alt="Booking page on a phone" src="docs/images/mobile-booking.png" width="280"></td>
+    <td align="center" width="50%"><img alt="Tableau de bord sur un téléphone" src="docs/images/mobile-dashboard.png" width="280"></td>
+    <td align="center" width="50%"><img alt="Page de réservation sur un téléphone" src="docs/images/mobile-booking.png" width="280"></td>
   </tr>
 </table>
 
-## Features
+## Fonctionnalités
 
-- **Booking pages.**
-  - Time-zone detection, several durations and month, week or column layouts.
-  - Locations: in person, phone, link, Jitsi, Google Meet, Microsoft Teams and Zoom.
-  - Booking questions with URL prefill, seats and recurring bookings.
-  - Requires-confirmation, limits, single-use links and cancellation policies.
-- **Availability.**
-  - Weekly hours and date overrides.
-  - Connected calendars: Google, Microsoft 365, CalDAV (such as iCloud, Fastmail or Nextcloud) and ICS feeds.
-  - A troubleshooter that explains *why* a time is or isn't bookable.
-- **Teams.**
-  - Collective and round-robin event types, with weights, priority and fixed hosts.
-  - Managed event types with locked fields.
-  - Dynamic group links, a team availability view and routing forms.
-- **Automation.** Email notifications with calendar invites, reminder workflows, and signed webhooks with retries and a delivery log.
-- **Embeds.**
-  - An embed builder with a live preview: inline, popup, floating button, iframe and link.
-  - An email embed with time links.
-  - Versioned `postMessage` events and auto-resize.
-- **Self-host first.**
-  - One Docker image plus PostgreSQL (no Redis), with runtime configuration.
-  - Automatic migrations, health endpoints and Prometheus metrics.
-  - AGPL-3.0, no license keys, no telemetry.
+- **Pages de réservation.**
+  - Détection du fuseau horaire, plusieurs durées et vues mois, semaine ou colonnes.
+  - Lieux : en personne, téléphone, lien, Jitsi, Google Meet, Microsoft Teams et Zoom.
+  - Questions de réservation avec pré-remplissage par URL, places multiples et réservations récurrentes.
+  - Confirmation obligatoire, limites, liens à usage unique et politiques d'annulation.
+- **Disponibilités.**
+  - Horaires hebdomadaires et exceptions par date.
+  - Agendas connectés : Google, Microsoft 365, CalDAV (comme iCloud, Fastmail ou Nextcloud) et flux ICS.
+  - Un outil de diagnostic qui explique *pourquoi* un créneau est réservable ou non.
+- **Équipes.**
+  - Types d'événements collectifs et round robin, avec pondération, priorité et hôtes fixes.
+  - Types d'événements gérés avec champs verrouillés.
+  - Liens de groupe dynamiques, vue des disponibilités de l'équipe et formulaires de routage.
+- **Automatisation.** Notifications par e-mail avec invitations d'agenda, workflows de rappel, et webhooks signés avec nouvelles tentatives et journal des envois.
+- **Intégrations.**
+  - Un générateur d'intégration avec aperçu en direct : en ligne, popup, bouton flottant, iframe et lien.
+  - Une intégration e-mail avec liens vers les créneaux.
+  - Événements `postMessage` versionnés et redimensionnement automatique.
+- **Pensé pour l'auto-hébergement.**
+  - Une seule image Docker plus PostgreSQL (sans Redis), configuration au démarrage.
+  - Migrations automatiques, endpoints de santé et métriques Prometheus.
+  - AGPL-3.0, sans clé de licence, sans télémétrie.
 
-## Quick start (self-hosting)
+## Démarrage rapide (auto-hébergement)
 
 ```bash
-git clone https://github.com/kudretyilmazz/opencalendar.git && cd opencalendar
-cp .env.example .env   # set APP_URL, AUTH_SECRET, ENCRYPTION_KEY, POSTGRES_PASSWORD and SMTP
-OPENCALENDAR_IMAGE=ghcr.io/kudretyilmazz/opencalendar:1 docker compose up -d --no-build
+git clone https://github.com/mouss/opencalendarfr.git && cd opencalendarfr
+cp .env.example .env   # renseignez APP_URL, AUTH_SECRET, ENCRYPTION_KEY, POSTGRES_PASSWORD et le SMTP
+docker compose up -d --build
 ```
 
-The app listens on `127.0.0.1:3000`. Put a TLS reverse proxy (e.g. Caddy) in front and create your account right away: the first account becomes the administrator. Full guide: [self-hosting](./docs/03-architecture/self-hosting.md).
+L'image publiée sur ghcr.io est celle du projet d'origine, en anglais : pour la version française, construisez l'image depuis ce dépôt comme ci-dessus.
 
-**Coolify:** paste [`deploy/coolify/opencalendar.yaml`](./deploy/coolify/opencalendar.yaml) into a *Docker Compose Empty* resource, set your SMTP values and deploy. Coolify generates the secrets and the domain ([details](./docs/03-architecture/self-hosting.md#coolify)).
+L'application écoute sur `127.0.0.1:3000`. Placez un reverse proxy TLS (par ex. Caddy ou Nginx Proxy Manager) devant et créez votre compte tout de suite : le premier compte devient administrateur. Pour que vous seul puissiez créer des comptes ensuite, mettez `SIGNUP_MODE=invite_only`. Guide complet : [auto-hébergement](./docs/03-architecture/self-hosting.md).
+
+Pour mettre à jour :
+
+```bash
+git pull && docker compose build app && docker compose up -d
+```
+
+**Coolify :** collez [`deploy/coolify/opencalendar.yaml`](./deploy/coolify/opencalendar.yaml) dans une ressource *Docker Compose Empty*, renseignez vos valeurs SMTP et déployez. Coolify génère les secrets et le domaine ([détails](./docs/03-architecture/self-hosting.md#coolify)).
 
 ## Documentation
 
-- [User guide](./docs/06-user-guide/README.md): using OpenCalendar
-- [Self-hosting](./docs/03-architecture/self-hosting.md): install, configure, upgrade, back up
-- [Webhooks](./docs/03-architecture/api-and-webhooks.md#webhooks) and [embeds](./docs/03-architecture/embeds.md): reference
-- [Security](./docs/03-architecture/security.md) · [Changelog](./CHANGELOG.md) · [Roadmap](./docs/05-roadmap/roadmap.md)
-- Everything else (research, requirements, architecture, ADRs): [`docs/`](./docs/README.md)
+La documentation détaillée est celle du projet d'origine, en anglais.
 
-## Development
+- [Guide utilisateur](./docs/06-user-guide/README.md) : utiliser OpenCalendar
+- [Auto-hébergement](./docs/03-architecture/self-hosting.md) : installer, configurer, mettre à jour, sauvegarder
+- Référence des [webhooks](./docs/03-architecture/api-and-webhooks.md#webhooks) et des [intégrations](./docs/03-architecture/embeds.md)
+- [Sécurité](./docs/03-architecture/security.md) · [Journal des modifications](./CHANGELOG.md) · [Feuille de route](./docs/05-roadmap/roadmap.md)
+- Tout le reste (recherche, exigences, architecture, ADR) : [`docs/`](./docs/README.md)
+
+## Développement
 
 ```bash
 npm install
-npm run services:up   # PostgreSQL, Mailpit and a CalDAV server in Docker
-cp .env.example .env  # then set AUTH_SECRET and ENCRYPTION_KEY
+npm run services:up   # PostgreSQL, Mailpit et un serveur CalDAV dans Docker
+cp .env.example .env  # puis renseignez AUTH_SECRET et ENCRYPTION_KEY
 npm run db:migrate
 npm run dev
 ```
 
-- **Tests:** `npm test` runs the unit and integration suites (needs Docker for Testcontainers). `npm run test:e2e` runs Playwright.
-- **README screenshots:** `npm run screenshots` fills a demo account with sample data and rewrites `docs/images/`.
-- **More:** [setup](./docs/04-development/setup.md), [testing](./docs/04-development/testing.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+- **Tests :** `npm test` lance les suites unitaires et d'intégration (Docker requis pour Testcontainers). `npm run test:e2e` lance Playwright.
+- **Captures du README :** `npm run screenshots` remplit un compte de démo avec des données d'exemple et régénère `docs/images/`.
+- **Plus d'infos :** [installation](./docs/04-development/setup.md), [tests](./docs/04-development/testing.md) et [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-Tech stack: Next.js 16 (App Router) · React 19 · TypeScript · PostgreSQL 16 + Drizzle · Better Auth · pg-boss · Tailwind CSS 4 + shadcn/ui · Vitest + Playwright.
+Stack technique : Next.js 16 (App Router) · React 19 · TypeScript · PostgreSQL 16 + Drizzle · Better Auth · pg-boss · Tailwind CSS 4 + shadcn/ui · Vitest + Playwright.
 
-## Security
+## Sécurité
 
-Please report vulnerabilities privately; see [SECURITY.md](./SECURITY.md).
+Merci de signaler les vulnérabilités en privé ; voir [SECURITY.md](./SECURITY.md).
 
-## License
+## Licence
 
-[GNU Affero General Public License v3.0](./LICENSE). If you run a modified version as a service, you must offer its source to your users. Set `SOURCE_URL` to your fork; the page footer and the `/about` page link to it (admins can hide the footer link, but `/about` always offers the source).
+[GNU Affero General Public License v3.0](./LICENSE). Si vous faites tourner une version modifiée en tant que service, vous devez en proposer le code source à vos utilisateurs. Renseignez `SOURCE_URL` avec l'adresse de votre fork : le pied de page et la page `/about` pointent vers lui (les administrateurs peuvent masquer le lien du pied de page, mais `/about` propose toujours le code source).
